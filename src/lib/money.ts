@@ -75,7 +75,14 @@ export type MoneySummary = {
   today: { sales: number; net: number };
   week: { sales: number; net: number };
   month: { sales: number; net: number };
-  days: { date: string; sales: number; net: number }[];
+  days: {
+    date: string;
+    sales: number;
+    net: number;
+    sessions: number;
+    buyViews: number;
+    checkouts: number;
+  }[];
   sources: SourceRow[];
   recent: Sale[];
   spends: Spend[];
@@ -289,6 +296,21 @@ export function summarizeMoney(
 
   const sales = [...input.sales].sort((a, b) => b.at.localeCompare(a.at));
   const dayMap = new Map<string, { sales: number; net: number }>();
+  const funnelMap = new Map<
+    string,
+    { sessions: number; buyViews: number; checkouts: number }
+  >();
+
+  function funnelDay(date: string) {
+    let value = funnelMap.get(date);
+
+    if (!value) {
+      value = { sessions: 0, buyViews: 0, checkouts: 0 };
+      funnelMap.set(date, value);
+    }
+
+    return value;
+  }
   const summary: MoneySummary = {
     sales: sales.length,
     gross: 0,
@@ -351,12 +373,14 @@ export function summarizeMoney(
   }
 
   for (const key of input.eventKeys) {
-    const [, , event, source] = key.split(":");
+    const [, date, event, source] = key.split(":");
 
     if (event === "buy_view") {
       row(source || "direct").buyViews += 1;
+      funnelDay(date).buyViews += 1;
     } else if (event === "checkout") {
       row(source || "direct").checkouts += 1;
+      funnelDay(date).checkouts += 1;
     }
   }
 
@@ -365,6 +389,7 @@ export function summarizeMoney(
 
     if (parts[2] === "s") {
       row(parts[7] || "direct").sessions += 1;
+      funnelDay(parts[1]).sessions += 1;
     }
   }
 
@@ -380,11 +405,15 @@ export function summarizeMoney(
   summary.days = Array.from({ length: 30 }, (_, offset) => {
     const date = riyadhDate(now - (29 - offset) * DAY_MS);
     const day = dayMap.get(date);
+    const funnel = funnelMap.get(date);
 
     return {
       date,
       sales: day?.sales ?? 0,
       net: Math.round((day?.net ?? 0) * 100) / 100,
+      sessions: funnel?.sessions ?? 0,
+      buyViews: funnel?.buyViews ?? 0,
+      checkouts: funnel?.checkouts ?? 0,
     };
   });
 
