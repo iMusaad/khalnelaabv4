@@ -6,6 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: "تواصل معنا",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
