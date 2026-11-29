@@ -128,6 +128,12 @@ describe("money", () => {
     });
     expect(tiktok.net).toBeCloseTo(49 - estimateFee(4900) / 100);
     expect(summary.days).toHaveLength(30);
+    expect(summary.days.at(-1)).toMatchObject({
+      sessions: 1,
+      buyViews: 2,
+      checkouts: 1,
+      sales: 1,
+    });
   });
 });
 

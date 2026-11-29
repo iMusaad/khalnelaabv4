@@ -17,6 +17,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "لعبة سريعة",
+  alternates: { canonical: "/quick" },
 };
 
 async function isPaid() {

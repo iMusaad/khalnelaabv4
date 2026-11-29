@@ -6,6 +6,7 @@ import { PRICING } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "الشروط وسياسة الاسترجاع",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

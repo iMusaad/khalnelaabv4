@@ -214,6 +214,46 @@ export default function AdminMoney({ password }: { password: string }) {
       </section>
 
       <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
+        <h2 className="text-lg font-black text-white">يوم بيوم</h2>
+        <p className="mt-1 text-xs font-bold text-white/40">
+          آخر ١٤ يوم. نسبة الشراء = اللي اشتروا ÷ اللي فتحوا صفحة الشراء
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[520px] text-right text-sm">
+            <thead className="text-xs font-black text-white/50">
+              <tr>
+                <th className="py-2">اليوم</th>
+                <th>لعبوا</th>
+                <th>فتحوا الشراء</th>
+                <th>بدأوا الدفع</th>
+                <th>اشتروا</th>
+                <th>نسبة الشراء</th>
+                <th>الصافي</th>
+              </tr>
+            </thead>
+            <tbody className="font-bold text-white/85">
+              {money.days
+                .slice(-14)
+                .reverse()
+                .map((day) => (
+                  <tr key={day.date} className="border-t border-white/5">
+                    <td className="py-2 font-black text-white" dir="ltr">
+                      {day.date.slice(5)}
+                    </td>
+                    <td>{day.sessions}</td>
+                    <td>{day.buyViews}</td>
+                    <td>{day.checkouts}</td>
+                    <td>{day.sales}</td>
+                    <td>{rate(day.sales, day.buyViews)}</td>
+                    <td>{day.net ? riyal(day.net) : "-"}</td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
         <h2 className="text-lg font-black text-white">حسب المصدر</h2>
         <p className="mt-1 text-xs font-bold text-white/40">
           جلسات = لعبوا، شراء = فتحوا صفحة الشراء، دفع = بدأوا الدفع
