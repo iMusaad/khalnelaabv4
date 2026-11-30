@@ -5,7 +5,7 @@ import { isEmailEnabled } from "@/lib/email";
 import { safeNextPath } from "@/lib/licenseCookie";
 
 export const metadata: Metadata = {
-  title: "التفعيل",
+  title: "استرجاع المشتريات",
   robots: { index: false },
 };
 
@@ -17,7 +17,7 @@ export default async function UnlockPage({
   const { code, next, error } = await searchParams;
 
   return (
-    <PageShell title="عندي كود">
+    <PageShell title="استرجاع المشتريات">
       <UnlockForm
         initialCode={code ?? ""}
         next={safeNextPath(next)}

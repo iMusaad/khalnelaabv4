@@ -91,7 +91,7 @@ export default function PendingPayment({
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           <Link href="/unlock" className="btn-primary px-5 py-2 text-sm">
-            عندي كود
+            استرجاع المشتريات
           </Link>
           <Link href="/contact" className="btn-secondary px-5 py-2 text-sm">
             تواصل معنا

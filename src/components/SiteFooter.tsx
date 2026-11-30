@@ -6,7 +6,7 @@ const LINKS = [
   { href: "/terms", label: "الشروط والاسترجاع" },
   { href: "/privacy", label: "الخصوصية" },
   { href: "/contact", label: "تواصل معنا" },
-  { href: "/unlock", label: "عندي كود" },
+  { href: "/unlock", label: "استرجاع المشتريات" },
 ];
 
 export default function SiteFooter() {
