@@ -181,7 +181,7 @@ export default function AdminGifts({ password }: { password: string }) {
             </p>
             <CopyButton text={formatGiftCode(created.code)} />
             <p className="text-xs font-bold text-white/50">
-              يفعّله من صفحة «استرجاع المشتريات»
+              يفعّله من صفحة «اشتريتها قبل؟»
             </p>
           </div>
         )}
