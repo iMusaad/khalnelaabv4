@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import LockIcon from "@/components/LockIcon";
-import { getLicenseSecrets, verifyLicenseCode } from "@/lib/license";
-import { LICENSE_COOKIE, isPaywallEnabled } from "@/lib/licenseCookie";
+import { hasPaidAccess } from "@/lib/paidAccess";
 import { isFreeGame } from "@/lib/trial";
 import Image from "next/image";
 import { posterThumb } from "@/lib/poster";
@@ -19,18 +17,6 @@ export const metadata: Metadata = {
   title: "لعبة سريعة",
   alternates: { canonical: "/quick" },
 };
-
-async function isPaid() {
-  if (!isPaywallEnabled()) {
-    return true;
-  }
-
-  const code = (await cookies()).get(LICENSE_COOKIE)?.value;
-
-  return code
-    ? (await verifyLicenseCode(code, getLicenseSecrets())).valid
-    : false;
-}
 
 const ZOOM_GROUP = ["car", "logo", "geo", "zoom"];
 const GUESS_GROUP = ["scramble", "club", "country"];
@@ -50,7 +36,7 @@ const otherCards = PLAYABLE_CARDS.filter(
 );
 
 export default async function QuickPage() {
-  const paid = await isPaid();
+  const paid = await hasPaidAccess();
 
   function card(game: (typeof PLAYABLE_CARDS)[number]) {
     const href = game.category
