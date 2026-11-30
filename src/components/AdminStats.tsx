@@ -19,33 +19,37 @@ export default function AdminStats({ password }: { password: string }) {
   const [stats, setStats] = useState<StatSummary | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError("");
+  const load = useCallback(
+    async (action?: "reset") => {
+      setLoading(true);
+      setError("");
 
-    try {
-      const response = await fetch("/api/admin/stats", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
-      });
+      try {
+        const response = await fetch("/api/admin/stats", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password, action }),
+        });
 
-      const data = (await response.json().catch(() => null)) as {
-        stats?: StatSummary;
-      } | null;
+        const data = (await response.json().catch(() => null)) as {
+          stats?: StatSummary;
+        } | null;
 
-      if (response.ok && data?.stats) {
-        setStats(data.stats);
-      } else {
-        setError("ما قدرنا نوصل للبيانات، جرّب بعد شوي");
+        if (response.ok && data?.stats) {
+          setStats(data.stats);
+        } else {
+          setError("ما قدرنا نوصل للبيانات، جرّب بعد شوي");
+        }
+      } catch {
+        setError("صار خطأ، جرّب مرة ثانية");
+      } finally {
+        setLoading(false);
       }
-    } catch {
-      setError("صار خطأ، جرّب مرة ثانية");
-    } finally {
-      setLoading(false);
-    }
-  }, [password]);
+    },
+    [password],
+  );
 
   useEffect(() => {
     void load();
@@ -138,6 +142,43 @@ export default function AdminStats({ password }: { password: string }) {
       >
         {loading ? "لحظة..." : "تحديث"}
       </button>
+
+      <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
+        <h2 className="text-lg font-black text-white">تصفير الإحصائيات</h2>
+        <p className="mt-1 text-xs font-bold text-white/40">
+          يمسح الجلسات وزيارات صفحة الشراء. المبيعات والمصاريف ما تنمسح.
+        </p>
+        {confirmReset ? (
+          <div className="mt-4 flex gap-3">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={() => {
+                setConfirmReset(false);
+                void load("reset");
+              }}
+              className="flex-1 rounded-2xl bg-[#ff5a5f] py-3 font-black text-white"
+            >
+              متأكد، صفّر
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmReset(false)}
+              className="btn-secondary flex-1 py-3"
+            >
+              إلغاء
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setConfirmReset(true)}
+            className="btn-secondary mt-4 w-full py-3"
+          >
+            صفّر الإحصائيات
+          </button>
+        )}
+      </section>
     </div>
   );
 }

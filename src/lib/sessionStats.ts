@@ -187,3 +187,26 @@ export async function loadStatSummary(store: KvStore) {
 
   return summarizeStatKeys(keys);
 }
+
+export async function resetStats(store: KvStore, prefixes: string[]) {
+  let removed = 0;
+
+  for (const prefix of prefixes) {
+    const keys: string[] = [];
+    let cursor: string | undefined;
+
+    do {
+      const page = await store.list({ prefix, cursor });
+      keys.push(...page.keys.map((key) => key.name));
+      cursor = page.list_complete ? undefined : page.cursor;
+    } while (cursor);
+
+    for (let i = 0; i < keys.length; i += 50) {
+      await Promise.all(keys.slice(i, i + 50).map((key) => store.delete(key)));
+    }
+
+    removed += keys.length;
+  }
+
+  return removed;
+}
