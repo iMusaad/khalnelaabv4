@@ -5,7 +5,7 @@ import { getReferral } from "@/lib/referral";
 import { STAT_PREFIX, riyadhDate } from "@/lib/sessionStats";
 
 const SALE_PREFIX = "sale:";
-const EVENT_PREFIX = "ev:";
+export const EVENT_PREFIX = "ev:";
 const SPEND_PREFIX = "spend:";
 const EXPENSE_PREFIX = "cost:";
 const EVENT_TTL_SECONDS = 400 * 24 * 60 * 60;
