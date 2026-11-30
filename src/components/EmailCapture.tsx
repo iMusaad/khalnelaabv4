@@ -72,10 +72,10 @@ export default function EmailCapture({ paymentId }: { paymentId: string }) {
       className="space-y-3 rounded-2xl bg-black/25 p-4 text-right"
     >
       <p className="text-base font-black text-white">
-        اكتب إيميلك عشان ما يضيع منك الكود
+        اكتب إيميلك عشان ينربط برخصة اللعبة
       </p>
       <p className="text-xs font-bold text-white/50">
-        نرسل لك الكود عليه، ولو ضاع منك ترجعه بإيميلك من صفحة «عندي كود».
+        ولو ضاع منك ترجعه بإيميلك من صفحة «اشتريتها قبل؟»
       </p>
 
       <input
