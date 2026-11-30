@@ -27,7 +27,7 @@ const STEPS = [
   { title: "اللي يجمع أكثر يفوز", text: "النقاط تنجمع لين آخر لعبة" },
 ];
 
-export default function HomePage() {
+export default function HomePage({ owned = false }: { owned?: boolean }) {
   const router = useRouter();
 
   const [season, setSeason] = useState<Season>(ACTIVE_SEASON);
@@ -113,35 +113,37 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mx-auto mt-5 flex flex-col items-center gap-3.5 sm:mt-[18px] sm:gap-1">
-          <Link
-            href="/buy"
-            prefetch={false}
-            className="flex flex-wrap items-baseline justify-center gap-x-2 text-center text-base font-black text-white/80 transition-colors hover:text-white sm:text-[36px] sm:leading-normal"
-          >
-            <span>{GAME_COUNT} لعبة بـ</span>
+        {!owned && (
+          <div className="mx-auto mt-5 flex flex-col items-center gap-3.5 sm:mt-[18px] sm:gap-1">
+            <Link
+              href="/buy"
+              prefetch={false}
+              className="flex flex-wrap items-baseline justify-center gap-x-2 text-center text-base font-black text-white/80 transition-colors hover:text-white sm:text-[36px] sm:leading-normal"
+            >
+              <span>{GAME_COUNT} لعبة بـ</span>
 
-            {isOnSale() && (
-              <span className="text-white/40 line-through">
-                {PRICING.basePrice}
+              {isOnSale() && (
+                <span className="text-white/40 line-through">
+                  {PRICING.basePrice}
+                </span>
+              )}
+
+              <span className="text-2xl font-black text-[#ffc23d] sm:text-[39px] sm:leading-normal">
+                {getCurrentPrice()} <RiyalSign />
               </span>
-            )}
 
-            <span className="text-2xl font-black text-[#ffc23d] sm:text-[39px] sm:leading-normal">
-              {getCurrentPrice()} <RiyalSign />
-            </span>
+              <span>تصير لكم للأبد بدون اشتراك</span>
+            </Link>
 
-            <span>تصير لكم للأبد بدون اشتراك</span>
-          </Link>
-
-          <Link
-            href="/buy"
-            prefetch={false}
-            className="btn-primary px-6 py-2.5 text-base sm:px-[54px] sm:py-[19px] sm:text-xl"
-          >
-            اشترها الحين
-          </Link>
-        </div>
+            <Link
+              href="/buy"
+              prefetch={false}
+              className="btn-primary px-6 py-2.5 text-base sm:px-[54px] sm:py-[19px] sm:text-xl"
+            >
+              اشترها الحين
+            </Link>
+          </div>
+        )}
 
         <section className="my-auto py-8 sm:mb-0 sm:mt-auto sm:pb-6 sm:pt-5">
           <h2 className="text-center text-2xl font-black sm:text-[22px]">
