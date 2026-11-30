@@ -8,7 +8,7 @@ import { quizQuestions, quizCategoryMeta } from "@/data/quiz";
 import type { QuizCategoryKey, QuizQuestion } from "@/data/quiz";
 import { createDeck, type Deck } from "@/lib/deck";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
-import { TRIAL_LIMITS } from "@/lib/trial";
+import { FREE_QUIZ_CATEGORIES, TRIAL_LIMITS } from "@/lib/trial";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
 const TOTAL_QUESTIONS = 6;
@@ -38,8 +38,12 @@ function drawQuizQuestions(category: QuizCategoryKey, trial: boolean) {
   if (!deck) {
     const questions = quizQuestions[category] ?? [];
 
+    const freeCount = FREE_QUIZ_CATEGORIES.includes(category)
+      ? TRIAL_LIMITS.quiz
+      : 0;
+
     deck = createDeck(
-      trial ? questions.slice(0, TRIAL_LIMITS.quiz) : questions,
+      trial ? questions.slice(0, freeCount) : questions.slice(freeCount),
       `quiz-${category}${trial ? "-trial" : ""}`,
     );
 

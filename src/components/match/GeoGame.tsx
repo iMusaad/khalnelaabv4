@@ -20,7 +20,7 @@ type Phase = "first" | "second" | "revealed";
 
 type Point = { lat: number; lon: number };
 
-const placeDeck = createDeck(GEO_PLACES, "geo");
+const placeDeck = createDeck(GEO_PLACES.slice(TRIAL_LIMITS.geo), "geo");
 
 const trialPlaceDeck = createDeck(
   GEO_PLACES.slice(0, TRIAL_LIMITS.geo),

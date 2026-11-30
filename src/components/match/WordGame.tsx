@@ -56,7 +56,7 @@ type WordRoundState = {
 
 const playableWords = WORDS.filter((word) => isPlayableWord(word.answer));
 
-const wordDeck = createDeck(playableWords, "word");
+const wordDeck = createDeck(playableWords.slice(TRIAL_LIMITS.word), "word");
 
 const trialWordDeck = createDeck(
   playableWords.slice(0, TRIAL_LIMITS.word),
