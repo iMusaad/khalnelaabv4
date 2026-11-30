@@ -75,7 +75,7 @@ export default function EmailCapture({ paymentId }: { paymentId: string }) {
         اكتب إيميلك عشان ينربط برخصة اللعبة
       </p>
       <p className="text-xs font-bold text-white/50">
-        ولو ضاع منك ترجعه بإيميلك من صفحة «اشتريتها قبل؟».
+        ولو ضاع منك ترجعه بإيميلك من صفحة «اشتريتها قبل؟»
       </p>
 
       <input
