@@ -14,6 +14,7 @@ export type QuizQuestion = {
   question: string;
   answer: string;
   image?: string;
+  credit?: string;
   options?: string[];
 };
 

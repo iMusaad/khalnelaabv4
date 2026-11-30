@@ -353,4 +353,25 @@ export const geographyQuestions: QuizQuestion[] = [
     answer: "برازيليا",
     options: ["ريو دي جانيرو", "ساو باولو", "برازيليا", "سلفادور"],
   },
+  {
+    question: "في أي دولة يقع هذا المعبد الأثري؟",
+    answer: "كمبوديا",
+    image: "/images/angkor.jpg",
+    credit: "Photo: Satdeep Gill · CC BY-SA 4.0 · Wikimedia Commons",
+    options: ["تايلاند", "كمبوديا", "فيتنام", "لاوس"],
+  },
+  {
+    question: "في أي دولة يقع هذا الهرم؟",
+    answer: "المكسيك",
+    image: "/images/chichen.jpg",
+    credit: "Photo: Daniel Schwen · CC BY-SA 4.0 · Wikimedia Commons",
+    options: ["مصر", "المكسيك", "بيرو", "غواتيمالا"],
+  },
+  {
+    question: "في أي دولة يقع أكبر مسطح ملحي في العالم الظاهر في الصورة؟",
+    answer: "بوليفيا",
+    image: "/images/uyuni.jpg",
+    credit: "Photo: Diego Delso · CC BY-SA 4.0 · Wikimedia Commons",
+    options: ["تشيلي", "بوليفيا", "بيرو", "الأرجنتين"],
+  },
 ];
