@@ -19,4 +19,6 @@ export const WORDS = [
   { answer: "بطاطس", category: "خضار" },
   { answer: "كنافة", category: "حلى" },
   { answer: "بسكوت", category: "سناك" },
+  { answer: "ملعقة", category: "أداة في المطبخ" },
+  { answer: "مروحة", category: "جهاز في البيت" },
 ];

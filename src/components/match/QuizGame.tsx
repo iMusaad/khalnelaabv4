@@ -8,7 +8,7 @@ import { quizQuestions, quizCategoryMeta } from "@/data/quiz";
 import type { QuizCategoryKey, QuizQuestion } from "@/data/quiz";
 import { createDeck, type Deck } from "@/lib/deck";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
-import { TRIAL_LIMITS } from "@/lib/trial";
+import { FREE_QUIZ_CATEGORIES, TRIAL_LIMITS } from "@/lib/trial";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
 const TOTAL_QUESTIONS = 6;
@@ -38,8 +38,12 @@ function drawQuizQuestions(category: QuizCategoryKey, trial: boolean) {
   if (!deck) {
     const questions = quizQuestions[category] ?? [];
 
+    const freeCount = FREE_QUIZ_CATEGORIES.includes(category)
+      ? TRIAL_LIMITS.quiz
+      : 0;
+
     deck = createDeck(
-      trial ? questions.slice(0, TRIAL_LIMITS.quiz) : questions,
+      trial ? questions.slice(0, freeCount) : questions.slice(freeCount),
       `quiz-${category}${trial ? "-trial" : ""}`,
     );
 
@@ -301,11 +305,21 @@ export default function QuizGame({
 
           <div className="rounded-3xl bg-[#221a3f] p-5 sm:p-6 shadow-[0_6px_0_#140f29]">
             {current.image && (
-              <img
-                src={current.image}
-                alt=""
-                className="mx-auto mb-5 block h-auto max-h-[220px] w-auto max-w-full rounded-2xl sm:max-h-[260px]"
-              />
+              <figure className="mb-5">
+                <img
+                  src={current.image}
+                  alt=""
+                  className="mx-auto block h-auto max-h-[220px] w-auto max-w-full rounded-2xl sm:max-h-[260px]"
+                />
+                {current.credit && (
+                  <figcaption
+                    className="mt-1 text-center text-[10px] font-bold text-white/35"
+                    dir="ltr"
+                  >
+                    {current.credit}
+                  </figcaption>
+                )}
+              </figure>
             )}
 
             <p className="text-xl font-black leading-relaxed text-white sm:text-2xl">

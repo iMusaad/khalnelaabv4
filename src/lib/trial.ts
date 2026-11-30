@@ -3,9 +3,9 @@ export const FREE_GAMES = ["geo", "word", "quiz"];
 export const FREE_QUIZ_CATEGORIES = ["geography"];
 
 export const TRIAL_LIMITS = {
-  geo: 12,
-  word: 15,
-  quiz: 12,
+  geo: 3,
+  word: 2,
+  quiz: 6,
 };
 
 export function isFreeGame(game: string | null, category?: string | null) {
