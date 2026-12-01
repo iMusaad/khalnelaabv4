@@ -10,7 +10,7 @@ import { createDeck } from "@/lib/deck";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
-const ITEMS_PER_ROUND = 2;
+const ITEMS_PER_ROUND = 4;
 
 const ZOOM_LEVELS = [3.4, 1.9, 1];
 
