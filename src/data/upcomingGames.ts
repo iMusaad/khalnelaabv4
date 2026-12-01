@@ -1,4 +1,5 @@
 import { FOCUS_CLIPS } from "@/data/focus";
+import { quizQuestions } from "@/data/quiz";
 import { LETTERS, LETTER_QUESTIONS } from "@/data/letters";
 import { ZOOM_CATEGORIES, ZOOM_ITEMS } from "@/data/zoom";
 
@@ -8,6 +9,7 @@ export type UpcomingGame = {
   image?: string;
   content: string[];
   planned?: boolean;
+  href?: string;
 };
 
 export const UPCOMING_GAMES: UpcomingGame[] = [
@@ -42,6 +44,20 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
     ),
   },
   {
+    id: "quiz-dialects",
+    name: "أسئلة لهجات",
+    image: "/images/posters/Quiz-dialects.png",
+    content: [`${quizQuestions.dialects.length} سؤال`, "مخفية حالياً"],
+    href: "/match?game=quiz&category=dialects",
+  },
+  {
+    id: "quiz-friends",
+    name: "أسئلة فرندز",
+    image: "/images/posters/Quiz-friends.png",
+    content: [`${quizQuestions.friends.length} سؤال`, "مخفية حالياً"],
+    href: "/match?game=quiz&category=friends",
+  },
+  {
     id: "charades",
     name: "ولا كلمة",
     content: [
@@ -53,5 +69,5 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
 ];
 
 export const UPCOMING_GAME_IDS = UPCOMING_GAMES.filter(
-  (game) => !game.planned,
+  (game) => !game.planned && !game.href,
 ).map((game) => game.id);

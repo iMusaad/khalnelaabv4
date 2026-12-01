@@ -50,7 +50,7 @@ export default function AdminUpcoming() {
               </span>
             ) : (
               <Link
-                href={`/match?game=${game.id}`}
+                href={game.href ?? `/match?game=${game.id}`}
                 className="btn-primary mt-auto w-fit px-5 py-2 text-sm"
               >
                 جرّبها

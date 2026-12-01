@@ -11,7 +11,11 @@ import { UPCOMING_GAME_IDS } from "@/data/upcomingGames";
 import { useEffect } from "react";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import PixelHero from "@/components/PixelHero";
-import { quizCategoryList, type QuizCategoryKey } from "@/data/quiz/meta";
+import {
+  allQuizCategoryList,
+  quizCategoryMeta,
+  type QuizCategoryKey,
+} from "@/data/quiz/meta";
 import { QUIZ_LABELS } from "@/data/quizCards";
 import { trackEvent } from "@/lib/analytics";
 import { getDefaultRounds } from "@/lib/matchQueue";
@@ -139,7 +143,7 @@ type SetupCard = {
 function toCards(games: typeof GAMES): SetupCard[] {
   return games.flatMap<SetupCard>((game) =>
     game.id === "quiz"
-      ? quizCategoryList.map((category) => ({
+      ? allQuizCategoryList.map((category) => ({
           key: `quiz-${category.key}`,
           game: game.id,
           category: category.key,
@@ -318,12 +322,14 @@ export default function SetupGame({
           !UPCOMING_GAME_IDS.includes(game.id) || game.id === pinnedGame,
       );
 
-  const visibleCards = toCards(visibleGames).filter(
-    (card) =>
-      !isQuickMode ||
-      !card.category ||
-      quizCategories.length === 0 ||
-      quizCategories.includes(card.category),
+  const visibleCards = toCards(visibleGames).filter((card) =>
+    !card.category
+      ? true
+      : isQuickMode
+        ? quizCategories.length === 0
+          ? !quizCategoryMeta[card.category].hidden
+          : quizCategories.includes(card.category)
+        : !quizCategoryMeta[card.category].hidden,
   );
 
   const minutes = estimateMinutes(selectedGames, quizCategories.length);
