@@ -11,7 +11,7 @@ import { readRoundState, writeRoundState } from "@/lib/roundState";
 import { FREE_QUIZ_CATEGORIES, TRIAL_LIMITS } from "@/lib/trial";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
-const TOTAL_QUESTIONS = 10;
+const TOTAL_QUESTIONS = 6;
 
 type QuizRoundState = {
   questions: QuizQuestion[];
