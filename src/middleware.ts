@@ -18,6 +18,13 @@ export async function middleware(request: NextRequest) {
     }
   }
 
+  if (request.nextUrl.pathname.startsWith("/special")) {
+    const url = new URL("/buy", request.url);
+    url.searchParams.set("next", request.nextUrl.pathname);
+
+    return NextResponse.redirect(url);
+  }
+
   const params = request.nextUrl.searchParams;
   const game = params.get("game");
 
@@ -35,5 +42,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/match", "/play"],
+  matcher: ["/match", "/play", "/special/:path*"],
 };

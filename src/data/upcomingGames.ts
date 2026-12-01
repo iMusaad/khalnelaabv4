@@ -3,8 +3,18 @@ import { quizQuestions } from "@/data/quiz";
 import { LETTERS, LETTER_QUESTIONS } from "@/data/letters";
 import { ZOOM_CATEGORIES, ZOOM_ITEMS } from "@/data/zoom";
 
+export const UPCOMING_GROUPS = {
+  special: "ألعاب خاصة",
+  quiz: "أسئلة وأجوبة",
+  foreign: "فن أجنبي",
+  games: "ألعاب",
+} as const;
+
+export type UpcomingGroup = keyof typeof UPCOMING_GROUPS;
+
 export type UpcomingGame = {
   id: string;
+  group: UpcomingGroup;
   name: string;
   image?: string;
   content: string[];
@@ -15,6 +25,7 @@ export type UpcomingGame = {
 export const UPCOMING_GAMES: UpcomingGame[] = [
   {
     id: "letters",
+    group: "games",
     name: "خلية الحروف",
     image: "/images/posters/Lettersgame.png",
     content: [
@@ -24,18 +35,21 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
   },
   {
     id: "focus",
+    group: "games",
     name: "ركز يانايم",
     image: "/images/posters/Focusgame.png",
     content: [`${FOCUS_CLIPS.length} مقطع`, "مخفية حالياً"],
   },
   {
     id: "categories",
+    group: "special",
     name: "إنسان حيوان نبات جماد بلاد",
     image: "/images/posters/Categoriesgame-2.png",
     content: ["مخفية حالياً"],
   },
   {
     id: "zoom",
+    group: "games",
     name: "عينك عالبوستر",
     image: "/images/posters/Postergame.png",
     content: Object.entries(ZOOM_CATEGORIES).map(
@@ -45,6 +59,7 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
   },
   {
     id: "quiz-dialects",
+    group: "quiz",
     name: "أسئلة لهجات",
     image: "/images/posters/Quiz-dialects.png",
     content: [`${quizQuestions.dialects.length} سؤال`, "مخفية حالياً"],
@@ -52,13 +67,29 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
   },
   {
     id: "quiz-friends",
+    group: "foreign",
     name: "أسئلة فرندز",
     image: "/images/posters/Quiz-friends.png",
     content: [`${quizQuestions.friends.length} سؤال`, "مخفية حالياً"],
     href: "/match?game=quiz&category=friends",
   },
   {
+    id: "special-dakheel",
+    group: "special",
+    name: "مين الدخيل؟",
+    content: ["كل لاعب يمسح كود ويشوف دوره"],
+    href: "/special/dakheel",
+  },
+  {
+    id: "special-mafia",
+    group: "special",
+    name: "المافيا",
+    content: ["كل لاعب يمسح كود ويشوف دوره"],
+    href: "/special/mafia",
+  },
+  {
     id: "charades",
+    group: "games",
     name: "ولا كلمة",
     content: [
       "مخططة، ما بديناها",
