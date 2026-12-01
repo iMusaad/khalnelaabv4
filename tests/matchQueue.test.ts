@@ -25,7 +25,7 @@ describe("buildRoundQueue", () => {
     const queue = buildRoundQueue(["word", "wheel"], { word: 6, wheel: 3 }, []);
 
     expect(queue.filter((round) => round.game === "word")).toHaveLength(2);
-    expect(queue.filter((round) => round.game === "wheel")).toHaveLength(1);
+    expect(queue.filter((round) => round.game === "wheel")).toHaveLength(2);
   });
 });
 

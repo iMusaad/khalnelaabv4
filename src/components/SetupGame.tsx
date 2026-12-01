@@ -156,7 +156,7 @@ const MINUTES_PER_ROUND: Record<SetupGameId, number> = {
   scramble: 6,
   wheel: 6,
   categories: 4,
-  draw: 6,
+  draw: 4,
   logo: 3,
   country: 5,
   club: 5,

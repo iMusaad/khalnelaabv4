@@ -43,7 +43,7 @@ export const DEFAULT_ROUNDS: Record<GameType, number> = {
   word: 2,
   quiz: 1,
   scramble: 2,
-  wheel: 1,
+  wheel: 2,
   categories: 1,
   draw: 1,
   logo: 1,
