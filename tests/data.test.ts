@@ -8,7 +8,7 @@ import { COUNTRY_FACTS, GULF_COUNTRY_IDS } from "@/data/countryFacts";
 import { CATEGORY_LETTERS } from "@/data/categories";
 import { LOGOS } from "@/data/logos";
 import { PROVERB_PUZZLES } from "@/data/proverbs";
-import { quizCategoryList, quizQuestions } from "@/data/quiz";
+import { allQuizCategoryList, quizQuestions } from "@/data/quiz";
 import { WHO_GAME } from "@/data/scramble";
 import { WHEEL_LETTER_ROWS, WHEEL_PUZZLES, WHEEL_SEGMENTS } from "@/data/wheel";
 import { WORDS } from "@/data/words";
@@ -24,13 +24,13 @@ function duplicates(values: string[]) {
 
 describe("quiz questions", () => {
   it("has a question list for every category", () => {
-    for (const { key } of quizCategoryList) {
+    for (const { key } of allQuizCategoryList) {
       expect(quizQuestions[key].length).toBeGreaterThanOrEqual(6);
     }
   });
 
   it("keeps every answer inside its options", () => {
-    for (const { key } of quizCategoryList) {
+    for (const { key } of allQuizCategoryList) {
       for (const question of quizQuestions[key]) {
         if (question.options) {
           expect(question.options, question.question).toContain(
@@ -43,7 +43,7 @@ describe("quiz questions", () => {
   });
 
   it("has no repeated questions in a category", () => {
-    for (const { key } of quizCategoryList) {
+    for (const { key } of allQuizCategoryList) {
       const texts = quizQuestions[key].map(
         (question) => `${question.question}|${question.image ?? ""}`,
       );
@@ -53,7 +53,7 @@ describe("quiz questions", () => {
   });
 
   it("points every question image to an existing file", () => {
-    for (const { key } of quizCategoryList) {
+    for (const { key } of allQuizCategoryList) {
       for (const question of quizQuestions[key]) {
         if (question.image) {
           expect(publicFileExists(question.image), question.image).toBe(true);

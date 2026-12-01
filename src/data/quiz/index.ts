@@ -9,6 +9,7 @@ import type { QuizCategoryKey } from "./meta";
 export {
   quizCategoryMeta,
   quizCategoryList,
+  allQuizCategoryList,
   type QuizCategoryKey,
 } from "./meta";
 
