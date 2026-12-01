@@ -2,6 +2,8 @@ import { seerahQuestions } from "./seerah";
 import { saudiQuestions } from "./saudi";
 import { footballQuestions } from "./football";
 import { geographyQuestions } from "./geography";
+import { dialectsQuestions } from "./dialects";
+import { friendsQuestions } from "./friends";
 import type { QuizCategoryKey } from "./meta";
 
 export {
@@ -23,4 +25,6 @@ export const quizQuestions: Record<QuizCategoryKey, QuizQuestion[]> = {
   saudi: saudiQuestions,
   football: footballQuestions,
   geography: geographyQuestions,
+  dialects: dialectsQuestions,
+  friends: friendsQuestions,
 };
