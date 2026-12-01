@@ -26,11 +26,13 @@ function riyal(value: number) {
 
 function Card({
   label,
+  term,
   value,
   hint,
   tone = "text-white",
 }: {
   label: string;
+  term: string;
   value: string;
   hint?: string;
   tone?: string;
@@ -41,8 +43,41 @@ function Card({
         {value}
       </p>
       <p className="mt-1 text-sm font-bold text-white/55">{label}</p>
+      <p dir="ltr" className="mt-0.5 text-xs font-bold text-[#ffc23d]/70">
+        {term}
+      </p>
       {hint && <p className="mt-0.5 text-xs font-bold text-white/35">{hint}</p>}
     </div>
+  );
+}
+
+function SectionTitle({ label, term }: { label: string; term: string }) {
+  return (
+    <h2 className="flex flex-wrap items-baseline gap-x-2 text-lg font-black text-white">
+      {label}
+      <span dir="ltr" className="text-xs font-bold text-[#ffc23d]/70">
+        {term}
+      </span>
+    </h2>
+  );
+}
+
+function Th({
+  label,
+  term,
+  className,
+}: {
+  label: string;
+  term: string;
+  className?: string;
+}) {
+  return (
+    <th className={`whitespace-nowrap px-1 ${className ?? ""}`}>
+      <span className="block">{label}</span>
+      <span dir="ltr" className="block text-[10px] text-[#ffc23d]/70">
+        {term}
+      </span>
+    </th>
   );
 }
 
@@ -149,32 +184,56 @@ export default function AdminMoney({ password }: { password: string }) {
       <div className="grid grid-cols-3 gap-3">
         <Card
           label="اليوم"
+          term="Daily net revenue"
           value={`${riyal(money.today.net)}`}
           hint={`${money.today.sales} بيعة`}
         />
         <Card
           label="آخر ٧ أيام"
+          term="Weekly net revenue"
           value={`${riyal(money.week.net)}`}
           hint={`${money.week.sales} بيعة`}
         />
         <Card
           label="آخر ٣٠ يوم"
+          term="Monthly net revenue"
           value={`${riyal(money.month.net)}`}
           hint={`${money.month.sales} بيعة`}
         />
       </div>
 
       <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
-        <h2 className="text-lg font-black text-white">من البداية</h2>
+        <SectionTitle label="من البداية" term="All-time" />
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <Card label="عدد البيعات" value={`${money.sales}`} />
-          <Card label="الإجمالي" value={riyal(money.gross)} />
-          <Card label="رسوم الدفع" value={cost(money.fees)} />
-          <Card label="عمولات المسوّقين" value={cost(money.commissions)} />
-          <Card label="صرف الإعلانات" value={cost(money.spend)} />
-          <Card label="المصاريف" value={cost(money.expenses)} />
+          <Card label="عدد البيعات" term="Orders" value={`${money.sales}`} />
+          <Card
+            label="الإجمالي"
+            term="Gross revenue"
+            value={riyal(money.gross)}
+          />
+          <Card
+            label="رسوم الدفع"
+            term="Payment fees"
+            value={cost(money.fees)}
+          />
+          <Card
+            label="عمولات المسوّقين"
+            term="Affiliate commissions"
+            value={cost(money.commissions)}
+          />
+          <Card
+            label="صرف الإعلانات"
+            term="Ad spend"
+            value={cost(money.spend)}
+          />
+          <Card
+            label="المصاريف"
+            term="Operating expenses"
+            value={cost(money.expenses)}
+          />
           <Card
             label="الربح بعد كل شي"
+            term="Net profit"
             value={riyal(money.profit)}
             tone={money.profit >= 0 ? "text-[#4ade80]" : "text-[#ff7a7f]"}
           />
@@ -186,7 +245,7 @@ export default function AdminMoney({ password }: { password: string }) {
       </section>
 
       <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
-        <h2 className="text-lg font-black text-white">الصافي آخر ٣٠ يوم</h2>
+        <SectionTitle label="الصافي آخر ٣٠ يوم" term="Net revenue trend" />
         <div className="mt-4 flex h-32 items-end gap-1" dir="ltr">
           {money.days.map((day) => (
             <div
@@ -214,7 +273,7 @@ export default function AdminMoney({ password }: { password: string }) {
       </section>
 
       <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
-        <h2 className="text-lg font-black text-white">يوم بيوم</h2>
+        <SectionTitle label="يوم بيوم" term="Daily funnel" />
         <p className="mt-1 text-xs font-bold text-white/40">
           آخر ١٤ يوم. نسبة الشراء = اللي اشتروا ÷ اللي فتحوا صفحة الشراء
         </p>
@@ -222,13 +281,13 @@ export default function AdminMoney({ password }: { password: string }) {
           <table className="w-full min-w-[520px] text-right text-sm">
             <thead className="text-xs font-black text-white/50">
               <tr>
-                <th className="py-2">اليوم</th>
-                <th>لعبوا</th>
-                <th>فتحوا الشراء</th>
-                <th>بدأوا الدفع</th>
-                <th>اشتروا</th>
-                <th>نسبة الشراء</th>
-                <th>الصافي</th>
+                <Th className="py-2" label="اليوم" term="Date" />
+                <Th label="لعبوا" term="Sessions" />
+                <Th label="فتحوا الشراء" term="Pricing page views" />
+                <Th label="بدأوا الدفع" term="Checkouts started" />
+                <Th label="اشتروا" term="Purchases" />
+                <Th label="نسبة الشراء" term="Conversion rate" />
+                <Th label="الصافي" term="Net revenue" />
               </tr>
             </thead>
             <tbody className="font-bold text-white/85">
@@ -254,7 +313,7 @@ export default function AdminMoney({ password }: { password: string }) {
       </section>
 
       <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
-        <h2 className="text-lg font-black text-white">حسب المصدر</h2>
+        <SectionTitle label="حسب المصدر" term="Channel attribution" />
         <p className="mt-1 text-xs font-bold text-white/40">
           جلسات = لعبوا، شراء = فتحوا صفحة الشراء، دفع = بدأوا الدفع
         </p>
@@ -262,16 +321,16 @@ export default function AdminMoney({ password }: { password: string }) {
           <table className="w-full min-w-[640px] text-right text-sm">
             <thead className="text-xs font-black text-white/50">
               <tr>
-                <th className="py-2">المصدر</th>
-                <th>جلسات</th>
-                <th>شراء</th>
-                <th>دفع</th>
-                <th>بيعات</th>
-                <th>التحويل</th>
-                <th>الصافي</th>
-                <th>الصرف</th>
-                <th>تكلفة العميل</th>
-                <th>العائد</th>
+                <Th className="py-2" label="المصدر" term="Channel" />
+                <Th label="جلسات" term="Sessions" />
+                <Th label="شراء" term="Views" />
+                <Th label="دفع" term="Checkouts" />
+                <Th label="بيعات" term="Purchases" />
+                <Th label="التحويل" term="CVR" />
+                <Th label="الصافي" term="Net revenue" />
+                <Th label="الصرف" term="Ad spend" />
+                <Th label="تكلفة العميل" term="CAC" />
+                <Th label="العائد" term="ROAS" />
               </tr>
             </thead>
             <tbody className="font-bold text-white/85">
@@ -321,7 +380,7 @@ export default function AdminMoney({ password }: { password: string }) {
       </section>
 
       <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
-        <h2 className="text-lg font-black text-white">صرف الإعلانات</h2>
+        <SectionTitle label="صرف الإعلانات" term="Ad spend log" />
         <form onSubmit={handleSpend} className="mt-4 grid gap-3 sm:grid-cols-4">
           <input
             type="date"
@@ -396,7 +455,7 @@ export default function AdminMoney({ password }: { password: string }) {
       </section>
 
       <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
-        <h2 className="text-lg font-black text-white">المصاريف</h2>
+        <SectionTitle label="المصاريف" term="Expenses" />
         <p className="mt-1 text-xs font-bold text-white/40">
           كل شي صرفته على المشروع غير الإعلانات، مثل الاشتراكات والاستضافة.
         </p>
@@ -470,7 +529,7 @@ export default function AdminMoney({ password }: { password: string }) {
       </section>
 
       <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
-        <h2 className="text-lg font-black text-white">آخر البيعات</h2>
+        <SectionTitle label="آخر البيعات" term="Recent orders" />
         <ul className="mt-4 space-y-2">
           {money.recent.length === 0 && (
             <li className="text-center text-sm font-bold text-white/40">
