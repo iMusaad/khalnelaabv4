@@ -126,6 +126,8 @@ const GAMES: {
 
 const MAX_SESSION_GAMES = 5;
 
+const MIN_SESSION_GAMES = 2;
+
 type SetupCard = {
   key: string;
   game: SetupGameId;
@@ -326,12 +328,17 @@ export default function SetupGame({
 
   const minutes = estimateMinutes(selectedGames, quizCategories.length);
 
+  const availableGames = visibleCards.filter(
+    (card) => !isCardPaywalled(card),
+  ).length;
+
   const requiredGames = isQuickMode
     ? 1
-    : Math.min(
-        MAX_SESSION_GAMES,
-        visibleCards.filter((card) => !isCardPaywalled(card)).length,
-      );
+    : Math.min(MIN_SESSION_GAMES, availableGames);
+
+  const maxGames = isQuickMode
+    ? 1
+    : Math.min(MAX_SESSION_GAMES, availableGames);
 
   const missingGames = Math.max(0, requiredGames - selectedCount);
 
@@ -511,7 +518,7 @@ export default function SetupGame({
         ) : (
           <div>
             <p className="mb-3 text-center text-sm font-black text-[#ffc23d]">
-              اخترتوا {selectedCount} من {requiredGames}
+              اخترتوا {selectedCount} من {maxGames}
             </p>
 
             <div className="grid gap-4 lg:grid-cols-[4fr_3fr]">
