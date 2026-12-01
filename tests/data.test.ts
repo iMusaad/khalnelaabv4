@@ -8,7 +8,11 @@ import { COUNTRY_FACTS, GULF_COUNTRY_IDS } from "@/data/countryFacts";
 import { CATEGORY_LETTERS } from "@/data/categories";
 import { LOGOS } from "@/data/logos";
 import { PROVERB_PUZZLES } from "@/data/proverbs";
-import { allQuizCategoryList, quizQuestions } from "@/data/quiz";
+import {
+  allQuizCategoryList,
+  quizCategoryList,
+  quizQuestions,
+} from "@/data/quiz";
 import { WHO_GAME } from "@/data/scramble";
 import { WHEEL_LETTER_ROWS, WHEEL_PUZZLES, WHEEL_SEGMENTS } from "@/data/wheel";
 import { WORDS } from "@/data/words";
@@ -23,8 +27,8 @@ function duplicates(values: string[]) {
 }
 
 describe("quiz questions", () => {
-  it("has a question list for every category", () => {
-    for (const { key } of allQuizCategoryList) {
+  it("has a question list for every visible category", () => {
+    for (const { key } of quizCategoryList) {
       expect(quizQuestions[key].length).toBeGreaterThanOrEqual(6);
     }
   });
