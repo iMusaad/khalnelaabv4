@@ -58,6 +58,18 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
     href: "/match?game=quiz&category=friends",
   },
   {
+    id: "special-dakheel",
+    name: "مين الدخيل؟",
+    content: ["ألعاب خاصة", "كل لاعب يمسح كود ويشوف دوره"],
+    href: "/special/dakheel",
+  },
+  {
+    id: "special-mafia",
+    name: "المافيا",
+    content: ["ألعاب خاصة", "كل لاعب يمسح كود ويشوف دوره"],
+    href: "/special/mafia",
+  },
+  {
     id: "charades",
     name: "ولا كلمة",
     content: [
