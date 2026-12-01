@@ -1,4 +1,4 @@
-import { quizCategoryList, type QuizCategoryKey } from "@/data/quiz/meta";
+import { quizCategoryMeta, type QuizCategoryKey } from "@/data/quiz/meta";
 import { shuffle } from "@/lib/deck";
 
 export type GameType =
@@ -63,7 +63,7 @@ export function isGameType(value: string | null): value is GameType {
 export function isQuizCategory(value: string | null): value is QuizCategoryKey {
   return (
     value !== null &&
-    quizCategoryList.some((category) => category.key === value)
+    Object.prototype.hasOwnProperty.call(quizCategoryMeta, value)
   );
 }
 
