@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import AdminDevices from "@/components/AdminDevices";
 import AdminGifts from "@/components/AdminGifts";
@@ -153,6 +154,13 @@ export default function AdminPanel() {
             </button>
           ))}
         </div>
+
+        <Link
+          href="/admin/metrics"
+          className="rounded-lg px-3 py-2 text-sm font-black text-[#ffc23d] hover:text-white"
+        >
+          المؤشرات
+        </Link>
 
         <button
           type="button"
