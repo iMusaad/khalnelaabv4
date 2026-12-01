@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { SOURCE_LABELS, sourceLabel } from "@/lib/attribution";
+import { dailyCsv } from "@/lib/csv";
 import { riyadhDate } from "@/lib/sessionStats";
 import {
   EXPENSE_CATEGORIES,
@@ -79,6 +80,17 @@ function Th({
       </span>
     </th>
   );
+}
+
+function downloadCsv(days: MoneySummary["days"]) {
+  const blob = new Blob([dailyCsv(days)], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = `khalnelab-daily-${riyadhDate()}.csv`;
+  link.click();
+  URL.revokeObjectURL(url);
 }
 
 function rate(part: number, whole: number) {
@@ -273,7 +285,16 @@ export default function AdminMoney({ password }: { password: string }) {
       </section>
 
       <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
-        <SectionTitle label="يوم بيوم" term="Daily funnel" />
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <SectionTitle label="يوم بيوم" term="Daily funnel" />
+          <button
+            type="button"
+            onClick={() => downloadCsv(money.days)}
+            className="btn-secondary px-4 py-2 text-sm"
+          >
+            نزّل CSV
+          </button>
+        </div>
         <p className="mt-1 text-xs font-bold text-white/40">
           آخر ١٤ يوم. نسبة الشراء = اللي اشتروا ÷ اللي فتحوا صفحة الشراء
         </p>

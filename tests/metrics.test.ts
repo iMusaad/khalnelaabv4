@@ -20,7 +20,10 @@ function money(overrides: Partial<MoneySummary> = {}): MoneySummary {
       {
         date: "2026-12-01",
         sales: 7,
+        codeSales: 4,
+        gross: 303,
         net: 290,
+        spend: 0,
         sessions: 16,
         buyViews: 20,
         checkouts: 10,

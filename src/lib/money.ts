@@ -78,7 +78,10 @@ export type MoneySummary = {
   days: {
     date: string;
     sales: number;
+    codeSales: number;
+    gross: number;
     net: number;
+    spend: number;
     sessions: number;
     buyViews: number;
     checkouts: number;
@@ -295,7 +298,11 @@ export function summarizeMoney(
   }
 
   const sales = [...input.sales].sort((a, b) => b.at.localeCompare(a.at));
-  const dayMap = new Map<string, { sales: number; net: number }>();
+  const dayMap = new Map<
+    string,
+    { sales: number; codeSales: number; gross: number; net: number }
+  >();
+  const spendMap = new Map<string, number>();
   const funnelMap = new Map<
     string,
     { sessions: number; buyViews: number; checkouts: number }
@@ -352,8 +359,15 @@ export function summarizeMoney(
       }
     }
 
-    const day = dayMap.get(date) ?? { sales: 0, net: 0 };
+    const day = dayMap.get(date) ?? {
+      sales: 0,
+      codeSales: 0,
+      gross: 0,
+      net: 0,
+    };
     day.sales += 1;
+    day.codeSales += sale.ref ? 1 : 0;
+    day.gross += sale.amount;
     day.net += net;
     dayMap.set(date, day);
 
@@ -365,6 +379,7 @@ export function summarizeMoney(
 
   for (const spend of input.spends) {
     summary.spend += spend.amount;
+    spendMap.set(spend.date, (spendMap.get(spend.date) ?? 0) + spend.amount);
     row(spend.platform).spend += spend.amount;
   }
 
@@ -410,7 +425,10 @@ export function summarizeMoney(
     return {
       date,
       sales: day?.sales ?? 0,
+      codeSales: day?.codeSales ?? 0,
+      gross: toRiyals(day?.gross ?? 0),
       net: Math.round((day?.net ?? 0) * 100) / 100,
+      spend: Math.round((spendMap.get(date) ?? 0) * 100) / 100,
       sessions: funnel?.sessions ?? 0,
       buyViews: funnel?.buyViews ?? 0,
       checkouts: funnel?.checkouts ?? 0,

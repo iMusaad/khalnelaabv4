@@ -133,6 +133,15 @@ describe("money", () => {
       buyViews: 2,
       checkouts: 1,
       sales: 1,
+      codeSales: 0,
+      gross: 49,
+      spend: 100,
+    });
+    expect(summary.days.at(-11)).toMatchObject({
+      sales: 1,
+      codeSales: 1,
+      gross: 39,
+      spend: 0,
     });
   });
 });
