@@ -6,6 +6,8 @@ export const QUIZ_LABELS: Record<QuizCategoryKey, string> = {
   saudi: "السعودية",
   football: "كورة",
   geography: "جغرافيا",
+  dialects: "لهجات",
+  friends: "فرندز",
 };
 
 export const QUIZ_COLORS: Record<QuizCategoryKey, string> = {
@@ -13,6 +15,8 @@ export const QUIZ_COLORS: Record<QuizCategoryKey, string> = {
   saudi: "#005430",
   football: "#2f9bff",
   geography: "#c27700",
+  dialects: "#8a4fd8",
+  friends: "#d6336c",
 };
 
 export type PlayableCard = HomeGame & {
