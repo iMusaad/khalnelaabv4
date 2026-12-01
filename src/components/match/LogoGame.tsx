@@ -10,7 +10,7 @@ import { createDeck } from "@/lib/deck";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
-const LOGOS_PER_ROUND = 4;
+const LOGOS_PER_ROUND = 8;
 
 const DEFAULT_START_ZOOM = 7;
 

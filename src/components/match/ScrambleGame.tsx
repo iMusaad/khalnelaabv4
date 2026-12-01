@@ -10,7 +10,7 @@ import { createDeck } from "@/lib/deck";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
-const TOTAL_ROUNDS = 1;
+const TOTAL_ROUNDS = 3;
 
 type TeamSide = "side1" | "side2";
 

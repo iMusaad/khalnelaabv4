@@ -10,7 +10,7 @@ import { readRoundState, writeRoundState } from "@/lib/roundState";
 import { TRIAL_LIMITS } from "@/lib/trial";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
-const PLACES_PER_ROUND = 3;
+const PLACES_PER_ROUND = 5;
 
 const TEAM_COLORS = { side1: "#ff5a5f", side2: "#2f9bff" } as const;
 
