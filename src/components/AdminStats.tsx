@@ -6,12 +6,34 @@ import type { StatSummary } from "@/lib/sessionStats";
 
 const TITLES = new Map(PLAYABLE_CARDS.map((card) => [card.key, card.title]));
 
-function Stat({ label, value }: { label: string; value: string | number }) {
+function Stat({
+  label,
+  term,
+  value,
+}: {
+  label: string;
+  term: string;
+  value: string | number;
+}) {
   return (
     <div className="rounded-2xl bg-[#15102b] p-4 text-center">
       <p className="text-3xl font-black text-white">{value}</p>
       <p className="mt-1 text-sm font-bold text-white/55">{label}</p>
+      <p dir="ltr" className="mt-0.5 text-xs font-bold text-[#ffc23d]/70">
+        {term}
+      </p>
     </div>
+  );
+}
+
+function SectionTitle({ label, term }: { label: string; term: string }) {
+  return (
+    <h2 className="flex flex-wrap items-baseline gap-x-2 text-lg font-black text-white">
+      {label}
+      <span dir="ltr" className="text-xs font-bold text-[#ffc23d]/70">
+        {term}
+      </span>
+    </h2>
   );
 }
 
@@ -72,21 +94,37 @@ export default function AdminStats({ password }: { password: string }) {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="اليوم" value={stats.today} />
-        <Stat label="آخر ٧ أيام" value={stats.week} />
-        <Stat label="كل الجلسات" value={stats.starts} />
-        <Stat label="كمّلوها للنهاية" value={`${completion}%`} />
+        <Stat label="اليوم" term="Daily sessions" value={stats.today} />
+        <Stat label="آخر ٧ أيام" term="Weekly sessions" value={stats.week} />
+        <Stat label="كل الجلسات" term="Total sessions" value={stats.starts} />
+        <Stat
+          label="كمّلوها للنهاية"
+          term="Completion rate"
+          value={`${completion}%`}
+        />
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <Stat label="مشترين" value={stats.paidStarts} />
-        <Stat label="تجربة مجانية" value={stats.trialStarts} />
-        <Stat label="تحدي الجلسة" value={stats.sessionStarts} />
-        <Stat label="لعبة سريعة" value={stats.quickStarts} />
+        <Stat label="مشترين" term="Paid users" value={stats.paidStarts} />
+        <Stat
+          label="تجربة مجانية"
+          term="Free trial"
+          value={stats.trialStarts}
+        />
+        <Stat
+          label="تحدي الجلسة"
+          term="Multi-game sessions"
+          value={stats.sessionStarts}
+        />
+        <Stat
+          label="لعبة سريعة"
+          term="Single-game sessions"
+          value={stats.quickStarts}
+        />
       </div>
 
       <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
-        <h2 className="text-lg font-black text-white">آخر ١٤ يوم</h2>
+        <SectionTitle label="آخر ١٤ يوم" term="Daily trend" />
         <div className="mt-4 flex h-32 items-end gap-1.5" dir="ltr">
           {stats.days.map((day) => (
             <div
@@ -113,7 +151,7 @@ export default function AdminStats({ password }: { password: string }) {
       </section>
 
       <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
-        <h2 className="text-lg font-black text-white">أكثر الألعاب اختيارًا</h2>
+        <SectionTitle label="أكثر الألعاب اختيارًا" term="Feature usage" />
         <ul className="mt-4 space-y-2">
           {stats.games.map((game) => (
             <li key={game.key} className="flex items-center gap-3">
