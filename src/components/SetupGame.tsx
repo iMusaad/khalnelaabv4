@@ -153,7 +153,7 @@ function toCards(games: typeof GAMES): SetupCard[] {
 const MINUTES_PER_ROUND: Record<SetupGameId, number> = {
   word: 4,
   quiz: 5,
-  scramble: 6,
+  scramble: 3,
   wheel: 6,
   categories: 4,
   draw: 4,
