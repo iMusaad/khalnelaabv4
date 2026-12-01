@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { createLicenseCode, derivePurchaseId, toHex } from "@/lib/license";
 import {
   ensureShortCode,
+  paymentForPurchaseCode,
   normalizeShortCode,
   paymentForShortCode,
   shortCodeForLicense,
@@ -53,5 +55,53 @@ describe("short purchase codes", () => {
     expect(normalizeShortCode("KN-06HH-2EGM-AH31")).toBeNull();
     expect(normalizeShortCode("ABCD")).toBeNull();
     expect(normalizeShortCode("ABCD-EFG1")).toBeNull();
+  });
+});
+
+describe("finding the payment behind a purchase code", () => {
+  const secrets = { purchase: "purchase-secret", gift: "gift-secret" };
+
+  async function purchase(store: KvStore, paymentId: string) {
+    const id = await derivePurchaseId(secrets.purchase, paymentId);
+    const short = await ensureShortCode(store, paymentId, toHex(id));
+    const long = await createLicenseCode({
+      type: "purchase",
+      id,
+      secret: secrets.purchase,
+    });
+
+    return { short, long };
+  }
+
+  it("finds the payment from the short code or the long code", async () => {
+    const store = memoryStore();
+    const { short, long } = await purchase(store, "pay_bbbbbbbb");
+
+    expect(await paymentForPurchaseCode(store, short, secrets)).toBe(
+      "pay_bbbbbbbb",
+    );
+    expect(
+      await paymentForPurchaseCode(store, short.toLowerCase(), secrets),
+    ).toBe("pay_bbbbbbbb");
+    expect(await paymentForPurchaseCode(store, long, secrets)).toBe(
+      "pay_bbbbbbbb",
+    );
+  });
+
+  it("rejects unknown codes and gift codes", async () => {
+    const store = memoryStore();
+    await purchase(store, "pay_cccccccc");
+
+    const gift = await createLicenseCode({
+      type: "gift",
+      id: new Uint8Array(8),
+      secret: secrets.gift,
+    });
+
+    expect(
+      await paymentForPurchaseCode(store, "KN-2222-2222", secrets),
+    ).toBeNull();
+    expect(await paymentForPurchaseCode(store, gift, secrets)).toBeNull();
+    expect(await paymentForPurchaseCode(store, "hello", secrets)).toBeNull();
   });
 });

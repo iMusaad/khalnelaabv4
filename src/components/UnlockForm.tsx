@@ -22,6 +22,39 @@ export default function UnlockForm({
   const [recoverStatus, setRecoverStatus] = useState<
     "idle" | "sending" | "sent" | "error"
   >("idle");
+  const [linkCode, setLinkCode] = useState("");
+  const [linkEmail, setLinkEmail] = useState("");
+  const [linkStatus, setLinkStatus] = useState<
+    "idle" | "sending" | "linked" | "code" | "error"
+  >("idle");
+
+  async function linkEmailToCode() {
+    setLinkStatus("sending");
+
+    try {
+      const response = await fetch("/api/license/link-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          code: linkCode.trim(),
+          email: linkEmail.trim(),
+        }),
+      });
+
+      if (response.ok) {
+        setLinkStatus("linked");
+        return;
+      }
+
+      const data = (await response.json().catch(() => null)) as {
+        error?: string;
+      } | null;
+
+      setLinkStatus(data?.error === "code" ? "code" : "error");
+    } catch {
+      setLinkStatus("error");
+    }
+  }
 
   async function recoverByEmail() {
     setRecoverStatus("sending");
@@ -142,6 +175,93 @@ export default function UnlockForm({
           {status === "checking" ? "لحظة..." : "فعّل اللعبة"}
         </button>
       </form>
+
+      {emailEnabled && (
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+
+            if (linkCode.trim() && linkEmail.trim()) {
+              void linkEmailToCode();
+            }
+          }}
+          className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5"
+        >
+          <p className="text-base font-black text-white">اربط إيميلك بالكود</p>
+          <p className="mt-1 text-sm font-bold text-white/60">
+            ما كتبت إيميلك وقت الشراء؟ اربطه الحين عشان لو ضاع الكود نرسله لك.
+          </p>
+
+          <input
+            value={linkCode}
+            onChange={(event) => {
+              setLinkCode(event.target.value);
+              setLinkStatus("idle");
+            }}
+            placeholder="KN-XXXX-XXXX"
+            aria-label="كود التفعيل"
+            dir="ltr"
+            autoCapitalize="characters"
+            autoCorrect="off"
+            autoComplete="off"
+            spellCheck={false}
+            maxLength={80}
+            className="mt-3 h-12 w-full rounded-xl border border-white/15 bg-black/25 px-4 text-center text-base font-black tracking-wide text-white outline-none placeholder:text-white/30 focus:border-cyan-300/60"
+          />
+
+          <input
+            type="email"
+            value={linkEmail}
+            onChange={(event) => {
+              setLinkEmail(event.target.value);
+              setLinkStatus("idle");
+            }}
+            placeholder="name@example.com"
+            aria-label="الإيميل"
+            dir="ltr"
+            autoComplete="email"
+            maxLength={200}
+            className="mt-2 h-12 w-full rounded-xl border border-white/15 bg-black/25 px-4 text-center text-base font-bold text-white outline-none placeholder:text-white/30 focus:border-cyan-300/60"
+          />
+
+          {linkStatus === "linked" && (
+            <p
+              role="status"
+              className="mt-2 text-center text-sm font-bold text-emerald-200"
+            >
+              تم الربط، وأرسلنا الكود لإيميلك. شيك الرسائل المزعجة بعد.
+            </p>
+          )}
+
+          {linkStatus === "code" && (
+            <p
+              role="alert"
+              className="mt-2 text-center text-sm font-bold text-red-200"
+            >
+              الكود غير صحيح. تأكد منه وجرّب مرة ثانية.
+            </p>
+          )}
+
+          {linkStatus === "error" && (
+            <p
+              role="alert"
+              className="mt-2 text-center text-sm font-bold text-red-200"
+            >
+              ما قدرنا نربط الحين، جرّب بعد شوي.
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={
+              !linkCode.trim() || !linkEmail.trim() || linkStatus === "sending"
+            }
+            className="btn-secondary mt-3 w-full"
+          >
+            {linkStatus === "sending" ? "لحظة..." : "اربط الإيميل"}
+          </button>
+        </form>
+      )}
 
       {emailEnabled && (
         <form
