@@ -19,6 +19,7 @@ export type UpcomingGame = {
   image?: string;
   content: string[];
   planned?: boolean;
+  release?: string;
   href?: string;
 };
 
@@ -42,6 +43,7 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
   },
   {
     id: "categories",
+    release: "1 يناير",
     group: "special",
     name: "إنسان حيوان نبات جماد بلاد",
     image: "/images/posters/Categoriesgame-2.png",
@@ -59,6 +61,7 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
   },
   {
     id: "quiz-dialects",
+    release: "15 ديسمبر",
     group: "quiz",
     name: "أسئلة لهجات",
     image: "/images/posters/Quiz-dialects.png",
@@ -75,6 +78,7 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
   },
   {
     id: "special-dakheel",
+    release: "1 يناير",
     group: "special",
     name: "مين الدخيل؟",
     content: ["كل لاعب يمسح كود ويشوف دوره"],
@@ -82,6 +86,7 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
   },
   {
     id: "special-mafia",
+    release: "1 يناير",
     group: "special",
     name: "المافيا",
     content: ["كل لاعب يمسح كود ويشوف دوره"],
@@ -89,8 +94,10 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
   },
   {
     id: "charades",
+    release: "15 ديسمبر",
     group: "games",
     name: "ولا كلمة",
+    image: "/images/posters/Charadesgame.png",
     content: [
       "مخططة، ما بديناها",
       "واحد يمسح كود ويشوف كلمة ويمثلها بدون ما يتكلم، وفريقه يخمن",

@@ -59,6 +59,12 @@ export default function AdminUpcoming() {
                   <div className="flex min-w-0 flex-col">
                     <h3 className="text-lg font-black">{game.name}</h3>
 
+                    {game.release && (
+                      <span className="mt-1 w-fit rounded-full bg-[#ffc23d] px-3 py-0.5 text-xs font-black text-[#241339]">
+                        ينزل {game.release}
+                      </span>
+                    )}
+
                     <ul className="mt-1 space-y-0.5 text-sm font-bold text-white/60">
                       {game.content.map((line) => (
                         <li key={line}>{line}</li>
