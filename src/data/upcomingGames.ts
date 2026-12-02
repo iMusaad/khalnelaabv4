@@ -91,6 +91,7 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
     id: "charades",
     group: "games",
     name: "ولا كلمة",
+    image: "/images/posters/Charadesgame.png",
     content: [
       "مخططة، ما بديناها",
       "واحد يمسح كود ويشوف كلمة ويمثلها بدون ما يتكلم، وفريقه يخمن",
