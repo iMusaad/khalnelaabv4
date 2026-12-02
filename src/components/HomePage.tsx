@@ -10,7 +10,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { HOME_GAMES } from "@/data/homeGames";
 import { posterThumb } from "@/lib/poster";
 import TikTokLink from "@/components/TikTokLink";
-import { PRICING, getCurrentPrice, isOnSale } from "@/lib/pricing";
+import { getCurrentPrice } from "@/lib/pricing";
 import {
   ACTIVE_SEASON,
   isSeason,
@@ -121,12 +121,6 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
               className="flex flex-wrap items-baseline justify-center gap-x-2 text-center text-base font-black text-white/80 transition-colors hover:text-white sm:text-[36px] sm:leading-normal"
             >
               <span>{GAME_COUNT} لعبة بـ</span>
-
-              {isOnSale() && (
-                <span className="text-white/40 line-through">
-                  {PRICING.basePrice}
-                </span>
-              )}
 
               <span className="text-2xl font-black text-[#ffc23d] sm:text-[39px] sm:leading-normal">
                 {getCurrentPrice()} <RiyalSign />
