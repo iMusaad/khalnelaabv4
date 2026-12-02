@@ -90,18 +90,11 @@ export default async function BuyPage({
           </span>
 
           <RiyalSign className="text-4xl sm:text-5xl" />
-
-          {isOnSale() && (
-            <span className="relative text-2xl font-black opacity-50 sm:text-3xl">
-              {PRICING.basePrice}
-              <span className="absolute inset-x-[-4px] top-1/2 h-[3px] -rotate-12 rounded bg-current" />
-            </span>
-          )}
         </p>
 
         {isOnSale() && (
           <p className="mx-auto mt-2 w-fit rounded-lg bg-[#241339] px-3 py-1 text-sm font-black text-[#ffc23d]">
-            سعر الإطلاق لين 1 يناير
+            سعر الإطلاق، ويصير {PRICING.basePrice} من 1 يناير
           </p>
         )}
       </PixelHero>

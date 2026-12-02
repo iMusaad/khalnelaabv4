@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import PolicySection from "@/components/PolicySection";
 import { SITE } from "@/data/site";
-import { PRICING } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "الشروط وسياسة الاسترجاع",
@@ -15,9 +14,8 @@ export default function TermsPage() {
       <div className="space-y-3">
         <PolicySection title="السعر والدفع">
           <p>
-            السعر الأساسي {PRICING.basePrice} ريال، ويدفع مرة واحدة فقط بدون
-            اشتراك. قد نقدم سعرًا مخفضًا لفترة محدودة ويظهر وقتها في صفحة
-            الشراء.
+            تدفع السعر اللي يظهر في صفحة الشراء وقت شرائك، مرة واحدة فقط بدون
+            اشتراك. وإذا تغيّر السعر، نعلن عنه في صفحة الشراء قبل موعده.
           </p>
           <p>
             الدفع يتم عبر بوابة دفع مرخصة من البنك المركزي السعودي، وبيانات
