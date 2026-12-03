@@ -1,5 +1,5 @@
 import type { KvStore } from "@/lib/messageStore";
-import { PRICING, isAcceptedAmount, toHalalas } from "@/lib/pricing";
+import { MAX_CODES, PRICING, isAcceptedAmount, toHalalas } from "@/lib/pricing";
 import { getReferral, lowestAmountFor } from "@/lib/referral";
 
 export type MoyasarPayment = {
@@ -11,11 +11,23 @@ export type MoyasarPayment = {
   metadata?: Record<string, string> | null;
 };
 
+export function purchaseQty(payment: Pick<MoyasarPayment, "metadata">) {
+  const qty = Number(payment.metadata?.qty ?? 1);
+
+  return Number.isInteger(qty) && qty >= 1 && qty <= MAX_CODES ? qty : 1;
+}
+
+export function unitAmount(payment: MoyasarPayment) {
+  const qty = purchaseQty(payment);
+
+  return payment.amount % qty === 0 ? payment.amount / qty : -1;
+}
+
 export function isPaidPurchase(payment: MoyasarPayment) {
   return (
     payment.status === "paid" &&
     payment.currency === PRICING.currency &&
-    isAcceptedAmount(payment.amount)
+    isAcceptedAmount(unitAmount(payment))
   );
 }
 
@@ -40,10 +52,12 @@ export async function isPaidPurchaseWithReferral(
 
   const referral = await getReferral(store, ref);
 
+  const unit = unitAmount(payment);
+
   return Boolean(
     referral &&
-    payment.amount >= lowestAmountFor(referral) &&
-    payment.amount <= toHalalas(PRICING.basePrice),
+    unit >= lowestAmountFor(referral) &&
+    unit <= toHalalas(PRICING.basePrice),
   );
 }
 

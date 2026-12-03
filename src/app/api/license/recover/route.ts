@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { isEmailEnabled, isValidEmail, sendLicenseEmail } from "@/lib/email";
 import { paymentsForEmail } from "@/lib/emailIndex";
 import { getMessageStore, isRateLimited } from "@/lib/messageStore";
-import { displayCodeForPayment } from "@/lib/purchase";
+import { displayCodeForPayment, giftCodesForPaymentId } from "@/lib/purchase";
 import { getSiteOrigin } from "@/lib/siteUrl";
 
 export const dynamic = "force-dynamic";
@@ -38,6 +38,7 @@ export async function POST(request: NextRequest) {
     await sendLicenseEmail({
       to: email,
       code,
+      giftCodes: await giftCodesForPaymentId(paymentId),
       origin: getSiteOrigin(request.nextUrl.origin),
     });
   }

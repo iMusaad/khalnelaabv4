@@ -5,7 +5,11 @@ import { getLicenseSecrets, verifyLicenseCode } from "@/lib/license";
 import { LICENSE_COOKIE } from "@/lib/licenseCookie";
 import { getMessageStore } from "@/lib/messageStore";
 import { isValidPaymentId } from "@/lib/payment";
-import { displayCodeForPayment, licenseIdForPayment } from "@/lib/purchase";
+import {
+  displayCodeForPayment,
+  giftCodesForPaymentId,
+  licenseIdForPayment,
+} from "@/lib/purchase";
 import { getSiteOrigin } from "@/lib/siteUrl";
 
 export const dynamic = "force-dynamic";
@@ -62,6 +66,7 @@ export async function POST(request: NextRequest) {
   const sent = await sendLicenseEmail({
     to: email,
     code,
+    giftCodes: await giftCodesForPaymentId(paymentId),
     origin: getSiteOrigin(request.nextUrl.origin),
   });
 

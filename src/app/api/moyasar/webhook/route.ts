@@ -2,11 +2,15 @@ import { NextResponse, type NextRequest } from "next/server";
 import { isValidEmail, sendLicenseEmail } from "@/lib/email";
 import { linkPaymentToEmail } from "@/lib/emailIndex";
 import { getMessageStore, isRateLimited } from "@/lib/messageStore";
-import { isPaidPurchaseWithReferral, type MoyasarPayment } from "@/lib/payment";
+import {
+  isPaidPurchaseWithReferral,
+  purchaseQty,
+  type MoyasarPayment,
+} from "@/lib/payment";
 import { recordReferralSale } from "@/lib/referral";
 import { recordSale } from "@/lib/money";
 import { savePayment, webhookSecretMatches } from "@/lib/paymentStore";
-import { displayCodeForPayment } from "@/lib/purchase";
+import { displayCodeForPayment, giftCodesForPayment } from "@/lib/purchase";
 import { notifyOwner } from "@/lib/telegram";
 import { getSiteOrigin } from "@/lib/siteUrl";
 
@@ -84,7 +88,12 @@ export async function POST(request: NextRequest) {
   await recordSale(store, payment).catch(() => {});
 
   if (payment.metadata?.ref) {
-    await recordReferralSale(store, payment.id, payment.metadata.ref);
+    await recordReferralSale(
+      store,
+      payment.id,
+      payment.metadata.ref,
+      purchaseQty(payment),
+    );
   }
 
   const email = payment.metadata?.email;
@@ -99,6 +108,7 @@ export async function POST(request: NextRequest) {
     await sendLicenseEmail({
       to: email,
       code,
+      giftCodes: await giftCodesForPayment(payment),
       origin: getSiteOrigin(request.nextUrl.origin),
     });
   }

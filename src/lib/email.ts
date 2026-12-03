@@ -9,10 +9,12 @@ export function isValidEmail(email: string) {
 export async function sendLicenseEmail({
   to,
   code,
+  giftCodes = [],
   origin,
 }: {
   to: string;
   code: string;
+  giftCodes?: string[];
   origin: string;
 }) {
   if (!isEmailEnabled() || !isValidEmail(to)) {
@@ -25,7 +27,7 @@ export async function sendLicenseEmail({
 <p>هلا! شكرًا لشرائك <b>خل نلعب</b></p>
 <p>هذا كود التفعيل حقك، احفظه عشان تفعّل اللعبة على أي جهاز:</p>
 <p style="font-size:20px;font-weight:bold;letter-spacing:1px;direction:ltr;text-align:right">${code}</p>
-<p><a href="${unlockUrl}">فعّل اللعبة على جهاز ثاني</a></p>
+<p><a href="${unlockUrl}">فعّل اللعبة على جهاز ثاني</a></p>${giftHtml(giftCodes, origin)}
 <p style="color:#666;font-size:13px">ما نحتفظ بإيميلك، استخدمناه بس لإرسال هذي الرسالة.</p>
 </div>`;
 
@@ -48,4 +50,19 @@ export async function sendLicenseEmail({
   } catch {
     return false;
   }
+}
+
+function giftHtml(codes: string[], origin: string) {
+  if (codes.length === 0) {
+    return "";
+  }
+
+  const items = codes
+    .map(
+      (code) =>
+        `<li style="margin-bottom:8px"><b style="direction:ltr;display:inline-block">${code}</b> · <a href="${origin}/unlock?code=${encodeURIComponent(code)}">رابط الهدية</a></li>`,
+    )
+    .join("");
+
+  return `<p style="margin-top:20px"><b>أكواد الهدايا</b>، كل كود لشخص، أرسل له الرابط ويتفعل عنده:</p><ul style="padding-right:20px">${items}</ul>`;
 }

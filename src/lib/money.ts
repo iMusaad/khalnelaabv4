@@ -1,5 +1,5 @@
 import type { KvStore } from "@/lib/messageStore";
-import type { MoyasarPayment } from "@/lib/payment";
+import { purchaseQty, type MoyasarPayment } from "@/lib/payment";
 import { parseSource } from "@/lib/attribution";
 import { getReferral } from "@/lib/referral";
 import { STAT_PREFIX, riyadhDate } from "@/lib/sessionStats";
@@ -25,6 +25,7 @@ export type Sale = {
   ref: string;
   source: string;
   campaign: string;
+  qty?: number;
 };
 
 export type Spend = {
@@ -115,16 +116,19 @@ export async function recordSale(store: KvStore, payment: MoyasarPayment) {
     ? { source: "ref", campaign: referral.code.toLowerCase() }
     : parseSource(metadata.src);
 
+  const qty = purchaseQty(payment);
+
   const sale: Sale = {
     id: payment.id,
     at: new Date().toISOString(),
     amount: payment.amount,
     fee: fee ?? estimateFee(payment.amount),
     feeEstimated: fee === null,
-    commission: referral ? referral.commission * 100 : 0,
+    commission: referral ? referral.commission * 100 * qty : 0,
     ref: referral?.code ?? "",
     source: source.source,
     campaign: source.campaign,
+    ...(qty > 1 ? { qty } : {}),
   };
 
   await store.put(key, JSON.stringify(sale));

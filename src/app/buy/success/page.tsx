@@ -4,6 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import CopyButton from "@/components/CopyButton";
 import EmailCapture from "@/components/EmailCapture";
+import GiftCodes from "@/components/GiftCodes";
 import PageShell from "@/components/PageShell";
 import PurchaseTracker from "@/components/PurchaseTracker";
 import QrCode from "@/components/QrCode";
@@ -11,6 +12,11 @@ import { isEmailEnabled } from "@/lib/email";
 import { getLicenseSecrets, verifyLicenseCode } from "@/lib/license";
 import { LICENSE_COOKIE } from "@/lib/licenseCookie";
 import { getMessageStore } from "@/lib/messageStore";
+import {
+  findPaidPayment,
+  giftCodesForPayment,
+  licenseIdForPayment,
+} from "@/lib/purchase";
 import { PURCHASE_COOKIE, parsePurchaseCookie } from "@/lib/purchaseEvent";
 import { shortCodeForLicense } from "@/lib/shortCode";
 import { getSiteOrigin } from "@/lib/siteUrl";
@@ -44,6 +50,14 @@ export default async function SuccessPage() {
       ? await shortCodeForLicense(store, check.id)
       : null;
   const shownCode = shortCode ?? code;
+  const ownPurchase =
+    purchase &&
+    check.type === "purchase" &&
+    (await licenseIdForPayment(purchase.id)) === check.id;
+  const payment = ownPurchase
+    ? await findPaidPayment(purchase.id).catch(() => null)
+    : null;
+  const giftCodes = payment ? await giftCodesForPayment(payment) : [];
   const unlockUrl = `${origin}/unlock?code=${encodeURIComponent(shownCode)}`;
 
   return (
@@ -95,6 +109,8 @@ export default async function SuccessPage() {
           يلا نلعب
         </Link>
       </section>
+
+      {giftCodes.length > 0 && <GiftCodes codes={giftCodes} origin={origin} />}
     </PageShell>
   );
 }
