@@ -3,20 +3,28 @@ import Link from "next/link";
 import PixelHero from "@/components/PixelHero";
 import RiyalSign from "@/components/RiyalSign";
 import SiteFooter from "@/components/SiteFooter";
-import { HOME_GAMES, type HomeGame } from "@/data/homeGames";
-import { GAME_COUNT, LOCKED_CARD_COUNT } from "@/data/quizCards";
+import {
+  GAME_COUNT,
+  LOCKED_CARD_COUNT,
+  PLAYABLE_CARDS,
+  type PlayableCard,
+} from "@/data/quizCards";
 import { posterThumb } from "@/lib/poster";
 import { getCurrentPrice } from "@/lib/pricing";
-import { FREE_GAMES } from "@/lib/trial";
+import { isFreeGame } from "@/lib/trial";
 
 const PLAY_HREF = "/match?mode=session";
 
-const FREE_LIST = HOME_GAMES.filter((game) => FREE_GAMES.includes(game.id));
-const PAID_LIST = HOME_GAMES.filter((game) => !FREE_GAMES.includes(game.id));
+const FREE_LIST = PLAYABLE_CARDS.filter((card) =>
+  isFreeGame(card.id, card.category),
+);
+const PAID_LIST = PLAYABLE_CARDS.filter(
+  (card) => !isFreeGame(card.id, card.category),
+);
 
 const STEPS = ["قسّموا نفسكم فريقين", "جوال واحد يكفي", "اللي يجمع أكثر يفوز"];
 
-function Poster({ game, label }: { game: HomeGame; label?: string }) {
+function Poster({ game }: { game: PlayableCard }) {
   return (
     <li className="text-center">
       <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#221a3f]">
@@ -29,7 +37,7 @@ function Poster({ game, label }: { game: HomeGame; label?: string }) {
         />
       </div>
       <p className="mt-1.5 text-sm font-black leading-5 text-white/85">
-        {label ?? game.title}
+        {game.title}
       </p>
     </li>
   );
@@ -76,8 +84,8 @@ export default function TryPage({ owned = false }: { owned?: boolean }) {
         {owned ? (
           <section className="mt-8">
             <ul className="grid grid-cols-3 gap-3">
-              {HOME_GAMES.map((game) => (
-                <Poster key={game.id} game={game} />
+              {PLAYABLE_CARDS.map((game) => (
+                <Poster key={game.key} game={game} />
               ))}
             </ul>
           </section>
@@ -89,11 +97,7 @@ export default function TryPage({ owned = false }: { owned?: boolean }) {
               </h2>
               <ul className="mt-3 grid grid-cols-3 gap-3">
                 {FREE_LIST.map((game) => (
-                  <Poster
-                    key={game.id}
-                    game={game}
-                    label={game.id === "quiz" ? "أسئلة جغرافيا" : undefined}
-                  />
+                  <Poster key={game.key} game={game} />
                 ))}
               </ul>
             </section>
@@ -105,7 +109,7 @@ export default function TryPage({ owned = false }: { owned?: boolean }) {
               <ul className="mt-3 grid grid-cols-4 gap-2 opacity-80">
                 {PAID_LIST.map((game) => (
                   <li
-                    key={game.id}
+                    key={game.key}
                     className="relative aspect-[4/5] overflow-hidden rounded-lg bg-[#221a3f]"
                   >
                     <Image
