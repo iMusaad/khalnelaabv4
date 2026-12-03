@@ -27,9 +27,9 @@ const somar = localFont({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE.url;
 
-const title = "خل نلعب | ألعاب جماعية للجلسات والسهرات";
+const title = "خل نلعب | لعبة أسئلة جماعية للجمعات";
 
-const description = `قسّموا أنفسكم فريقين وتحدّوا بعض في ${GAME_COUNT} لعبة: أعلام، سيارات، شعارات، أمثال، أسئلة وأكثر.`;
+const description = `لعبة أسئلة جماعية فيها ${GAME_COUNT} لعبة متنوعة: أعلام، سيارات، شعارات، أمثال، جغرافيا وأكثر. فريقين وجوال واحد، وابدأوا بثلاث ألعاب مجانية.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
