@@ -1,4 +1,7 @@
+import Link from "next/link";
 import { OverlayHeading, OverlayShell } from "@/components/match/Overlays";
+import { LOCKED_CARD_COUNT } from "@/data/quizCards";
+import { getCurrentPrice } from "@/lib/pricing";
 import { quizCategoryMeta } from "@/data/quiz/meta";
 import { getGameName, getGamesLabel } from "@/lib/matchLabels";
 import type { Round } from "@/lib/matchQueue";
@@ -68,7 +71,9 @@ export function WinnerOverlay({
   onChangeGames,
   onGoHome,
   onShare,
+  trial = false,
 }: {
+  trial?: boolean;
   show: boolean;
   winnerName: string;
   isDraw: boolean;
@@ -157,6 +162,23 @@ export function WinnerOverlay({
             : ""}
         {mode !== "session" && totalDraws > 0 && ` • تعادل ${totalDraws}`}
       </p>
+
+      {trial && (
+        <div className="mx-auto mt-5 max-w-md rounded-3xl bg-[#ffc23d] p-5 text-center text-[#241339] shadow-[0_6px_0_#c7870f]">
+          <p className="text-xl font-black leading-snug">عجبتكم؟</p>
+          <p className="mt-2 text-base font-bold leading-7">
+            إذا اشتريتوها تاخذون {LOCKED_CARD_COUNT} ألعاب زيادة الحين، وأي لعبة
+            جديدة تنزل توصلكم مجاناً
+          </p>
+          <Link
+            href="/buy"
+            prefetch={false}
+            className="mt-4 inline-flex w-full items-center justify-center rounded-2xl bg-[#241339] px-6 py-3 text-lg font-black text-white"
+          >
+            اشتروها بـ {getCurrentPrice()} ريال
+          </Link>
+        </div>
+      )}
 
       {mode === "session" && gameStats.length > 0 && (
         <div className="mt-5 border-t border-white/10 pt-4 text-right">

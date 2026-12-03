@@ -1,3 +1,5 @@
+import { hasLicense } from "@/lib/paidAccess";
+import TryPrompt from "@/components/TryPrompt";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { getMessageStore } from "@/lib/messageStore";
@@ -137,6 +139,7 @@ export default async function BuyPage({
             next={safeNextPath(next)}
           />
         </div>
+        {!(await hasLicense()) && <TryPrompt />}
 
         <section className="mt-8 md:col-start-2">
           <h2 className="text-center text-base font-black text-white/80">
