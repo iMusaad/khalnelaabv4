@@ -42,7 +42,7 @@ export const dialectsQuestions: QuizQuestion[] = [
     options: ["مستعجل", "زعلان", "تعبان", "متأخر"],
   },
   {
-    question: "وش معنى «يبزي»؟",
+    question: "وش معنى «ييزي»؟",
     answer: "يكفي",
     options: ["يكفي", "يزيد", "ينقص", "يخرب"],
   },
