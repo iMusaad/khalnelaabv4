@@ -862,6 +862,7 @@ export default function MatchPage() {
         onChangeGames={changeGames}
         onGoHome={goHome}
         onShare={handleShareResult}
+        trial={trial}
       />
 
       <TeamPickModal

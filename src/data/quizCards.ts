@@ -1,3 +1,4 @@
+import { isFreeGame } from "@/lib/trial";
 import { HOME_GAMES, type HomeGame } from "@/data/homeGames";
 import { quizCategoryList, type QuizCategoryKey } from "@/data/quiz/meta";
 
@@ -41,3 +42,9 @@ export function expandQuizCards(games: HomeGame[]): PlayableCard[] {
 export const PLAYABLE_CARDS = expandQuizCards(HOME_GAMES);
 
 export const GAME_COUNT = PLAYABLE_CARDS.length;
+
+export const FREE_CARD_COUNT = PLAYABLE_CARDS.filter((card) =>
+  isFreeGame(card.id, card.category),
+).length;
+
+export const LOCKED_CARD_COUNT = GAME_COUNT - FREE_CARD_COUNT;

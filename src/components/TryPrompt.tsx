@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { daysLabel } from "@/lib/pricing";
 
 const SEEN_KEY = "kn-try-prompt";
 export const CHECKOUT_EVENT = "kn-checkout-started";
@@ -23,7 +22,7 @@ function markSeen() {
   } catch {}
 }
 
-export default function TryPrompt({ daysLeft }: { daysLeft: number | null }) {
+export default function TryPrompt() {
   const [open, setOpen] = useState(false);
   const blocked = useRef(false);
 
@@ -87,12 +86,6 @@ export default function TryPrompt({ daysLeft }: { daysLeft: number | null }) {
         <p className="mt-2 text-base font-bold leading-7 text-white/70">
           جرّبوا 3 ألعاب ببلاش في جمعتكم، وإذا عجبتكم ارجعوا اشتروها
         </p>
-
-        {daysLeft !== null && daysLeft > 0 && (
-          <p className="mt-3 rounded-xl bg-[#15102b] px-3 py-2 text-sm font-black text-[#ffc23d]">
-            السعر يرتفع بعد {daysLabel(daysLeft)}
-          </p>
-        )}
 
         <Link
           href="/match?mode=session"

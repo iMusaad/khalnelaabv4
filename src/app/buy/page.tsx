@@ -16,13 +16,7 @@ import { GAME_COUNT, PLAYABLE_CARDS } from "@/data/quizCards";
 import { safeNextPath } from "@/lib/licenseCookie";
 import { posterThumb } from "@/lib/poster";
 import { SITE } from "@/data/site";
-import {
-  PRICING,
-  getCurrentPrice,
-  isOnSale,
-  saleDaysLeft,
-  toHalalas,
-} from "@/lib/pricing";
+import { PRICING, getCurrentPrice, isOnSale, toHalalas } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "اشترِ الألعاب",
@@ -53,7 +47,6 @@ export default async function BuyPage({
 }) {
   const { error, next, ref } = await searchParams;
   const price = getCurrentPrice();
-  const daysLeft = saleDaysLeft();
   const store = await getMessageStore();
   const referral = store
     ? await getReferral(store, ref ?? (await cookies()).get(REF_COOKIE)?.value)
@@ -146,7 +139,7 @@ export default async function BuyPage({
             next={safeNextPath(next)}
           />
         </div>
-        {!(await hasLicense()) && <TryPrompt daysLeft={daysLeft} />}
+        {!(await hasLicense()) && <TryPrompt />}
 
         <section className="mt-8 md:col-start-2">
           <h2 className="text-center text-base font-black text-white/80">

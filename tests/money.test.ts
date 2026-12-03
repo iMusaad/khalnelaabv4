@@ -177,16 +177,3 @@ describe("expenses", () => {
     expect(summary.profit).toBe(-765);
   });
 });
-
-describe("sale countdown", () => {
-  it("counts days left and words them in Arabic", async () => {
-    const { saleDaysLeft, daysLabel, PRICING } = await import("@/lib/pricing");
-
-    expect(saleDaysLeft(PRICING.saleEndsAt - 60 * 60 * 1000)).toBe(1);
-    expect(saleDaysLeft(PRICING.saleEndsAt + 1)).toBeNull();
-    expect(daysLabel(1)).toBe("يوم واحد");
-    expect(daysLabel(2)).toBe("يومين");
-    expect(daysLabel(5)).toBe("5 أيام");
-    expect(daysLabel(29)).toBe("29 يوم");
-  });
-});

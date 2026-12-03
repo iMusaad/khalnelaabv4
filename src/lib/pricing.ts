@@ -22,15 +22,3 @@ export function isAcceptedAmount(halalas: number) {
     .map(toHalalas)
     .includes(halalas);
 }
-
-export function saleDaysLeft(now = Date.now()) {
-  return isOnSale(now)
-    ? Math.ceil((PRICING.saleEndsAt - now) / (24 * 60 * 60 * 1000))
-    : null;
-}
-
-export function daysLabel(days: number) {
-  if (days === 1) return "يوم واحد";
-  if (days === 2) return "يومين";
-  return days <= 10 ? `${days} أيام` : `${days} يوم`;
-}
