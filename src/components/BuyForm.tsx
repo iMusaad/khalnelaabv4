@@ -284,7 +284,12 @@ export default function BuyForm({
         )}
       </>
 
-      <p className="mt-3 text-center text-xs font-bold text-white/45">
+      <p className="mt-4 text-center text-sm font-bold leading-6 text-white/75">
+        تدفعون مرة وحدة بدون اشتراك، وأي لعبة جديدة توصلكم مجاناً. وإذا صار خلل
+        يمنعكم من اللعب، نرجع لكم المبلغ.
+      </p>
+
+      <p className="mt-2 text-center text-xs font-bold text-white/45">
         بالشراء أنت موافق على{" "}
         <Link href="/terms" className="underline">
           الشروط وسياسة الاسترجاع
