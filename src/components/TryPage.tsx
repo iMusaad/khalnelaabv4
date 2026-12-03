@@ -22,23 +22,35 @@ const PAID_LIST = PLAYABLE_CARDS.filter(
   (card) => !isFreeGame(card.id, card.category),
 );
 
+function gameHref(card: PlayableCard) {
+  return card.category
+    ? `/match?game=quiz&category=${card.category}`
+    : `/match?game=${card.id}`;
+}
+
 const STEPS = ["قسّموا نفسكم فريقين", "جوال واحد يكفي", "اللي يجمع أكثر يفوز"];
 
 function Poster({ game }: { game: PlayableCard }) {
   return (
     <li className="text-center">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#221a3f]">
-        <Image
-          src={posterThumb(game.image)}
-          alt={game.title}
-          fill
-          unoptimized
-          className="object-cover"
-        />
-      </div>
-      <p className="mt-1.5 text-sm font-black leading-5 text-white/85">
-        {game.title}
-      </p>
+      <Link
+        href={gameHref(game)}
+        prefetch={false}
+        className="block transition-transform active:scale-95"
+      >
+        <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#221a3f]">
+          <Image
+            src={posterThumb(game.image)}
+            alt={game.title}
+            fill
+            unoptimized
+            className="object-cover"
+          />
+        </div>
+        <p className="mt-1.5 text-sm font-black leading-5 text-white/85">
+          {game.title}
+        </p>
+      </Link>
     </li>
   );
 }
@@ -108,17 +120,21 @@ export default function TryPage({ owned = false }: { owned?: boolean }) {
               </h2>
               <ul className="mt-3 grid grid-cols-4 gap-2 opacity-80">
                 {PAID_LIST.map((game) => (
-                  <li
-                    key={game.key}
-                    className="relative aspect-[4/5] overflow-hidden rounded-lg bg-[#221a3f]"
-                  >
-                    <Image
-                      src={posterThumb(game.image)}
-                      alt={game.title}
-                      fill
-                      unoptimized
-                      className="object-cover"
-                    />
+                  <li key={game.key}>
+                    <Link
+                      href="/buy"
+                      prefetch={false}
+                      aria-label={game.title}
+                      className="relative block aspect-[4/5] overflow-hidden rounded-lg bg-[#221a3f] transition-transform active:scale-95"
+                    >
+                      <Image
+                        src={posterThumb(game.image)}
+                        alt={game.title}
+                        fill
+                        unoptimized
+                        className="object-cover"
+                      />
+                    </Link>
                   </li>
                 ))}
               </ul>
