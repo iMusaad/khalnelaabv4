@@ -138,4 +138,21 @@ describe("payment check with a referral discount", () => {
       ),
     ).toBe(false);
   });
+
+  it("counts every code in a multi-code purchase", async () => {
+    const store = memoryStore();
+
+    await createReferral(store, {
+      code: "TEAM",
+      name: "",
+      discount: 5,
+      commission: 10,
+    });
+
+    expect(await recordReferralSale(store, "pay_9", "TEAM", 3)).toBe(true);
+
+    const referral = await getReferral(store, "TEAM");
+    expect(referral?.sales).toBe(3);
+    expect(referral?.earned).toBe(30);
+  });
 });

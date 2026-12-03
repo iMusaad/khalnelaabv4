@@ -146,6 +146,7 @@ export async function recordReferralSale(
   store: KvStore,
   paymentId: string,
   code: unknown,
+  qty = 1,
 ) {
   const referral = await getReferral(store, code);
 
@@ -157,13 +158,14 @@ export async function recordReferralSale(
     `${SALE_PREFIX}${paymentId}`,
     JSON.stringify({
       code: referral.code,
-      commission: referral.commission,
+      commission: referral.commission * qty,
+      qty,
       at: new Date().toISOString(),
     }),
   );
 
-  referral.sales += 1;
-  referral.earned += referral.commission;
+  referral.sales += qty;
+  referral.earned += referral.commission * qty;
   await saveReferral(store, referral);
 
   return true;

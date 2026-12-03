@@ -17,6 +17,8 @@ export function toHalalas(riyals: number) {
   return Math.round(riyals * 100);
 }
 
+export const MAX_CODES = 5;
+
 export function isAcceptedAmount(halalas: number) {
   return [PRICING.salePrice, PRICING.basePrice]
     .map(toHalalas)

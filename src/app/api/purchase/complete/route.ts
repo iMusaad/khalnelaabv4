@@ -8,6 +8,7 @@ import {
   canConfirmPayments,
   displayCodeForPayment,
   findPaidPayment,
+  giftCodesForPayment,
   licenseForPayment,
   licenseIdForPayment,
 } from "@/lib/purchase";
@@ -66,6 +67,7 @@ export async function GET(request: NextRequest) {
     await sendLicenseEmail({
       to: email,
       code: displayCode,
+      giftCodes: await giftCodesForPayment(payment),
       origin: getSiteOrigin(request.nextUrl.origin),
     });
   }

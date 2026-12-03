@@ -15,8 +15,13 @@ export async function savePayment(store: KvStore, payment: MoyasarPayment) {
       status: payment.status,
       amount: payment.amount,
       currency: payment.currency,
-      ...(payment.metadata?.ref
-        ? { metadata: { ref: payment.metadata.ref } }
+      ...(payment.metadata?.ref || payment.metadata?.qty
+        ? {
+            metadata: {
+              ...(payment.metadata.ref ? { ref: payment.metadata.ref } : {}),
+              ...(payment.metadata.qty ? { qty: payment.metadata.qty } : {}),
+            },
+          }
         : {}),
     }),
   );

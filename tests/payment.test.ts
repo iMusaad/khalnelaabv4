@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isPaidPurchase, isValidPaymentId } from "@/lib/payment";
+import { isPaidPurchase, isValidPaymentId, purchaseQty } from "@/lib/payment";
 import { safeNextPath } from "@/lib/licenseCookie";
 import { PRICING, getCurrentPrice, toHalalas } from "@/lib/pricing";
 
@@ -23,6 +23,35 @@ describe("isPaidPurchase", () => {
     expect(isPaidPurchase({ ...payment, status: "initiated" })).toBe(false);
     expect(isPaidPurchase({ ...payment, amount: 100 })).toBe(false);
     expect(isPaidPurchase({ ...payment, currency: "USD" })).toBe(false);
+  });
+});
+
+describe("multi-code purchases", () => {
+  const unit = toHalalas(getCurrentPrice());
+
+  it("accepts the price times the number of codes", () => {
+    expect(
+      isPaidPurchase({ ...payment, amount: unit * 3, metadata: { qty: "3" } }),
+    ).toBe(true);
+  });
+
+  it("rejects amounts that do not match the number of codes", () => {
+    expect(
+      isPaidPurchase({ ...payment, amount: unit, metadata: { qty: "3" } }),
+    ).toBe(false);
+    expect(
+      isPaidPurchase({ ...payment, amount: unit * 2, metadata: { qty: "3" } }),
+    ).toBe(false);
+  });
+
+  it("treats invalid quantities as one code", () => {
+    expect(purchaseQty({ metadata: { qty: "9" } })).toBe(1);
+    expect(purchaseQty({ metadata: { qty: "2.5" } })).toBe(1);
+    expect(purchaseQty({ metadata: null })).toBe(1);
+    expect(purchaseQty({ metadata: { qty: "5" } })).toBe(5);
+    expect(
+      isPaidPurchase({ ...payment, amount: unit * 9, metadata: { qty: "9" } }),
+    ).toBe(false);
   });
 });
 

@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 
 import RiyalSign from "@/components/RiyalSign";
 import { trackEvent } from "@/lib/analytics";
+import { MAX_CODES } from "@/lib/pricing";
 import { SOURCE_COOKIE } from "@/lib/attribution";
 import { readCookie, trackFunnel } from "@/lib/track";
 
@@ -46,7 +47,11 @@ export default function BuyForm({
     "idle",
   );
 
-  const finalAmount = Math.max(100, amount - (referral?.discount ?? 0) * 100);
+  const [qty, setQty] = useState(1);
+
+  const unitAmount = Math.max(100, amount - (referral?.discount ?? 0) * 100);
+
+  const finalAmount = unitAmount * qty;
 
   useEffect(() => {
     trackFunnel("buy_view", true);
@@ -119,7 +124,8 @@ export default function BuyForm({
       element: ".mysr-form",
       amount: finalAmount,
       currency: "SAR",
-      description: "خل نلعب - اللعبة كاملة",
+      description:
+        qty > 1 ? `خل نلعب - ${qty} أكواد` : "خل نلعب - اللعبة كاملة",
       publishable_api_key: publishableKey,
       callback_url: `${origin}/api/purchase/complete`,
       methods: applePay ? ["creditcard", "applepay"] : ["creditcard"],
@@ -136,10 +142,11 @@ export default function BuyForm({
       language: "ar",
       metadata: {
         ...(referral ? { ref: referral.code } : {}),
+        ...(qty > 1 ? { qty: String(qty) } : {}),
         ...(source ? { src: source } : {}),
       },
     });
-  }, [scriptReady, finalAmount, publishableKey, applePay, referral]);
+  }, [scriptReady, finalAmount, qty, publishableKey, applePay, referral]);
 
   if (!publishableKey) {
     return (
@@ -155,6 +162,21 @@ export default function BuyForm({
 
   return (
     <section className="rounded-3xl bg-[#221a3f] p-4 shadow-[0_6px_0_#140f29] sm:p-5">
+      <QtyPicker qty={qty} setQty={setQty} />
+
+      {(qty > 1 || (referral?.discount ?? 0) > 0) && (
+        <p className="mb-4 text-center text-base font-black text-white">
+          المجموع <span className="text-[#ffc23d]">{finalAmount / 100}</span>{" "}
+          <RiyalSign />
+          {qty > 1 && (
+            <span className="text-sm font-bold text-white/50">
+              {" "}
+              ({unitAmount / 100} × {qty})
+            </span>
+          )}
+        </p>
+      )}
+
       <div className="mb-4 text-center">
         {referral ? (
           <div className="flex items-center justify-between gap-3 rounded-xl bg-black/25 px-3 py-2 text-sm font-bold text-white/80">
@@ -166,11 +188,11 @@ export default function BuyForm({
               {referral.discount > 0 && (
                 <>
                   {" "}
-                  · السعر بعد الخصم{" "}
+                  · خصم{" "}
                   <span className="font-black text-white">
-                    {finalAmount / 100}
+                    {referral.discount}
                   </span>{" "}
-                  <RiyalSign />
+                  <RiyalSign /> على كل كود
                 </>
               )}
             </p>
@@ -253,7 +275,7 @@ export default function BuyForm({
               className="rounded-3xl bg-white px-4 pb-3 pt-4 shadow-[0_6px_0_#130e28] sm:px-6"
             >
               <div
-                key={referral?.code ?? "none"}
+                key={`${referral?.code ?? "none"}-${qty}`}
                 className="mysr-form"
                 dir="ltr"
               />
@@ -272,6 +294,58 @@ export default function BuyForm({
 
       <UnlockLinks next={next} />
     </section>
+  );
+}
+
+const GIFT_WORDS = ["", "هدية وحدة", "هديتين", "ثلاث هدايا", "أربع هدايا"];
+
+function QtyPicker({
+  qty,
+  setQty,
+}: {
+  qty: number;
+  setQty: (value: number) => void;
+}) {
+  const gifts = qty - 1;
+
+  return (
+    <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-black/25 px-3 py-2.5">
+      <div className="min-w-0">
+        <p className="text-base font-black text-white">كم كود؟</p>
+        <p className="text-xs font-bold text-white/55">
+          {gifts === 0
+            ? "واحد لكم، وتقدرون تزيدون وتهدون ربعكم"
+            : `واحد لكم و${GIFT_WORDS[gifts]}`}
+        </p>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-2" dir="ltr">
+        <button
+          type="button"
+          onClick={() => setQty(Math.max(1, qty - 1))}
+          disabled={qty <= 1}
+          aria-label="أقل"
+          className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2a2150] text-xl font-black text-white disabled:opacity-30"
+        >
+          −
+        </button>
+        <span
+          aria-live="polite"
+          className="w-6 text-center text-xl font-black text-[#ffc23d]"
+        >
+          {qty}
+        </span>
+        <button
+          type="button"
+          onClick={() => setQty(Math.min(MAX_CODES, qty + 1))}
+          disabled={qty >= MAX_CODES}
+          aria-label="أكثر"
+          className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2a2150] text-xl font-black text-white disabled:opacity-30"
+        >
+          +
+        </button>
+      </div>
+    </div>
   );
 }
 

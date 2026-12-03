@@ -3,6 +3,7 @@ import { createLicenseCode, derivePurchaseId, toHex } from "@/lib/license";
 import {
   fetchMoyasarPayment,
   isPaidPurchaseWithReferral,
+  purchaseQty,
   type MoyasarPayment,
 } from "@/lib/payment";
 import { recordSale } from "@/lib/money";
@@ -30,7 +31,12 @@ export async function findPaidPayment(
   }
 
   if (store && fetched.metadata?.ref) {
-    await recordReferralSale(store, fetched.id, fetched.metadata.ref);
+    await recordReferralSale(
+      store,
+      fetched.id,
+      fetched.metadata.ref,
+      purchaseQty(fetched),
+    );
   }
 
   if (store) {
@@ -75,4 +81,28 @@ export function canConfirmPayments() {
   return Boolean(
     process.env.MOYASAR_SECRET_KEY || process.env.MOYASAR_WEBHOOK_SECRET,
   );
+}
+
+export function giftSlotId(paymentId: string, index: number) {
+  return `${paymentId}~${index}`;
+}
+
+export async function giftCodesForPayment(payment: MoyasarPayment) {
+  const codes: string[] = [];
+
+  for (let index = 2; index <= purchaseQty(payment); index += 1) {
+    const code = await displayCodeForPayment(giftSlotId(payment.id, index));
+
+    if (code) {
+      codes.push(code);
+    }
+  }
+
+  return codes;
+}
+
+export async function giftCodesForPaymentId(paymentId: string) {
+  const payment = await findPaidPayment(paymentId).catch(() => null);
+
+  return payment ? giftCodesForPayment(payment) : [];
 }
