@@ -1,5 +1,6 @@
 "use client";
 
+import { CHECKOUT_EVENT } from "@/components/TryPrompt";
 import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
@@ -59,6 +60,7 @@ export default function BuyForm({
 
     checkoutTracked.current = true;
     trackFunnel("checkout", true);
+    window.dispatchEvent(new Event(CHECKOUT_EVENT));
     trackEvent("begin_checkout", {
       currency: "SAR",
       value: finalAmount / 100,
