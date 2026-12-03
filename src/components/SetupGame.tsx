@@ -6,9 +6,9 @@ import { posterThumb } from "@/lib/poster";
 import PosterFlip from "@/components/PosterFlip";
 import TeamSplitter from "@/components/TeamSplitter";
 import LockIcon from "@/components/LockIcon";
-import { FREE_QUIZ_CATEGORIES, isFreeGame } from "@/lib/trial";
+import { FREE_GAMES, FREE_QUIZ_CATEGORIES, isFreeGame } from "@/lib/trial";
 import { UPCOMING_GAME_IDS } from "@/data/upcomingGames";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import PixelHero from "@/components/PixelHero";
 import {
@@ -363,6 +363,30 @@ export default function SetupGame({
         ? "اختاروا فئة للأسئلة"
         : "";
 
+  const trialLayout = trial && !isQuickMode;
+
+  const freeCards = visibleCards.filter((card) => !isCardPaywalled(card));
+
+  const lockedCards = visibleCards.filter((card) => isCardPaywalled(card));
+
+  const preselected = useRef(false);
+
+  useEffect(() => {
+    if (preselected.current || !trialLayout) {
+      return;
+    }
+
+    preselected.current = true;
+
+    if (selectedGames.length > 0) {
+      return;
+    }
+
+    setSelectedGames(FREE_GAMES as SetupGameId[]);
+
+    setQuizCategories(FREE_QUIZ_CATEGORIES as QuizCategoryKey[]);
+  }, [trialLayout, selectedGames.length, setSelectedGames, setQuizCategories]);
+
   const ZOOM_GROUP: SetupGameId[] = ["car", "logo", "geo", "zoom"];
 
   const quizCards = visibleCards.filter((card) => card.category);
@@ -400,7 +424,7 @@ export default function SetupGame({
 
     return (
       <div key={game.key}>
-        <PosterFlip game={game.game}>
+        <PosterFlip game={game.game} help={!(trialLayout && paywalled)}>
           <button
             type="button"
             onClick={() => toggleCard(game)}
@@ -425,8 +449,12 @@ export default function SetupGame({
             />
 
             {paywalled && (
-              <span className="absolute inset-0 z-10 flex flex-col items-center justify-end bg-[#130e28]/55 pb-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ffc23d] text-[#241339] shadow-[0_3px_0_#c27700]">
+              <span
+                className={`absolute inset-0 z-10 flex flex-col items-center justify-end bg-[#130e28]/55 ${trialLayout ? "pb-1.5" : "pb-3"}`}
+              >
+                <span
+                  className={`flex items-center justify-center rounded-full bg-[#ffc23d] text-[#241339] shadow-[0_3px_0_#c27700] ${trialLayout ? "h-6 w-6 scale-75" : "h-9 w-9"}`}
+                >
                   <LockIcon />
                 </span>
               </span>
@@ -520,6 +548,42 @@ export default function SetupGame({
         {isQuickMode ? (
           <div className="mx-auto grid w-full max-w-[200px] grid-cols-1 items-start gap-3">
             {visibleCards.map(renderCard)}
+          </div>
+        ) : trialLayout ? (
+          <div className="mx-auto grid w-full max-w-[720px] gap-4">
+            {section(
+              "ألعابكم المجانية",
+              "#3ddc84",
+              <>
+                <p className="-mt-1 mb-3 text-sm font-bold text-white/55">
+                  اخترناها لكم، اضغطوا ابدأوا
+                </p>
+                <div className="grid grid-cols-3 items-start gap-2.5 sm:gap-4">
+                  {freeCards.map(renderCard)}
+                </div>
+              </>,
+            )}
+
+            {lockedCards.length > 0 &&
+              section(
+                "تفتح بعد الشراء",
+                "#ffc23d",
+                <>
+                  <div className="grid grid-cols-5 items-start gap-2 opacity-80 sm:grid-cols-10">
+                    {lockedCards.map(renderCard)}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      trackEvent("locked_game_click", { game: "setup_cta" });
+                      goBuy();
+                    }}
+                    className="mt-3 w-full text-center text-sm font-black text-[#ffc23d] hover:underline"
+                  >
+                    افتحوا {lockedCards.length} ألعاب زيادة
+                  </button>
+                </>,
+              )}
           </div>
         ) : (
           <div>

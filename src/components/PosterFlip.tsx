@@ -7,13 +7,15 @@ import type { GameType } from "@/lib/matchQueue";
 export default function PosterFlip({
   game,
   children,
+  help = true,
 }: {
   game: GameType;
   children: ReactNode;
+  help?: boolean;
 }) {
   const [flipped, setFlipped] = useState(false);
 
-  const info = getHowToPlay(game);
+  const info = help ? getHowToPlay(game) : null;
 
   return (
     <div className="relative aspect-[4/5] w-full [perspective:1200px]">
