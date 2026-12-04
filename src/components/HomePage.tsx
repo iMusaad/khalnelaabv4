@@ -12,6 +12,7 @@ import { HOME_GAMES } from "@/data/homeGames";
 import { posterThumb } from "@/lib/poster";
 import TikTokLink from "@/components/TikTokLink";
 import { getCurrentPrice } from "@/lib/pricing";
+import { riyadhDate } from "@/lib/sessionStats";
 import {
   ACTIVE_SEASON,
   isSeason,
@@ -21,6 +22,20 @@ import {
 
 const PIXEL_CLIP =
   "polygon(12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px), 0 12px, 6px 12px, 6px 6px, 12px 6px)";
+
+const NEXT_RELEASE = "2026-12-15";
+
+function ComingSoon({ className }: { className: string }) {
+  return (
+    <p
+      className={`pixel-corners bg-[#221a3f] px-4 py-2.5 text-center font-black leading-6 ${className}`}
+    >
+      <span className="block text-xs text-[#ffc23d]">قريبًا</span>
+      <span className="block text-base text-white">لعبتين جدد</span>
+      <span className="block text-sm text-white/60">15 ديسمبر</span>
+    </p>
+  );
+}
 
 const STEPS = [
   {
@@ -37,6 +52,8 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
   const [season, setSeason] = useState<Season>(ACTIVE_SEASON);
 
   const theme = SEASON_THEMES[season];
+
+  const showComingSoon = riyadhDate() < NEXT_RELEASE;
 
   useEffect(() => {
     router.prefetch("/match?mode=session");
@@ -78,7 +95,11 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
         )}
       </PixelHero>
 
-      <div className="mx-auto mt-5 flex w-full max-w-[1100px] flex-1 flex-col px-4">
+      <div className="relative mx-auto mt-5 flex w-full max-w-[1100px] flex-1 flex-col px-4">
+        {showComingSoon && (
+          <ComingSoon className="absolute right-4 top-3 hidden w-[150px] min-[900px]:block" />
+        )}
+
         <Link
           href="/match?mode=session"
           prefetch={false}
@@ -100,6 +121,10 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
             </span>
           </span>
         </Link>
+
+        {showComingSoon && (
+          <ComingSoon className="mx-auto mt-4 flex w-fit items-baseline gap-2 px-5 min-[900px]:hidden [&>span]:inline" />
+        )}
 
         <div className="mt-8">
           <GameShowcase owned={owned} />
