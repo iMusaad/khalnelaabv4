@@ -6,9 +6,9 @@ import { posterThumb } from "@/lib/poster";
 import PosterFlip from "@/components/PosterFlip";
 import TeamSplitter from "@/components/TeamSplitter";
 import LockIcon from "@/components/LockIcon";
-import { FREE_GAMES, FREE_QUIZ_CATEGORIES, isFreeGame } from "@/lib/trial";
+import { FREE_QUIZ_CATEGORIES, isFreeGame } from "@/lib/trial";
 import { UPCOMING_GAME_IDS } from "@/data/upcomingGames";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import PixelHero from "@/components/PixelHero";
 import {
@@ -338,9 +338,12 @@ export default function SetupGame({
     (card) => !isCardPaywalled(card),
   ).length;
 
-  const requiredGames = isQuickMode
-    ? 1
-    : Math.min(MIN_SESSION_GAMES, availableGames);
+  const trialLayout = trial && !isQuickMode;
+
+  const requiredGames =
+    isQuickMode || trialLayout
+      ? 1
+      : Math.min(MIN_SESSION_GAMES, availableGames);
 
   const maxGames = isQuickMode
     ? 1
@@ -354,38 +357,20 @@ export default function SetupGame({
     missingGames > 0
       ? isQuickMode
         ? "اختاروا لعبة"
-        : missingGames === 1
-          ? "باقي لعبة وحدة"
-          : missingGames === 2
-            ? "باقي لعبتين"
-            : `اختاروا ${requiredGames} ألعاب، باقي ${missingGames}`
+        : trialLayout
+          ? "اختاروا لعبة وحدة على الأقل"
+          : missingGames === 1
+            ? "باقي لعبة وحدة"
+            : missingGames === 2
+              ? "باقي لعبتين"
+              : `اختاروا ${requiredGames} ألعاب، باقي ${missingGames}`
       : needsQuizCategory
         ? "اختاروا فئة للأسئلة"
         : "";
 
-  const trialLayout = trial && !isQuickMode;
-
   const freeCards = visibleCards.filter((card) => !isCardPaywalled(card));
 
   const lockedCards = visibleCards.filter((card) => isCardPaywalled(card));
-
-  const preselected = useRef(false);
-
-  useEffect(() => {
-    if (preselected.current || !trialLayout) {
-      return;
-    }
-
-    preselected.current = true;
-
-    if (selectedGames.length > 0) {
-      return;
-    }
-
-    setSelectedGames(FREE_GAMES as SetupGameId[]);
-
-    setQuizCategories(FREE_QUIZ_CATEGORIES as QuizCategoryKey[]);
-  }, [trialLayout, selectedGames.length, setSelectedGames, setQuizCategories]);
 
   const ZOOM_GROUP: SetupGameId[] = ["car", "logo", "geo", "zoom"];
 
@@ -556,7 +541,7 @@ export default function SetupGame({
               "#3ddc84",
               <>
                 <p className="-mt-1 mb-3 text-sm font-bold text-white/55">
-                  اخترناها لكم، اضغطوا ابدأوا
+                  اختاروا اللي تبونها واضغطوا ابدأوا
                 </p>
                 <div className="grid grid-cols-3 items-start gap-2.5 sm:gap-4">
                   {freeCards.map(renderCard)}
@@ -633,7 +618,13 @@ export default function SetupGame({
           </div>
         )}
 
-        <div className="mx-auto mt-1 w-full max-w-[280px]">
+        <div
+          className={
+            trialLayout
+              ? "sticky bottom-0 z-20 -mx-3 bg-gradient-to-t from-[#120d24] via-[#120d24]/95 to-transparent px-3 pb-[max(8px,env(safe-area-inset-bottom))] pt-6 sm:static sm:mx-auto sm:mt-1 sm:w-full sm:max-w-[280px] sm:bg-none sm:p-0"
+              : "mx-auto mt-1 w-full max-w-[280px]"
+          }
+        >
           <button
             type="button"
             onClick={onStart}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import GameShowcase from "@/components/GameShowcase";
 import PixelHero from "@/components/PixelHero";
 import RiyalSign from "@/components/RiyalSign";
 import { GAME_COUNT } from "@/data/quizCards";
@@ -113,8 +114,12 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
           </Link>
         </div>
 
+        <div className="mt-10">
+          <GameShowcase owned={owned} />
+        </div>
+
         {!owned && (
-          <div className="mx-auto mt-5 flex flex-col items-center gap-3.5 sm:mt-[18px] sm:gap-1">
+          <div className="mx-auto mt-8 flex flex-col items-center gap-3.5 sm:mt-[18px] sm:gap-1">
             <Link
               href="/buy"
               prefetch={false}
