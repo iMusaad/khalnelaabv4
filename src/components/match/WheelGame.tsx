@@ -844,7 +844,7 @@ export default function WheelGame({
                             type="button"
                             onClick={() => pickLetter(letter)}
                             disabled={isUsed}
-                            className={`h-11 min-w-[40px] rounded-xl border px-2 text-base font-bold transition sm:min-w-[44px] sm:px-3 ${
+                            className={`pixel-corners h-11 min-w-[40px] rounded-xl border px-2 text-base font-bold transition sm:min-w-[44px] sm:px-3 ${
                               isUsed
                                 ? "border-transparent bg-white/[0.04] text-white/25"
                                 : "border-transparent bg-[#2a2150] text-white shadow-[0_3px_0_#160f2e] hover:bg-[#342a60] active:translate-y-[2px] active:shadow-none"
@@ -865,10 +865,10 @@ export default function WheelGame({
                       onClick={activateShield}
                       disabled={activeShieldUsed && !shieldActive}
                       aria-pressed={shieldActive}
-                      className={`flex items-center gap-3 rounded-2xl px-4 py-2.5 text-right transition-[transform,box-shadow,background-color] duration-150 active:translate-y-[3px] disabled:cursor-not-allowed disabled:opacity-40 ${
+                      className={`pixel-corners flex items-center gap-3 rounded-2xl px-4 py-2.5 text-right transition-[transform,box-shadow,background-color] duration-150 active:translate-y-[3px] disabled:cursor-not-allowed disabled:opacity-40 ${
                         shieldActive
                           ? "bg-[#2f9bff] text-white shadow-[0_4px_0_#1662b8]"
-                          : "bg-[#221a3f] text-white shadow-[0_4px_0_#140f29] ring-2 ring-[#2f9bff]/60"
+                          : "bg-[#221a3f] text-white shadow-[0_4px_0_#140f29] ring-2 ring-inset ring-[#2f9bff]/60"
                       }`}
                     >
                       <svg
