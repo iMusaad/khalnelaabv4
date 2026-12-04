@@ -86,7 +86,7 @@ export default function GameShowcase({ owned = false }: { owned?: boolean }) {
                 {group.title}
               </h3>
               <ul
-                className={`grid gap-2.5 lg:flex lg:gap-3 lg:[&>li]:w-[112px] ${group.games.length > 3 ? "grid-cols-4" : "grid-cols-3"}`}
+                className={`grid gap-2.5 lg:flex lg:gap-3 lg:[&>li]:w-[132px] ${group.games.length > 3 ? "grid-cols-4" : "grid-cols-3"}`}
               >
                 {group.games.map((game) => (
                   <Poster key={game.key} game={game} />

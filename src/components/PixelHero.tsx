@@ -16,6 +16,7 @@ export default function PixelHero({
   logo = true,
   compact = false,
   tight = false,
+  raised = false,
 }: {
   children: ReactNode;
   action?: ReactNode;
@@ -24,14 +25,21 @@ export default function PixelHero({
   logo?: boolean;
   compact?: boolean;
   tight?: boolean;
+  raised?: boolean;
 }) {
   const theme = SEASON_THEMES[season];
 
   return (
     <section
       className={`relative overflow-hidden px-4 text-center ${
-        season === "founding" ? "pt-16" : tight ? "pt-3" : "pt-6"
-      } ${overlap ? "pb-36" : compact ? "pb-14" : tight ? "pb-12" : logo ? "pb-16 sm:[@media(max-height:820px)]:pb-12" : "pb-24"}`}
+        season === "founding"
+          ? "pt-16"
+          : tight
+            ? "pt-3"
+            : raised
+              ? "pt-2"
+              : "pt-6"
+      } ${overlap ? "pb-36" : compact ? "pb-14" : tight || raised ? "pb-12" : logo ? "pb-16 sm:[@media(max-height:820px)]:pb-12" : "pb-24"}`}
       style={{ background: theme.heroBg, color: theme.heroText }}
     >
       <SeasonDecor season={season} />
