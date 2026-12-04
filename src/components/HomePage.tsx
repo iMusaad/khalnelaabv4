@@ -30,8 +30,8 @@ function ComingSoon({ className }: { className: string }) {
     <p
       className={`pixel-corners bg-[#221a3f] px-4 py-2.5 text-center font-black leading-6 ${className}`}
     >
-      <span className="block text-xs text-[#ffc23d]">قريب</span>
-      <span className="block text-base text-white">لعبتين جديدة</span>
+      <span className="block text-xs text-[#ffc23d]">قريبًا</span>
+      <span className="block text-base text-white">لعبتين جدد</span>
       <span className="block text-sm text-white/60">15 ديسمبر</span>
     </p>
   );
