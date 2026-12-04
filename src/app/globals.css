@@ -119,7 +119,6 @@ textarea::placeholder {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 16px;
     padding: 10px 22px;
     font-weight: 800;
     color: white;
@@ -165,6 +164,45 @@ textarea::placeholder {
     background: var(--team-2);
     box-shadow: 0 4px 0 var(--team-2-edge);
     color: #ffffff;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-team-1,
+  .btn-team-2,
+  .pixel-corners {
+    border-radius: 0 !important;
+    clip-path: polygon(
+      8px 0,
+      calc(100% - 8px) 0,
+      calc(100% - 8px) 4px,
+      calc(100% - 4px) 4px,
+      calc(100% - 4px) 8px,
+      100% 8px,
+      100% calc(100% - 4px),
+      calc(100% - 4px) calc(100% - 4px),
+      calc(100% - 4px) 100%,
+      calc(100% - 8px) 100%,
+      calc(100% - 8px) calc(100% + 8px),
+      8px calc(100% + 8px),
+      8px 100%,
+      4px 100%,
+      4px calc(100% - 4px),
+      0 calc(100% - 4px),
+      0 8px,
+      4px 8px,
+      4px 4px,
+      8px 4px
+    );
+  }
+
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible,
+  .btn-team-1:focus-visible,
+  .btn-team-2:focus-visible,
+  .pixel-corners:focus-visible {
+    clip-path: none;
+    border-radius: 8px;
   }
 
   .btn-team-1 > span,

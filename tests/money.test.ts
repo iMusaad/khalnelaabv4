@@ -177,3 +177,47 @@ describe("expenses", () => {
     expect(summary.profit).toBe(-765);
   });
 });
+
+describe("funnel adjustments", () => {
+  it("applies manual adjustments to the daily funnel", async () => {
+    const { parseAdjustment, summarizeMoney } = await import("@/lib/money");
+    const summary = summarizeMoney(
+      {
+        sales: [],
+        spends: [],
+        eventKeys: [
+          "ev:2026-12-20:buy_view:direct:a",
+          "ev:2026-12-20:buy_view:direct:b",
+          "ev:2026-12-20:buy_view:direct:c",
+        ],
+        statKeys: [],
+        adjustments: [
+          { date: "2026-12-20", field: "buyViews", value: -2 },
+          { date: "2026-12-20", field: "sessions", value: 4 },
+          { date: "2026-12-20", field: "checkouts", value: -5 },
+        ],
+      },
+      NOW,
+    );
+    const day = summary.days.at(-1);
+
+    expect(day?.buyViews).toBe(1);
+    expect(day?.sessions).toBe(4);
+    expect(day?.checkouts).toBe(0);
+    expect(day?.adjust).toEqual({ sessions: 4, buyViews: -2, checkouts: -5 });
+    expect(summary.sources[0]?.buyViews).toBe(3);
+
+    expect(
+      parseAdjustment({ date: "2026-12-20", field: "sessions", value: "-3" }),
+    ).toEqual({ date: "2026-12-20", field: "sessions", value: -3 });
+    expect(
+      parseAdjustment({ date: "2026-12-20", field: "sales", value: 1 }),
+    ).toBeNull();
+    expect(
+      parseAdjustment({ date: "bad", field: "sessions", value: 1 }),
+    ).toBeNull();
+    expect(
+      parseAdjustment({ date: "2026-12-20", field: "sessions", value: 1.5 }),
+    ).toBeNull();
+  });
+});

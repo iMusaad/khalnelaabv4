@@ -160,7 +160,7 @@ export default function YouTubeClip({
             playerRef.current?.unMute();
             setNeedsSound(false);
           }}
-          className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-[#ffc23d] px-5 py-2 text-sm font-black text-[#241339] shadow-[0_4px_0_#c27700]"
+          className="pixel-corners absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-[#ffc23d] px-5 py-2 text-sm font-black text-[#241339] shadow-[0_4px_0_#c27700]"
         >
           شغّل الصوت
         </button>

@@ -58,7 +58,7 @@ export default function ReportButton({
         onClick={() => setOpen(true)}
         aria-label="بلّغ عن غلط"
         title="بلّغ عن غلط"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#221a3f] text-white/70 shadow-[0_3px_0_#140f29] transition-colors hover:text-white"
+        className="pixel-corners flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#221a3f] text-white/70 shadow-[0_3px_0_#140f29] transition-colors hover:text-white"
       >
         <svg
           viewBox="0 0 24 24"

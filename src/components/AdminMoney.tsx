@@ -1,11 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { SOURCE_LABELS, sourceLabel } from "@/lib/attribution";
 import { dailyCsv } from "@/lib/csv";
 import { riyadhDate } from "@/lib/sessionStats";
 import {
   EXPENSE_CATEGORIES,
+  type AdjustField,
   type ExpenseCategory,
   type MoneySummary,
 } from "@/lib/money";
@@ -93,6 +100,37 @@ function downloadCsv(days: MoneySummary["days"]) {
   URL.revokeObjectURL(url);
 }
 
+function Arrow({
+  up,
+  label,
+  onClick,
+  disabled,
+}: {
+  up: boolean;
+  label: string;
+  onClick: () => void;
+  disabled?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      disabled={disabled}
+      className="flex h-7 w-9 items-center justify-center rounded-lg text-white/60 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-25 disabled:hover:bg-transparent"
+    >
+      <svg
+        viewBox="0 0 12 8"
+        className={`h-2 w-3 ${up ? "" : "rotate-180"}`}
+        fill="currentColor"
+        aria-hidden
+      >
+        <path d="M6 0 12 8H0z" />
+      </svg>
+    </button>
+  );
+}
+
 function rate(part: number, whole: number) {
   return whole ? `${Math.round((part / whole) * 100)}%` : "-";
 }
@@ -108,6 +146,10 @@ export default function AdminMoney({ password }: { password: string }) {
   const [category, setCategory] = useState<ExpenseCategory>("ai");
   const [note, setNote] = useState("");
   const [expenseAmount, setExpenseAmount] = useState("");
+  const [editing, setEditing] = useState(false);
+  const [pending, setPending] = useState<Record<string, number>>({});
+  const pendingRef = useRef<Record<string, number>>({});
+  const flushTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const send = useCallback(
     async (payload: Record<string, unknown>) => {
@@ -147,6 +189,68 @@ export default function AdminMoney({ password }: { password: string }) {
   useEffect(() => {
     void send({});
   }, [send]);
+
+  useEffect(
+    () => () => {
+      if (flushTimer.current) {
+        clearTimeout(flushTimer.current);
+      }
+    },
+    [],
+  );
+
+  async function flushAdjustments() {
+    const sent = { ...pendingRef.current };
+    const adjustments = Object.entries(sent).map(([key, value]) => {
+      const [date, field] = key.split("|");
+      return { date, field, value };
+    });
+
+    if (!adjustments.length) {
+      return;
+    }
+
+    await send({ action: "adjust", adjustments });
+
+    const rest = { ...pendingRef.current };
+
+    for (const [key, value] of Object.entries(sent)) {
+      if (rest[key] === value) {
+        delete rest[key];
+      }
+    }
+
+    pendingRef.current = rest;
+    setPending(rest);
+  }
+
+  function adjust(
+    day: MoneySummary["days"][number],
+    field: AdjustField,
+    delta: number,
+  ) {
+    const key = `${day.date}|${field}`;
+    const saved = day.adjust[field];
+    const raw = Math.max(0, day[field] - saved);
+    const current = pendingRef.current[key] ?? saved;
+    const next = Math.max(-raw, current + delta);
+
+    if (next === current) {
+      return;
+    }
+
+    pendingRef.current = { ...pendingRef.current, [key]: next };
+    setPending(pendingRef.current);
+
+    if (flushTimer.current) {
+      clearTimeout(flushTimer.current);
+    }
+
+    flushTimer.current = setTimeout(() => {
+      flushTimer.current = null;
+      void flushAdjustments();
+    }, 700);
+  }
 
   async function handleSpend(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -190,6 +294,45 @@ export default function AdminMoney({ password }: { password: string }) {
   }
 
   const topDay = Math.max(1, ...money.days.map((day) => day.net));
+
+  function shown(day: MoneySummary["days"][number], field: AdjustField) {
+    const saved = day.adjust[field];
+    const raw = Math.max(0, day[field] - saved);
+    const extra = pending[`${day.date}|${field}`] ?? saved;
+
+    return { raw, extra, value: raw + extra };
+  }
+
+  function countCell(day: MoneySummary["days"][number], field: AdjustField) {
+    const { raw, extra, value } = shown(day, field);
+    const tone = extra ? "text-[#ffc23d]" : "";
+    const title = extra ? `الأصلي ${raw}` : undefined;
+
+    if (!editing) {
+      return (
+        <td className={tone} title={title}>
+          {value}
+        </td>
+      );
+    }
+
+    return (
+      <td>
+        <div className="inline-flex flex-col items-center">
+          <Arrow up label="زيد واحد" onClick={() => adjust(day, field, 1)} />
+          <span className={`leading-5 ${tone}`} title={title}>
+            {value}
+          </span>
+          <Arrow
+            up={false}
+            label="نقّص واحد"
+            disabled={value <= 0}
+            onClick={() => adjust(day, field, -1)}
+          />
+        </div>
+      </td>
+    );
+  }
 
   return (
     <div className="space-y-4">
@@ -287,17 +430,34 @@ export default function AdminMoney({ password }: { password: string }) {
       <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <SectionTitle label="يوم بيوم" term="Daily funnel" />
-          <button
-            type="button"
-            onClick={() => downloadCsv(money.days)}
-            className="btn-secondary px-4 py-2 text-sm"
-          >
-            نزّل CSV
-          </button>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setEditing((value) => !value)}
+              aria-pressed={editing}
+              className={`${editing ? "btn-primary" : "btn-secondary"} px-4 py-2 text-sm`}
+            >
+              {editing ? "خلصت" : "عدّل الأرقام"}
+            </button>
+            <button
+              type="button"
+              onClick={() => downloadCsv(money.days)}
+              className="btn-secondary px-4 py-2 text-sm"
+            >
+              نزّل CSV
+            </button>
+          </div>
         </div>
         <p className="mt-1 text-xs font-bold text-white/40">
           آخر ١٤ يوم. نسبة الشراء = اللي اشتروا ÷ اللي فتحوا صفحة الشراء
         </p>
+        {editing && (
+          <p className="mt-1 text-xs font-bold text-[#ffc23d]/80">
+            عدّل لعبوا وفتحوا الشراء وبدأوا الدفع بالأسهم، ويتحفظ لحاله. الرقم
+            المعدّل يطلع بالأصفر. اشتروا والصافي ما تتعدل لأنها من عمليات الدفع
+            نفسها.
+          </p>
+        )}
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[520px] text-right text-sm">
             <thead className="text-xs font-black text-white/50">
@@ -320,11 +480,11 @@ export default function AdminMoney({ password }: { password: string }) {
                     <td className="py-2 font-black text-white" dir="ltr">
                       {day.date.slice(5)}
                     </td>
-                    <td>{day.sessions}</td>
-                    <td>{day.buyViews}</td>
-                    <td>{day.checkouts}</td>
+                    {countCell(day, "sessions")}
+                    {countCell(day, "buyViews")}
+                    {countCell(day, "checkouts")}
                     <td>{day.sales}</td>
-                    <td>{rate(day.sales, day.buyViews)}</td>
+                    <td>{rate(day.sales, shown(day, "buyViews").value)}</td>
                     <td>{day.net ? riyal(day.net) : "-"}</td>
                   </tr>
                 ))}

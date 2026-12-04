@@ -27,6 +27,7 @@ function money(overrides: Partial<MoneySummary> = {}): MoneySummary {
         sessions: 16,
         buyViews: 20,
         checkouts: 10,
+        adjust: { sessions: 0, buyViews: 0, checkouts: 0 },
       },
     ],
     sources: [],

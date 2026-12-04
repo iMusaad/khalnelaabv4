@@ -89,7 +89,7 @@ export default function TeamSplitter({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-lg bg-[#241339] px-3 py-1 text-sm font-black text-white shadow-[0_3px_0_#140a24] transition-transform active:translate-y-0.5"
+        className="pixel-corners rounded-lg bg-[#241339] px-3 py-1 text-sm font-black text-white shadow-[0_3px_0_#140a24] transition-transform active:translate-y-0.5"
       >
         قسّموا الفرق
       </button>

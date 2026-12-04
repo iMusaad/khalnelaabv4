@@ -19,7 +19,7 @@ export default function HowToPlayButton({ game }: { game: GameType }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`طريقة لعب ${info.title}`}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#221a3f] text-lg font-black text-white/80 shadow-[0_3px_0_#140f29] transition-colors hover:text-white"
+        className="pixel-corners flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#221a3f] text-lg font-black text-white/80 shadow-[0_3px_0_#140f29] transition-colors hover:text-white"
       >
         ؟
       </button>

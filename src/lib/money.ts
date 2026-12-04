@@ -8,12 +8,21 @@ const SALE_PREFIX = "sale:";
 export const EVENT_PREFIX = "ev:";
 const SPEND_PREFIX = "spend:";
 const EXPENSE_PREFIX = "cost:";
+const ADJUST_PREFIX = "adj:";
 const EVENT_TTL_SECONDS = 400 * 24 * 60 * 60;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const FUNNEL_EVENTS = ["buy_view", "checkout"] as const;
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];
+
+export const ADJUST_FIELDS = ["sessions", "buyViews", "checkouts"] as const;
+
+export type AdjustField = (typeof ADJUST_FIELDS)[number];
+
+export type Adjustment = { date: string; field: AdjustField; value: number };
+
+export type DayAdjust = Record<AdjustField, number>;
 
 export type Sale = {
   id: string;
@@ -86,6 +95,7 @@ export type MoneySummary = {
     sessions: number;
     buyViews: number;
     checkouts: number;
+    adjust: DayAdjust;
   }[];
   sources: SourceRow[];
   recent: Sale[];
@@ -233,6 +243,38 @@ export async function deleteExpense(store: KvStore, id: unknown) {
   }
 }
 
+export function parseAdjustment(input: unknown): Adjustment | null {
+  if (!input || typeof input !== "object") {
+    return null;
+  }
+
+  const body = input as Record<string, unknown>;
+  const date = typeof body.date === "string" ? body.date : "";
+  const field = ADJUST_FIELDS.find((key) => key === body.field);
+  const value = Number(body.value);
+
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+    !field ||
+    !Number.isInteger(value) ||
+    Math.abs(value) > 100_000
+  ) {
+    return null;
+  }
+
+  return { date, field, value };
+}
+
+export async function saveAdjustment(store: KvStore, adjustment: Adjustment) {
+  const key = `${ADJUST_PREFIX}${adjustment.date}:${adjustment.field}`;
+
+  if (adjustment.value === 0) {
+    await store.delete(key);
+  } else {
+    await store.put(key, String(adjustment.value));
+  }
+}
+
 async function listKeys(store: KvStore, prefix: string) {
   const keys: string[] = [];
   let cursor: string | undefined;
@@ -273,6 +315,7 @@ export function summarizeMoney(
     expenses?: Expense[];
     eventKeys: string[];
     statKeys: string[];
+    adjustments?: Adjustment[];
   },
   now = Date.now(),
 ): MoneySummary {
@@ -421,10 +464,27 @@ export function summarizeMoney(
   summary.profit =
     Math.round((summary.net - summary.spend - summary.expenses) * 100) / 100;
 
+  const adjustMap = new Map<string, DayAdjust>();
+
+  for (const adjustment of input.adjustments ?? []) {
+    const value = adjustMap.get(adjustment.date) ?? {
+      sessions: 0,
+      buyViews: 0,
+      checkouts: 0,
+    };
+    value[adjustment.field] = adjustment.value;
+    adjustMap.set(adjustment.date, value);
+  }
+
   summary.days = Array.from({ length: 30 }, (_, offset) => {
     const date = riyadhDate(now - (29 - offset) * DAY_MS);
     const day = dayMap.get(date);
     const funnel = funnelMap.get(date);
+    const adjust = adjustMap.get(date) ?? {
+      sessions: 0,
+      buyViews: 0,
+      checkouts: 0,
+    };
 
     return {
       date,
@@ -433,9 +493,10 @@ export function summarizeMoney(
       gross: toRiyals(day?.gross ?? 0),
       net: Math.round((day?.net ?? 0) * 100) / 100,
       spend: Math.round((spendMap.get(date) ?? 0) * 100) / 100,
-      sessions: funnel?.sessions ?? 0,
-      buyViews: funnel?.buyViews ?? 0,
-      checkouts: funnel?.checkouts ?? 0,
+      sessions: Math.max(0, (funnel?.sessions ?? 0) + adjust.sessions),
+      buyViews: Math.max(0, (funnel?.buyViews ?? 0) + adjust.buyViews),
+      checkouts: Math.max(0, (funnel?.checkouts ?? 0) + adjust.checkouts),
+      adjust,
     };
   });
 
@@ -452,20 +513,40 @@ export function summarizeMoney(
 }
 
 export async function loadMoneySummary(store: KvStore) {
-  const [saleKeys, spendKeys, expenseKeys, eventKeys, statKeys] =
+  const [saleKeys, spendKeys, expenseKeys, eventKeys, statKeys, adjustKeys] =
     await Promise.all([
       listKeys(store, SALE_PREFIX),
       listKeys(store, SPEND_PREFIX),
       listKeys(store, EXPENSE_PREFIX),
       listKeys(store, EVENT_PREFIX),
       listKeys(store, STAT_PREFIX),
+      listKeys(store, ADJUST_PREFIX),
     ]);
 
-  const [sales, spends, expenses] = await Promise.all([
+  const [sales, spends, expenses, adjustValues] = await Promise.all([
     readAll<Sale>(store, saleKeys),
     readAll<Spend>(store, spendKeys),
     readAll<Expense>(store, expenseKeys),
+    Promise.all(adjustKeys.map((key) => store.get(key))),
   ]);
 
-  return summarizeMoney({ sales, spends, expenses, eventKeys, statKeys });
+  const adjustments = adjustKeys.flatMap((key, index) => {
+    const [, date, field] = key.split(":");
+    const adjustment = parseAdjustment({
+      date,
+      field,
+      value: adjustValues[index],
+    });
+
+    return adjustment ? [adjustment] : [];
+  });
+
+  return summarizeMoney({
+    sales,
+    spends,
+    expenses,
+    eventKeys,
+    statKeys,
+    adjustments,
+  });
 }
