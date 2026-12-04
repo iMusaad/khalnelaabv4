@@ -37,7 +37,6 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
 
   useEffect(() => {
     router.prefetch("/match?mode=session");
-    router.prefetch("/quick");
 
     const warm = () => {
       HOME_GAMES.forEach((game) => {
@@ -77,42 +76,22 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
       </PixelHero>
 
       <div className="mx-auto mt-5 flex w-full max-w-[1100px] flex-1 flex-col px-4">
-        <div className="relative z-10 mx-auto grid max-w-3xl items-stretch gap-4 sm:grid-cols-5">
-          <Link
-            href="/match?mode=session"
-            prefetch={false}
-            className="block rounded-2xl p-5 text-right transition-transform sm:col-span-3 hover:-translate-y-1 active:translate-y-0.5 sm:p-6"
-            style={{
-              background: theme.buttonBg,
-              color: theme.buttonText,
-              boxShadow: `0 7px 0 ${theme.buttonEdge}`,
-            }}
-          >
-            <span className="text-sm font-black opacity-70">اللي نوصي فيه</span>
+        <Link
+          href="/match?mode=session"
+          prefetch={false}
+          className="relative z-10 mx-auto block w-full max-w-3xl rounded-2xl p-5 text-center transition-transform hover:-translate-y-1 active:translate-y-0.5 sm:p-6"
+          style={{
+            background: theme.buttonBg,
+            color: theme.buttonText,
+            boxShadow: `0 7px 0 ${theme.buttonEdge}`,
+          }}
+        >
+          <span className="block text-3xl font-black">تحدي الجلسة</span>
 
-            <span className="mt-1 block text-3xl font-black">تحدي الجلسة</span>
-
-            <span className="mt-1 block text-base font-bold leading-7 opacity-80">
-              كم لعبة ورا بعض، تنجمع نقاطكم، وبالأخير فريق واحد يفوز
-            </span>
-          </Link>
-
-          <Link
-            href="/quick"
-            prefetch={false}
-            className="flex flex-col justify-center rounded-2xl bg-[#2f9bff] p-5 text-right text-white shadow-[0_7px_0_#1662b8] transition-transform hover:-translate-y-1 active:translate-y-0.5 sm:col-span-2 sm:p-6"
-          >
-            <span className="text-sm font-black text-white/75">
-              ما عندكم وقت؟
-            </span>
-
-            <span className="mt-1 block text-2xl font-black">لعبة سريعة</span>
-
-            <span className="mt-2 block text-sm font-bold leading-6 text-white/85">
-              اختاروا لعبة وحدة وابدأوا على طول
-            </span>
-          </Link>
-        </div>
+          <span className="mt-1 block text-base font-bold leading-7 opacity-80">
+            كم لعبة ورا بعض، تنجمع نقاطكم، وبالأخير فريق واحد يفوز
+          </span>
+        </Link>
 
         <div className="mt-10">
           <GameShowcase owned={owned} />

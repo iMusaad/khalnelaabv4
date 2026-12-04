@@ -47,9 +47,6 @@ function Poster({ game }: { game: PlayableCard }) {
             className="object-cover"
           />
         </div>
-        <p className="mt-1.5 text-sm font-black leading-5 text-white/85">
-          {game.title}
-        </p>
       </Link>
     </li>
   );

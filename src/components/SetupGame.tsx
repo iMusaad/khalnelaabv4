@@ -8,6 +8,7 @@ import TeamSplitter from "@/components/TeamSplitter";
 import LockIcon from "@/components/LockIcon";
 import { FREE_QUIZ_CATEGORIES, isFreeGame } from "@/lib/trial";
 import { UPCOMING_GAME_IDS } from "@/data/upcomingGames";
+import { GUESS_GROUP, ZOOM_GROUP } from "@/data/gameGroups";
 import { useEffect } from "react";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import PixelHero from "@/components/PixelHero";
@@ -372,21 +373,11 @@ export default function SetupGame({
 
   const lockedCards = visibleCards.filter((card) => isCardPaywalled(card));
 
-  const ZOOM_GROUP: SetupGameId[] = ["car", "logo", "geo", "zoom"];
-
   const quizCards = visibleCards.filter((card) => card.category);
 
   const zoomCards = visibleCards.filter(
     (card) => !card.category && ZOOM_GROUP.includes(card.game),
   );
-
-  const GUESS_GROUP: SetupGameId[] = [
-    "scramble",
-    "club",
-    "country",
-    "focus",
-    "letters",
-  ];
 
   const guessCards = visibleCards.filter(
     (card) => !card.category && GUESS_GROUP.includes(card.game),
