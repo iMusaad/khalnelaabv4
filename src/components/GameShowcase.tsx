@@ -6,6 +6,7 @@ import {
   PLAYABLE_CARDS,
   type PlayableCard,
 } from "@/data/quizCards";
+import { GAME_GROUPS, gameGroupOf } from "@/data/gameGroups";
 import { posterThumb } from "@/lib/poster";
 import { isFreeGame } from "@/lib/trial";
 
@@ -16,6 +17,13 @@ const FREE_LIST = PLAYABLE_CARDS.filter((card) =>
 const PAID_LIST = PLAYABLE_CARDS.filter(
   (card) => !isFreeGame(card.id, card.category),
 );
+
+const GROUPED = GAME_GROUPS.map((group) => ({
+  ...group,
+  games: PLAYABLE_CARDS.filter(
+    (card) => gameGroupOf(card.id, card.category) === group.key,
+  ),
+})).filter((group) => group.games.length > 0);
 
 function gameHref(card: PlayableCard) {
   return card.category
@@ -46,11 +54,8 @@ function Poster({
             className="object-cover"
           />
         </div>
-        <p className="mt-1.5 text-sm font-black leading-5 text-white/85">
-          {game.title}
-        </p>
         {free && (
-          <span className="mt-1 inline-block rounded-full bg-[#3ddc84] px-2 py-0.5 text-xs font-black text-[#0e2a1a]">
+          <span className="mt-1.5 inline-block rounded-full bg-[#3ddc84] px-2 py-0.5 text-xs font-black text-[#0e2a1a]">
             مجانية
           </span>
         )}
@@ -63,12 +68,33 @@ export default function GameShowcase({ owned = false }: { owned?: boolean }) {
   if (owned) {
     return (
       <section>
-        <h2 className="text-center text-2xl font-black">ألعابكم</h2>
-        <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5 sm:gap-4">
-          {PLAYABLE_CARDS.map((game) => (
-            <Poster key={game.key} game={game} />
+        <h2 className="text-center text-xl font-black sm:text-2xl">
+          أو اختاروا لعبة وحدة وابدأوا على طول
+        </h2>
+        <div className="mx-auto mt-4 grid max-w-[960px] gap-3 sm:gap-4 lg:flex lg:max-w-none lg:flex-wrap lg:justify-center">
+          {GROUPED.map((group) => (
+            <div
+              key={group.key}
+              className="rounded-3xl bg-[#1b1535] p-3 shadow-[0_6px_0_#0e0a1f] sm:p-4"
+            >
+              <h3 className="mb-3 flex items-center gap-2 text-lg font-black">
+                <span
+                  aria-hidden="true"
+                  className="h-3 w-3 rounded-full"
+                  style={{ background: group.dot }}
+                />
+                {group.title}
+              </h3>
+              <ul
+                className={`grid gap-2.5 lg:flex lg:gap-3 lg:[&>li]:w-[112px] ${group.games.length > 3 ? "grid-cols-4" : "grid-cols-3"}`}
+              >
+                {group.games.map((game) => (
+                  <Poster key={game.key} game={game} />
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
     );
   }
