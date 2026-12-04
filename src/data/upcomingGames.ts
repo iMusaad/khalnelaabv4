@@ -81,6 +81,7 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
     release: "1 يناير",
     group: "special",
     name: "مين الدخيل؟",
+    image: "/images/posters/Dakheelgame.png",
     content: ["كل لاعب يمسح كود ويشوف دوره"],
     href: "/special/dakheel",
   },
