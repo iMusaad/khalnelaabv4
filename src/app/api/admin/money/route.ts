@@ -7,8 +7,10 @@ import {
   deleteExpense,
   deleteSpend,
   loadMoneySummary,
+  parseAdjustment,
   parseExpense,
   parseSpend,
+  saveAdjustment,
 } from "@/lib/money";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +28,7 @@ export async function POST(request: NextRequest) {
     spend?: unknown;
     expense?: unknown;
     id?: unknown;
+    adjustments?: unknown;
   } | null;
 
   const password = typeof body?.password === "string" ? body.password : "";
@@ -62,6 +65,22 @@ export async function POST(request: NextRequest) {
 
   if (body?.action === "deleteExpense") {
     await deleteExpense(store, body.id);
+  }
+
+  if (body?.action === "adjust" && Array.isArray(body.adjustments)) {
+    const items = body.adjustments.slice(0, 50);
+    const adjustments = items.flatMap((item) => {
+      const adjustment = parseAdjustment(item);
+      return adjustment ? [adjustment] : [];
+    });
+
+    if (adjustments.length === items.length) {
+      await Promise.all(
+        adjustments.map((adjustment) => saveAdjustment(store, adjustment)),
+      );
+    } else {
+      error = "ما قدرنا نحفظ التعديل";
+    }
   }
 
   return NextResponse.json({

@@ -10,6 +10,7 @@ const empty = {
   sessions: 0,
   buyViews: 0,
   checkouts: 0,
+  adjust: { sessions: 0, buyViews: 0, checkouts: 0 },
 };
 
 describe("daily csv export", () => {
@@ -26,6 +27,7 @@ describe("daily csv export", () => {
         sessions: 16,
         buyViews: 20,
         checkouts: 10,
+        adjust: { sessions: 0, buyViews: 0, checkouts: 0 },
       },
     ]).split("\n");
 
