@@ -60,8 +60,8 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
 
   return (
     <main className="flex min-h-[100svh] flex-col text-white">
-      <PixelHero overlap={false} season={season}>
-        <h1 className="mt-3 text-balance text-3xl font-black leading-snug sm:text-[44px] sm:leading-tight sm:[@media(max-height:820px)]:mt-2 sm:[@media(max-height:820px)]:text-4xl">
+      <PixelHero overlap={false} season={season} raised>
+        <h1 className="mt-2 text-balance text-3xl font-black leading-snug sm:text-[44px] sm:leading-tight sm:[@media(max-height:820px)]:mt-2 sm:[@media(max-height:820px)]:text-4xl">
           {theme.headline}
         </h1>
 
@@ -79,21 +79,21 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
         <Link
           href="/match?mode=session"
           prefetch={false}
-          className="relative z-10 mx-auto block w-full max-w-3xl rounded-2xl p-5 text-center transition-transform hover:-translate-y-1 active:translate-y-0.5 sm:p-6"
+          className="relative z-10 mx-auto block w-full max-w-md rounded-2xl px-5 py-3 text-center sm:py-4 transition-transform hover:-translate-y-1 active:translate-y-0.5"
           style={{
             background: theme.buttonBg,
             color: theme.buttonText,
             boxShadow: `0 7px 0 ${theme.buttonEdge}`,
           }}
         >
-          <span className="block text-3xl font-black">تحدي الجلسة</span>
+          <span className="block text-2xl font-black">تحدي الجلسة</span>
 
-          <span className="mt-1 block text-base font-bold leading-7 opacity-80">
+          <span className="mt-1 block text-balance text-sm font-bold leading-6 opacity-80">
             كم لعبة ورا بعض، تنجمع نقاطكم، وبالأخير فريق واحد يفوز
           </span>
         </Link>
 
-        <div className="mt-10">
+        <div className="mt-8">
           <GameShowcase owned={owned} />
         </div>
 
