@@ -57,7 +57,7 @@ function Poster({ game }: { game: PlayableCard }) {
 
 export default function TryPage({ owned = false }: { owned?: boolean }) {
   const price = getCurrentPrice();
-  const cta = owned ? "ابدأوا اللعب" : "جرّبوا مجاناً";
+  const cta = owned ? "ابدأوا اللعب" : "جرّبوها مجاناً";
 
   return (
     <main className="flex min-h-[100svh] flex-col pb-28 text-white sm:pb-0">
