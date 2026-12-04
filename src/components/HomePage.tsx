@@ -19,6 +19,9 @@ import {
   type Season,
 } from "@/lib/season";
 
+const PIXEL_CLIP =
+  "polygon(12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px), 0 12px, 6px 12px, 6px 6px, 12px 6px)";
+
 const STEPS = [
   {
     title: "قسموا نفسكم فريقين",
@@ -79,17 +82,22 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
         <Link
           href="/match?mode=session"
           prefetch={false}
-          className="relative z-10 mx-auto block w-full max-w-md rounded-2xl px-5 py-3 text-center sm:py-4 transition-transform hover:-translate-y-1 active:translate-y-0.5"
+          className="relative z-10 mx-auto block w-full max-w-md pb-[7px] text-center transition-transform hover:-translate-y-1 active:translate-y-0.5"
           style={{
-            background: theme.buttonBg,
+            background: theme.buttonEdge,
             color: theme.buttonText,
-            boxShadow: `0 7px 0 ${theme.buttonEdge}`,
+            clipPath: PIXEL_CLIP,
           }}
         >
-          <span className="block text-2xl font-black">تحدي الجلسة</span>
+          <span
+            className="block px-5 py-3 sm:py-4"
+            style={{ background: theme.buttonBg, clipPath: PIXEL_CLIP }}
+          >
+            <span className="block text-2xl font-black">تحدي الجلسة</span>
 
-          <span className="mt-1 block text-balance text-sm font-bold leading-6 opacity-80">
-            كم لعبة ورا بعض، تنجمع نقاطكم، وبالأخير فريق واحد يفوز
+            <span className="mt-1 block text-balance text-sm font-bold leading-6 opacity-80">
+              كم لعبة ورا بعض، تنجمع نقاطكم، وبالأخير فريق واحد يفوز
+            </span>
           </span>
         </Link>
 
