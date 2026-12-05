@@ -48,7 +48,7 @@ export const PROVERB_PUZZLES = [
     image: "/images/proverbs/proverb_19.png",
     answer: "الطيور على اشكالها تقع",
   },
-  { image: "/images/proverbs/proverb_20.png", answer: "من جد وجد" },
+  { image: "/images/proverbs/proverb_20.png", answer: "من جد وجد ومن زرع حصد" },
   {
     image: "/images/proverbs/proverb_21.png",
     answer: "اقلب الجره على فمها تطلع على امها",
