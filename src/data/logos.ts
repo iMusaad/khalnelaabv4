@@ -76,7 +76,8 @@ export const LOGOS: LogoItem[] = [
       [45, 45],
       [55, 45],
     ],
-    fixedSpot: [55, 55],
+    startZoom: 11,
+    fixedSpot: [62, 50],
     pixelSize: 14,
   },
   {
