@@ -31,7 +31,7 @@ export const WHEEL_SEGMENTS: {
 ];
 
 export const WHEEL_PUZZLES = [
-  { answer: "جريش", category: "أكل نجدي" },
+  { answer: "مفتوت", category: "أكل جيزاني" },
   { answer: "مراصيع", category: "أكل نجدي" },
   { answer: "هريس", category: "أكل نجدي" },
   { answer: "مرقوق", category: "أكل نجدي" },
