@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AdminMetrics from "@/components/AdminMetrics";
+import AdminMetricsGate from "@/components/AdminMetricsGate";
 import PageShell from "@/components/PageShell";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function AdminMetricsPage() {
   return (
     <PageShell title="المؤشرات">
-      <AdminMetrics />
+      <AdminMetricsGate />
     </PageShell>
   );
 }
