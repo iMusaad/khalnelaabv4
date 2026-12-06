@@ -3,12 +3,14 @@ import { PRICING, getCurrentPrice, toHalalas } from "@/lib/pricing";
 
 const PREFIX = "ref:";
 const SALE_PREFIX = "refsale:";
+const ALIAS_PREFIX = "refalias:";
 
 export const REF_COOKIE = "kn_ref";
 
 export type Referral = {
   code: string;
   name: string;
+  alias?: string;
   discount: number;
   commission: number;
   createdAt: string;
@@ -27,12 +29,35 @@ export function normalizeRefCode(input: unknown) {
   return /^[A-Z0-9]{3,16}$/.test(code) ? code : null;
 }
 
+export function normalizeRefAlias(input: unknown) {
+  if (typeof input !== "string") {
+    return null;
+  }
+
+  const alias = input
+    .normalize("NFC")
+    .replace(/[\u064B-\u065F\u0670\u0640\s-]/g, "")
+    .replace(/[\u0622\u0623\u0625\u0671]/g, "\u0627")
+    .replace(/\u0649/g, "\u064A")
+    .replace(/\u0629/g, "\u0647");
+
+  return /^[\u0621-\u063A\u0641-\u064A]{2,20}$/.test(alias) ? alias : null;
+}
+
+async function codeForAlias(store: KvStore, input: unknown) {
+  const alias = normalizeRefAlias(input);
+
+  return alias
+    ? normalizeRefCode(await store.get(`${ALIAS_PREFIX}${alias}`))
+    : null;
+}
+
 export function maxDiscount() {
   return Math.max(0, getCurrentPrice() - 1);
 }
 
 export async function getReferral(store: KvStore, input: unknown) {
-  const code = normalizeRefCode(input);
+  const code = normalizeRefCode(input) ?? (await codeForAlias(store, input));
 
   if (!code) {
     return null;
@@ -60,12 +85,14 @@ export async function createReferral(
   {
     code,
     name,
+    alias = "",
     discount,
     commission,
     now = Date.now(),
   }: {
     code: string;
     name: string;
+    alias?: string;
     discount: number;
     commission: number;
     now?: number;
@@ -73,13 +100,21 @@ export async function createReferral(
 ) {
   const clean = normalizeRefCode(code);
 
-  if (!clean || (await getReferral(store, clean))) {
+  const cleanAlias = alias.trim() ? normalizeRefAlias(alias) : null;
+
+  if (
+    !clean ||
+    (alias.trim() && !cleanAlias) ||
+    (await getReferral(store, clean)) ||
+    (cleanAlias && (await store.get(`${ALIAS_PREFIX}${cleanAlias}`)))
+  ) {
     return null;
   }
 
   const referral: Referral = {
     code: clean,
     name: name.trim().slice(0, 80),
+    ...(cleanAlias ? { alias: alias.trim() } : {}),
     discount: Math.min(Math.max(0, Math.floor(discount)), maxDiscount()),
     commission: Math.min(
       Math.max(0, Math.floor(commission)),
@@ -90,6 +125,10 @@ export async function createReferral(
     earned: 0,
     paid: 0,
   };
+
+  if (cleanAlias) {
+    await store.put(`${ALIAS_PREFIX}${cleanAlias}`, clean);
+  }
 
   await saveReferral(store, referral);
 
@@ -122,11 +161,19 @@ export async function listReferrals(store: KvStore) {
 }
 
 export async function deleteReferral(store: KvStore, code: string) {
-  const clean = normalizeRefCode(code);
+  const referral = await getReferral(store, code);
 
-  if (clean) {
-    await store.delete(`${PREFIX}${clean}`);
+  if (!referral) {
+    return;
   }
+
+  const alias = normalizeRefAlias(referral.alias);
+
+  if (alias && (await store.get(`${ALIAS_PREFIX}${alias}`)) === referral.code) {
+    await store.delete(`${ALIAS_PREFIX}${alias}`);
+  }
+
+  await store.delete(`${PREFIX}${referral.code}`);
 }
 
 export async function markReferralPaid(store: KvStore, code: string) {

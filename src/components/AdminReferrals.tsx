@@ -11,6 +11,7 @@ export default function AdminReferrals({ password }: { password: string }) {
   const [referrals, setReferrals] = useState<Referral[] | null>(null);
   const [code, setCode] = useState("");
   const [name, setName] = useState("");
+  const [alias, setAlias] = useState("");
   const [discount, setDiscount] = useState("5");
   const [commission, setCommission] = useState("10");
   const [error, setError] = useState("");
@@ -67,6 +68,7 @@ export default function AdminReferrals({ password }: { password: string }) {
       action: "create",
       code,
       name,
+      alias,
       discount: Number(discount),
       commission: Number(commission),
     });
@@ -74,6 +76,7 @@ export default function AdminReferrals({ password }: { password: string }) {
     if (ok) {
       setCode("");
       setName("");
+      setAlias("");
     }
   }
 
@@ -105,6 +108,19 @@ export default function AdminReferrals({ password }: { password: string }) {
               maxLength={16}
               required
               className={`${inputClass} text-center uppercase`}
+            />
+          </label>
+
+          <label className="block">
+            <span className="mb-1.5 block text-sm font-black text-white/70">
+              نفس الكود بالعربي (اختياري)
+            </span>
+            <input
+              value={alias}
+              onChange={(event) => setAlias(event.target.value)}
+              placeholder="مثلاً: عسل"
+              maxLength={20}
+              className={`${inputClass} text-center`}
             />
           </label>
 
@@ -186,6 +202,11 @@ export default function AdminReferrals({ password }: { password: string }) {
                       <span dir="ltr" className="text-[#ffc23d]">
                         {item.code}
                       </span>
+                      {item.alias && (
+                        <span className="ms-2 text-sm text-white">
+                          {item.alias}
+                        </span>
+                      )}
                       {item.name && (
                         <span className="ms-2 text-sm text-white/60">
                           {item.name}

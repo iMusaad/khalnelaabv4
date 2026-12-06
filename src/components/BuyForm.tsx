@@ -214,7 +214,7 @@ export default function BuyForm({
                 setRefStatus("idle");
               }}
               placeholder="الكود"
-              dir="ltr"
+              dir="auto"
               autoCapitalize="characters"
               autoCorrect="off"
               spellCheck={false}
