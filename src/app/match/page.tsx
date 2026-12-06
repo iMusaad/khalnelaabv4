@@ -168,13 +168,19 @@ export default function MatchPage() {
 
   const [mode, setMode] = useState<ModeType>("session");
 
-  const [trial, setTrial] = useState(false);
+  const [access, setAccess] = useState<"checking" | "paid" | "trial">(
+    "checking",
+  );
+
+  const trial = access !== "paid";
 
   useEffect(() => {
-    fetch("/api/license/status")
+    fetch("/api/license/status", { cache: "no-store" })
       .then((response) => response.json())
-      .then((data: { paid?: boolean }) => setTrial(data?.paid === false))
-      .catch(() => {});
+      .then((data: { paid?: boolean }) =>
+        setAccess(data?.paid === true ? "paid" : "trial"),
+      )
+      .catch(() => setAccess("trial"));
   }, []);
 
   const [phase, setPhase] = useState<PhaseType>("setup");
@@ -225,7 +231,7 @@ export default function MatchPage() {
   const trackedRoundRef = useRef("");
 
   useEffect(() => {
-    if (phase !== "playing" || !current) {
+    if (phase !== "playing" || !current || access === "checking") {
       return;
     }
 
@@ -242,7 +248,7 @@ export default function MatchPage() {
       match_mode: mode,
       trial,
     });
-  }, [phase, current, index, mode, trial]);
+  }, [phase, current, index, mode, trial, access]);
 
   const nextRound = queue[index + 1];
 
@@ -884,7 +890,7 @@ export default function MatchPage() {
         gained={roundGained}
       />
 
-      {!started ? (
+      {access === "checking" ? null : !started ? (
         <SetupGame
           mode={mode}
           side1={side1}
