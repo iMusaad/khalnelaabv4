@@ -5,8 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 
 import GameLayout from "@/components/match/GameLayout";
 import { InlineJudge } from "@/components/match/Overlays";
-import { CARS, type CarItem } from "@/data/cars";
-import { createDeck } from "@/lib/deck";
+import type { CarItem } from "@/data/cars";
+import { drawContent } from "@/lib/contentClient";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
@@ -17,8 +17,6 @@ const ZOOM_LEVELS = [6, 3.2, 1.6];
 const STAGE_POINTS = [3, 2, 1];
 
 type TeamSide = "side1" | "side2";
-
-const carDeck = createDeck(CARS, "car");
 
 type CarRoundState = {
   rounds: CarItem[];
@@ -78,12 +76,24 @@ export default function CarGame({
       return;
     }
 
-    setRounds(carDeck.draw(CARS_PER_ROUND));
-    setIndex(0);
-    setStage(0);
-    setRevealed(false);
-    setSide1Score(0);
-    setSide2Score(0);
+    let cancelled = false;
+
+    drawContent<CarItem>("car", CARS_PER_ROUND).then((picked) => {
+      if (cancelled) {
+        return;
+      }
+
+      setRounds(picked);
+      setIndex(0);
+      setStage(0);
+      setRevealed(false);
+      setSide1Score(0);
+      setSide2Score(0);
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [roundKey]);
 
   useEffect(() => {

@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import RoleDeal, { Stepper } from "@/components/special/RoleDeal";
-import { DAKHEEL_PLACES } from "@/data/dakheelPlaces";
-import { assignDakheel, pick, type RoleCard } from "@/lib/roles";
+import { drawContent } from "@/lib/contentClient";
+import { assignDakheel, type RoleCard } from "@/lib/roles";
 
 type Phase = "setup" | "deal" | "play" | "reveal";
 
@@ -22,7 +22,7 @@ export default function DakheelGame() {
   const [place, setPlace] = useState("");
   const [starter, setStarter] = useState(1);
   const [left, setLeft] = useState(0);
-  const used = useRef<string[]>([]);
+  const dealing = useRef(false);
 
   useEffect(() => {
     if (phase !== "play" || left <= 0) {
@@ -35,14 +35,26 @@ export default function DakheelGame() {
   }, [phase, left]);
 
   function deal() {
-    const fresh = DAKHEEL_PLACES.filter((p) => !used.current.includes(p));
-    const next = pick(fresh.length ? fresh : DAKHEEL_PLACES);
+    if (dealing.current) {
+      return;
+    }
 
-    used.current = fresh.length ? [...used.current, next] : [next];
-    setPlace(next);
-    setCards(assignDakheel(players, next));
-    setStarter(Math.floor(Math.random() * players) + 1);
-    setPhase("deal");
+    dealing.current = true;
+
+    drawContent<string>("dakheel", 1)
+      .then(([next]) => {
+        if (!next) {
+          return;
+        }
+
+        setPlace(next);
+        setCards(assignDakheel(players, next));
+        setStarter(Math.floor(Math.random() * players) + 1);
+        setPhase("deal");
+      })
+      .finally(() => {
+        dealing.current = false;
+      });
   }
 
   const outsider = cards.find(

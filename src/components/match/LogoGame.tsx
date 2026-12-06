@@ -5,8 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 
 import GameLayout from "@/components/match/GameLayout";
 import { InlineJudge } from "@/components/match/Overlays";
-import { LOGOS, type LogoItem } from "@/data/logos";
-import { createDeck } from "@/lib/deck";
+import type { LogoItem } from "@/data/logos";
+import { drawContent } from "@/lib/contentClient";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
@@ -25,8 +25,6 @@ function zoomLevels(start: number) {
 const STAGE_POINTS = [4, 3, 2, 1];
 
 type TeamSide = "side1" | "side2";
-
-const logoDeck = createDeck(LOGOS, "logo");
 
 type LogoRound = LogoItem & { focusX: number; focusY: number };
 
@@ -98,12 +96,24 @@ export default function LogoGame({
       return;
     }
 
-    setRounds(logoDeck.draw(LOGOS_PER_ROUND).map(withFocus));
-    setIndex(0);
-    setStage(0);
-    setRevealed(false);
-    setSide1Score(0);
-    setSide2Score(0);
+    let cancelled = false;
+
+    drawContent<LogoItem>("logo", LOGOS_PER_ROUND).then((picked) => {
+      if (cancelled) {
+        return;
+      }
+
+      setRounds(picked.map(withFocus));
+      setIndex(0);
+      setStage(0);
+      setRevealed(false);
+      setSide1Score(0);
+      setSide2Score(0);
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [roundKey]);
 
   useEffect(() => {

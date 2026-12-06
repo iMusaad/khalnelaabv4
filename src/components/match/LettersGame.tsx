@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import GameLayout from "@/components/match/GameLayout";
 import { InlineTeamPick } from "@/components/match/Overlays";
-import { LETTERS, LETTER_QUESTIONS, type LetterQuestion } from "@/data/letters";
-import { createDeck, shuffle } from "@/lib/deck";
+import { LETTERS } from "@/data/letterBoard";
+import type { LetterQuestion } from "@/data/letters";
+import { drawContent } from "@/lib/contentClient";
+import { shuffle } from "@/lib/deck";
 import {
   HEX_SIZE,
   canStillWin,
@@ -27,13 +29,6 @@ const TEAM_FILL: Record<TeamSide, string> = {
   side1: "#ff5a5f",
   side2: "#2f9bff",
 };
-
-const letterDecks = Object.fromEntries(
-  LETTERS.map((letter) => [
-    letter,
-    createDeck(LETTER_QUESTIONS[letter], `letters-${letter}`),
-  ]),
-);
 
 type Active = {
   index: number;
@@ -90,6 +85,8 @@ export default function LettersGame({
 }) {
   const [state, setState] = useState<LettersState | null>(null);
 
+  const pickingRef = useRef(false);
+
   useEffect(() => {
     const saved = readRoundState<LettersState>("letters", roundKey);
 
@@ -117,9 +114,23 @@ export default function LettersGame({
       return;
     }
 
-    const [question] = letterDecks[state.letters[index]].draw(1);
+    if (pickingRef.current) {
+      return;
+    }
 
-    setState({ ...state, active: { index, question, revealed: false } });
+    pickingRef.current = true;
+
+    const picked = state;
+
+    drawContent<LetterQuestion>(`letters-${picked.letters[index]}`, 1)
+      .then(([question]) => {
+        if (question) {
+          setState({ ...picked, active: { index, question, revealed: false } });
+        }
+      })
+      .finally(() => {
+        pickingRef.current = false;
+      });
   }
 
   function giveCell(winner: WinnerType) {

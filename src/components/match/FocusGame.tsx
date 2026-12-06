@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import GameLayout from "@/components/match/GameLayout";
 import { InlineTeamPick } from "@/components/match/Overlays";
 import YouTubeClip from "@/components/match/YouTubeClip";
-import { FOCUS_CLIPS as clips, type FocusClip } from "@/data/focus";
-import { createDeck } from "@/lib/deck";
+import type { FocusClip } from "@/data/focus";
+import { drawContent } from "@/lib/contentClient";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
@@ -15,8 +15,6 @@ const CLIPS_PER_GAME = 4;
 type TeamSide = "side1" | "side2";
 
 type Stage = "ready" | "watching" | "question" | "revealed" | "failed";
-
-const clipDeck = createDeck(clips, "focus");
 
 type FocusRoundState = {
   rounds: FocusClip[];
@@ -66,12 +64,24 @@ export default function FocusGame({
       return;
     }
 
-    setRounds(clipDeck.draw(CLIPS_PER_GAME));
-    setIndex(0);
-    setStage("ready");
-    setSecondTurn(false);
-    setSide1Score(0);
-    setSide2Score(0);
+    let cancelled = false;
+
+    drawContent<FocusClip>("focus", CLIPS_PER_GAME).then((picked) => {
+      if (cancelled) {
+        return;
+      }
+
+      setRounds(picked);
+      setIndex(0);
+      setStage("ready");
+      setSecondTurn(false);
+      setSide1Score(0);
+      setSide2Score(0);
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [roundKey]);
 
   useEffect(() => {

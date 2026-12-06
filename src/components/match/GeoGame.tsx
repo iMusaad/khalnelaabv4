@@ -4,10 +4,9 @@ import { useEffect, useState, type MouseEvent } from "react";
 
 import GameLayout from "@/components/match/GameLayout";
 import { GEO_CITIES, GEO_MAP, GEO_REGIONS } from "@/data/geoMap";
-import { GEO_PLACES, type GeoPlace } from "@/data/geoPlaces";
-import { createDeck } from "@/lib/deck";
+import type { GeoPlace } from "@/data/geoPlaces";
+import { drawContent } from "@/lib/contentClient";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
-import { TRIAL_LIMITS } from "@/lib/trial";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
 const PLACES_PER_ROUND = 5;
@@ -19,13 +18,6 @@ type TeamSide = "side1" | "side2";
 type Phase = "first" | "second" | "revealed";
 
 type Point = { lat: number; lon: number };
-
-const placeDeck = createDeck(GEO_PLACES.slice(TRIAL_LIMITS.geo), "geo");
-
-const trialPlaceDeck = createDeck(
-  GEO_PLACES.slice(0, TRIAL_LIMITS.geo),
-  "geo-trial",
-);
 
 type GeoRoundState = {
   rounds: GeoPlace[];
@@ -128,12 +120,26 @@ export default function GeoGame({
       return;
     }
 
-    setRounds((trial ? trialPlaceDeck : placeDeck).draw(PLACES_PER_ROUND));
-    setIndex(0);
-    setPhase("first");
-    setGuesses(EMPTY_GUESSES);
-    setSide1Score(0);
-    setSide2Score(0);
+    let cancelled = false;
+
+    drawContent<GeoPlace>(trial ? "geo-trial" : "geo", PLACES_PER_ROUND).then(
+      (picked) => {
+        if (cancelled) {
+          return;
+        }
+
+        setRounds(picked);
+        setIndex(0);
+        setPhase("first");
+        setGuesses(EMPTY_GUESSES);
+        setSide1Score(0);
+        setSide2Score(0);
+      },
+    );
+
+    return () => {
+      cancelled = true;
+    };
   }, [roundKey, trial]);
 
   useEffect(() => {

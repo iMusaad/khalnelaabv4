@@ -181,7 +181,7 @@ export default function AdminPanel() {
         </div>
       )}
       {tab === "referrals" && <AdminReferrals password={password} />}
-      {tab === "upcoming" && <AdminUpcoming />}
+      {tab === "upcoming" && <AdminUpcoming password={password} />}
     </div>
   );
 }

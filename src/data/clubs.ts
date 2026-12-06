@@ -18,7 +18,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "alhilal",
     nameAr: "الهلال",
-    crest: "/images/clubs/alhilal.png",
+    crest: "/images/c/c6e203dd13d4.png",
     country: "السعودية",
     city: "الرياض",
     league: "دوري روشن السعودي",
@@ -31,7 +31,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "alnassr",
     nameAr: "النصر",
-    crest: "/images/clubs/alnassr.png",
+    crest: "/images/c/3dbd1bf516f9.png",
     country: "السعودية",
     city: "الرياض",
     league: "دوري روشن السعودي",
@@ -44,7 +44,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "alittihad",
     nameAr: "الاتحاد",
-    crest: "/images/clubs/alittihad.png",
+    crest: "/images/c/09345f1332b7.png",
     country: "السعودية",
     city: "جدة",
     league: "دوري روشن السعودي",
@@ -57,7 +57,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "alahli-sa",
     nameAr: "الأهلي السعودي",
-    crest: "/images/clubs/alahli-sa.png",
+    crest: "/images/c/317f9747a1d8.png",
     country: "السعودية",
     city: "جدة",
     league: "دوري روشن السعودي",
@@ -70,7 +70,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "alshabab",
     nameAr: "الشباب",
-    crest: "/images/clubs/alshabab.png",
+    crest: "/images/c/edd8b1111d6a.png",
     country: "السعودية",
     city: "الرياض",
     league: "دوري روشن السعودي",
@@ -83,7 +83,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "alahly",
     nameAr: "الأهلي المصري",
-    crest: "/images/clubs/alahly.png",
+    crest: "/images/c/608b42b298cc.png",
     country: "مصر",
     city: "القاهرة",
     league: "الدوري المصري الممتاز",
@@ -96,7 +96,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "zamalek",
     nameAr: "الزمالك",
-    crest: "/images/clubs/zamalek.png",
+    crest: "/images/c/b446389e6831.png",
     country: "مصر",
     city: "القاهرة",
     league: "الدوري المصري الممتاز",
@@ -109,7 +109,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "wydad",
     nameAr: "الوداد",
-    crest: "/images/clubs/wydad.png",
+    crest: "/images/c/8ba4c1544ff8.png",
     country: "المغرب",
     city: "الدار البيضاء",
     league: "البطولة المغربية الاحترافية",
@@ -122,7 +122,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "alain",
     nameAr: "العين",
-    crest: "/images/clubs/alain.png",
+    crest: "/images/c/b9b1ee5f4290.png",
     country: "الإمارات",
     city: "العين",
     league: "دوري أدنوك للمحترفين",
@@ -135,7 +135,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "alsadd",
     nameAr: "السد",
-    crest: "/images/clubs/alsadd.png",
+    crest: "/images/c/e7122d687e03.png",
     country: "قطر",
     city: "الدوحة",
     league: "دوري نجوم قطر",
@@ -148,7 +148,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "real-madrid",
     nameAr: "ريال مدريد",
-    crest: "/images/clubs/real-madrid.png",
+    crest: "/images/c/8dba36a50336.png",
     country: "إسبانيا",
     city: "مدريد",
     league: "الدوري الإسباني",
@@ -161,7 +161,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "barcelona",
     nameAr: "برشلونة",
-    crest: "/images/clubs/barcelona.png",
+    crest: "/images/c/8220c7e3be82.png",
     country: "إسبانيا",
     city: "برشلونة",
     league: "الدوري الإسباني",
@@ -174,7 +174,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "man-united",
     nameAr: "مانشستر يونايتد",
-    crest: "/images/clubs/man-united.png",
+    crest: "/images/c/130f3b1858e3.png",
     country: "إنجلترا",
     city: "مانشستر",
     league: "الدوري الإنجليزي الممتاز",
@@ -187,7 +187,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "man-city",
     nameAr: "مانشستر سيتي",
-    crest: "/images/clubs/man-city.png",
+    crest: "/images/c/a678c43c3000.png",
     country: "إنجلترا",
     city: "مانشستر",
     league: "الدوري الإنجليزي الممتاز",
@@ -200,7 +200,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "liverpool",
     nameAr: "ليفربول",
-    crest: "/images/clubs/liverpool.png",
+    crest: "/images/c/98a515badc7c.png",
     country: "إنجلترا",
     city: "ليفربول",
     league: "الدوري الإنجليزي الممتاز",
@@ -213,7 +213,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "chelsea",
     nameAr: "تشيلسي",
-    crest: "/images/clubs/chelsea.png",
+    crest: "/images/c/350f34982b92.png",
     country: "إنجلترا",
     city: "لندن",
     league: "الدوري الإنجليزي الممتاز",
@@ -226,7 +226,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "bayern",
     nameAr: "بايرن ميونخ",
-    crest: "/images/clubs/bayern.png",
+    crest: "/images/c/2aa7ce5aea77.png",
     country: "ألمانيا",
     city: "ميونخ",
     league: "الدوري الألماني",
@@ -239,7 +239,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "juventus",
     nameAr: "يوفنتوس",
-    crest: "/images/clubs/juventus.png",
+    crest: "/images/c/25eb7582701f.png",
     country: "إيطاليا",
     city: "تورينو",
     league: "الدوري الإيطالي",
@@ -252,7 +252,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "milan",
     nameAr: "ميلان",
-    crest: "/images/clubs/milan.png",
+    crest: "/images/c/6f46ff41c33f.png",
     country: "إيطاليا",
     city: "ميلانو",
     league: "الدوري الإيطالي",
@@ -265,7 +265,7 @@ export const CLUBS: ClubItem[] = [
   {
     id: "psg",
     nameAr: "باريس سان جيرمان",
-    crest: "/images/clubs/psg.png",
+    crest: "/images/c/e687a80b134e.png",
     country: "فرنسا",
     city: "باريس",
     league: "الدوري الفرنسي",

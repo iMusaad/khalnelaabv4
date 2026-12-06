@@ -32,7 +32,7 @@ export const geographyQuestions: QuizQuestion[] = [
   {
     question: "ما اسم المعلم التاريخي الشهير الظاهر في الصورة؟",
     answer: "آيا صوفيا",
-    image: "/images/hagia-sophia.jpg",
+    image: "/images/c/f17508624a04.jpg",
     options: ["آيا صوفيا", "المسجد الأزرق", "مسجد الفاتح", "قصر طوب قابي"],
   },
   {
@@ -43,7 +43,7 @@ export const geographyQuestions: QuizQuestion[] = [
   {
     question: "ما اسم الدولة المظللة في خريطة قارة أفريقيا؟",
     answer: "السودان",
-    image: "/images/sudan-in-africa-map.jpg",
+    image: "/images/c/e1a14199544d.jpg",
     options: ["مصر", "السودان", "تشاد", "إثيوبيا"],
   },
   {
@@ -77,7 +77,7 @@ export const geographyQuestions: QuizQuestion[] = [
     question:
       "ما اسم المضيق الظاهر في هذه الخريطة، والذي يفصل بين المغرب وإسبانيا؟",
     answer: "مضيق جبل طارق",
-    image: "/images/gibraltar-strait.jpg",
+    image: "/images/c/17ee46f4fb3f.jpg",
     options: ["مضيق البوسفور", "قناة السويس", "مضيق تيران", "مضيق جبل طارق"],
   },
   {
@@ -89,7 +89,7 @@ export const geographyQuestions: QuizQuestion[] = [
   {
     question: "في أي دولة يقع المعلم الطبيعي المسمى صخرة الروشة؟",
     answer: "لبنان",
-    image: "/images/raouche-rock.jpg",
+    image: "/images/c/83b57fcec5fd.jpg",
     options: ["سوريا", "لبنان", "تونس", "المغرب"],
   },
   {
@@ -115,7 +115,7 @@ export const geographyQuestions: QuizQuestion[] = [
   {
     question: "ما اسم القارة الظاهرة في الصورة؟",
     answer: "أمريكا الجنوبية",
-    image: "/images/south-america-map.jpg",
+    image: "/images/c/3e3ba7cd23d2.jpg",
     options: ["أمريكا الجنوبية", "أفريقيا", "آسيا", "أوروبا"],
   },
   {
@@ -131,7 +131,7 @@ export const geographyQuestions: QuizQuestion[] = [
   {
     question: "في أي مدينة يقع المعلم التاريخي الظاهر في الصورة؟",
     answer: "روما",
-    image: "/images/colosseum.jpg",
+    image: "/images/c/cd2d8e15188e.jpg",
     options: ["روما", "ميلان", "فينيسيا", "نابولي"],
   },
   {
@@ -148,19 +148,19 @@ export const geographyQuestions: QuizQuestion[] = [
   {
     question: "ما هي الدولة التي يمثّلها هذا العلم؟",
     answer: "فيتنام",
-    image: "/images/vietnam-flag.jpg",
+    image: "/images/c/b80544c6d717.jpg",
     options: ["فيتنام", "الصين", "كوريا الشمالية", "تركيا"],
   },
   {
     question: "في أي مدينة أمريكية يقع هذا البرج الشهير؟",
     answer: "شيكاغو",
-    image: "/images/willis-tower.jpg",
+    image: "/images/c/76a93c04fa83.jpg",
     options: ["شيكاغو", "نيويورك", "لوس أنجلوس", "هيوستن"],
   },
   {
     question: "في أي ولاية أمريكية يقع الجراند كانيون؟",
     answer: "أريزونا",
-    image: "/images/grand-canyon.jpg",
+    image: "/images/c/a7aea4a402e8.jpg",
     options: ["أريزونا", "كاليفورنيا", "نيفادا", "يوتا"],
   },
   {
@@ -171,25 +171,25 @@ export const geographyQuestions: QuizQuestion[] = [
   {
     question: "ما اسم الجبل البركاني الشهير الظاهر في الصورة؟",
     answer: "جبل فوجي",
-    image: "/images/mount-fuji.jpg",
+    image: "/images/c/e85ad1c4511b.jpg",
     options: ["جبل فوجي", "إيفرست", "كي2", "كليمنجارو"],
   },
   {
     question: "ما اسم هذا المعلم التاريخي الشهير؟",
     answer: "تاج محل",
-    image: "/images/taj-mahal.jpg",
+    image: "/images/c/e80be3b6c4af.jpg",
     options: ["تاج محل", "مسجد الشيخ زايد", "آيا صوفيا", "ضريح همايون"],
   },
   {
     question: "ما اسم المدينة الظاهرة في هذه اللقطة الجوية؟",
     answer: "نيويورك",
-    image: "/images/new-york-skyline.jpg",
+    image: "/images/c/57a801733709.jpg",
     options: ["نيويورك", "شيكاغو", "تورونتو", "بوسطن"],
   },
   {
     question: "ما اسم النصب التذكاري المنحوت على الجبل والظاهر في الصورة؟",
     answer: "جبل راشمور",
-    image: "/images/mount-rushmore.jpg",
+    image: "/images/c/b4b76d4a76b7.jpg",
     options: [
       "جبل راشمور",
       "تماثيل جزيرة الفصح",
@@ -206,25 +206,25 @@ export const geographyQuestions: QuizQuestion[] = [
   {
     question: "ما هي الدولة التي يمثّلها هذا العلم؟",
     answer: "إندونيسيا",
-    image: "/images/indonesia-flag.jpg",
+    image: "/images/c/68cc627e12ce.jpg",
     options: ["إندونيسيا", "بولندا", "موناكو", "النمسا"],
   },
   {
     question: "ما هي الدولة التي يمثّلها هذا العلم؟",
     answer: "بلجيكا",
-    image: "/images/belgium-flag.jpg",
+    image: "/images/c/b7fff96bd370.jpg",
     options: ["بلجيكا", "فرنسا", "ألمانيا", "رومانيا"],
   },
   {
     question: "في أي دولة عربية يقع المعلم الأثري الظاهر في الصورة؟",
     answer: "الأردن",
-    image: "/images/petra-monastery.jpg",
+    image: "/images/c/b9996920eaa9.jpg",
     options: ["الأردن", "لبنان", "مصر", "المغرب"],
   },
   {
     question: "ما اسم الممر المائي الاستراتيجي الظاهر في الخريطة؟",
     answer: "باب المندب",
-    image: "/images/bab-al-mandab.jpg",
+    image: "/images/c/2e5c7252c1a5.jpg",
     options: ["باب المندب", "مضيق هرمز", "قناة السويس", "مضيق جبل طارق"],
   },
   {
@@ -356,21 +356,21 @@ export const geographyQuestions: QuizQuestion[] = [
   {
     question: "في أي دولة يقع هذا المعبد الأثري؟",
     answer: "كمبوديا",
-    image: "/images/angkor.jpg",
+    image: "/images/c/5dc148275a61.jpg",
     credit: "Photo: Satdeep Gill · CC BY-SA 4.0 · Wikimedia Commons",
     options: ["تايلاند", "كمبوديا", "فيتنام", "لاوس"],
   },
   {
     question: "في أي دولة يقع هذا الهرم؟",
     answer: "المكسيك",
-    image: "/images/chichen.jpg",
+    image: "/images/c/c3862871a841.jpg",
     credit: "Photo: Daniel Schwen · CC BY-SA 4.0 · Wikimedia Commons",
     options: ["مصر", "المكسيك", "بيرو", "غواتيمالا"],
   },
   {
     question: "في أي دولة يقع أكبر مسطح ملحي في العالم الظاهر في الصورة؟",
     answer: "بوليفيا",
-    image: "/images/uyuni.jpg",
+    image: "/images/c/993ee1f9170e.jpg",
     credit: "Photo: Diego Delso · CC BY-SA 4.0 · Wikimedia Commons",
     options: ["تشيلي", "بوليفيا", "بيرو", "الأرجنتين"],
   },

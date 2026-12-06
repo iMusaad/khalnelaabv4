@@ -6,17 +6,14 @@ import GameLayout from "@/components/match/GameLayout";
 
 import {
   WHEEL_SEGMENTS as SEGMENTS,
-  WHEEL_PUZZLES as PUZZLES,
   WHEEL_LETTER_ROWS as LETTER_ROWS,
-} from "@/data/wheel";
+} from "@/data/wheelBoard";
 
-import { createDeck } from "@/lib/deck";
+import { drawContent } from "@/lib/contentClient";
 import { getPointsWinner } from "@/lib/scoring";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
 import type { RoundPoints, TeamTurn as Turn, WinnerType } from "@/types/game";
-import type { WheelValue as Value } from "@/data/wheel";
-
-const puzzleDeck = createDeck(PUZZLES, "wheel");
+import type { WheelPuzzle, WheelValue as Value } from "@/data/wheelBoard";
 
 type WheelRoundState = {
   answer: string;
@@ -189,27 +186,32 @@ export default function WheelGame({
       return cleanup;
     }
 
-    const [q] = puzzleDeck.draw(1);
+    let cancelled = false;
 
-    if (!q) {
-      return cleanup;
-    }
+    drawContent<WheelPuzzle>("wheel", 1).then(([q]) => {
+      if (cancelled || !q) {
+        return;
+      }
 
-    setAnswer(q.answer);
-    setCategory(q.category);
+      setAnswer(q.answer);
+      setCategory(q.category);
 
-    setRevealed(Array(q.answer.length).fill(""));
-    setUsedLetters([]);
+      setRevealed(Array(q.answer.length).fill(""));
+      setUsedLetters([]);
 
-    setTurn(startingTurn);
-    setPhase("spin");
+      setTurn(startingTurn);
+      setPhase("spin");
 
-    setCurrentValue(null);
+      setCurrentValue(null);
 
-    setScore1(0);
-    setScore2(0);
+      setScore1(0);
+      setScore2(0);
+    });
 
-    return cleanup;
+    return () => {
+      cancelled = true;
+      cleanup();
+    };
   }, [roundKey, startingTurn]);
 
   useEffect(() => {

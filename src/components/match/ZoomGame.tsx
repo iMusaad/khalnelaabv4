@@ -5,8 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 
 import GameLayout from "@/components/match/GameLayout";
 import { InlineJudge } from "@/components/match/Overlays";
-import { ZOOM_ITEMS, type ZoomItem } from "@/data/zoom";
-import { createDeck } from "@/lib/deck";
+import type { ZoomItem } from "@/data/zoom";
+import { drawContent } from "@/lib/contentClient";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
@@ -17,8 +17,6 @@ const ZOOM_LEVELS = [3.4, 1.9, 1];
 const STAGE_POINTS = [3, 2, 1];
 
 type TeamSide = "side1" | "side2";
-
-const zoomDeck = createDeck(ZOOM_ITEMS, "zoom");
 
 type ZoomRoundState = {
   rounds: ZoomItem[];
@@ -78,12 +76,24 @@ export default function ZoomGame({
       return;
     }
 
-    setRounds(zoomDeck.draw(ITEMS_PER_ROUND));
-    setIndex(0);
-    setStage(0);
-    setRevealed(false);
-    setSide1Score(0);
-    setSide2Score(0);
+    let cancelled = false;
+
+    drawContent<ZoomItem>("zoom", ITEMS_PER_ROUND).then((picked) => {
+      if (cancelled) {
+        return;
+      }
+
+      setRounds(picked);
+      setIndex(0);
+      setStage(0);
+      setRevealed(false);
+      setSide1Score(0);
+      setSide2Score(0);
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [roundKey]);
 
   useEffect(() => {
