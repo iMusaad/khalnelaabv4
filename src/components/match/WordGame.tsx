@@ -3,19 +3,17 @@
 import ElapsedTimer from "@/components/match/ElapsedTimer";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import GameLayout from "@/components/match/GameLayout";
-import { WORDS } from "@/data/words";
-import { createDeck } from "@/lib/deck";
+import type { WORDS } from "@/data/words";
+import { drawContent } from "@/lib/contentClient";
 import {
   WORD_LENGTH,
   evaluateGuess,
-  isPlayableWord,
   keyboardLetters,
   keyboardRows,
   normalizeArabic,
   type CellState,
 } from "@/lib/wordRules";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
-import { TRIAL_LIMITS } from "@/lib/trial";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
 type TeamSide = "side1" | "side2";
@@ -51,14 +49,7 @@ type WordRoundState = {
   side2HintUsed: boolean;
 };
 
-const playableWords = WORDS.filter((word) => isPlayableWord(word.answer));
-
-const wordDeck = createDeck(playableWords.slice(TRIAL_LIMITS.word), "word");
-
-const trialWordDeck = createDeck(
-  playableWords.slice(0, TRIAL_LIMITS.word),
-  "word-trial",
-);
+type WordItem = (typeof WORDS)[number];
 
 export default function WordGame({
   onRoundEnd,
@@ -127,6 +118,8 @@ export default function WordGame({
     };
   }, []);
 
+  const drawTokenRef = useRef(0);
+
   function resetRound() {
     const startingSide: TeamSide = currentRound % 2 === 1 ? "side1" : "side2";
 
@@ -160,35 +153,45 @@ export default function WordGame({
       return;
     }
 
-    const [randomWord] = (trial ? trialWordDeck : wordDeck).draw(1);
+    const token = drawTokenRef.current + 1;
 
-    if (!randomWord) {
-      setAnswer("");
-      setCategory("");
+    drawTokenRef.current = token;
 
-      setFeedback("ما فيه كلمات من 5 حروف في ملف الكلمات");
+    drawContent<WordItem>(trial ? "word-trial" : "word", 1).then(
+      ([randomWord]) => {
+        if (token !== drawTokenRef.current) {
+          return;
+        }
 
-      return;
-    }
+        if (!randomWord) {
+          setAnswer("");
+          setCategory("");
 
-    setAnswer(randomWord.answer);
-    setCategory(randomWord.category);
+          setFeedback("ما فيه كلمات من 5 حروف في ملف الكلمات");
 
-    setGuesses([]);
-    setCurrent("");
+          return;
+        }
 
-    setStatus("playing");
+        setAnswer(randomWord.answer);
+        setCategory(randomWord.category);
 
-    setKeyStatus({});
-    setRemovedLetters([]);
+        setGuesses([]);
+        setCurrent("");
 
-    setActiveSide(startingSide);
+        setStatus("playing");
 
-    setSide1HintUsed(false);
-    setSide2HintUsed(false);
+        setKeyStatus({});
+        setRemovedLetters([]);
 
-    setFeedback(
-      `الدور على ${startingSide === "side1" ? side1Name : side2Name}`,
+        setActiveSide(startingSide);
+
+        setSide1HintUsed(false);
+        setSide2HintUsed(false);
+
+        setFeedback(
+          `الدور على ${startingSide === "side1" ? side1Name : side2Name}`,
+        );
+      },
     );
   }
 

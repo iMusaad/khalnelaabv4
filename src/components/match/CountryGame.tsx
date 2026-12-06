@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 
 import QrCode from "@/components/QrCode";
 import GameLayout from "@/components/match/GameLayout";
-import { COUNTRIES, type CountryItem } from "@/data/countries";
-import { createDeck } from "@/lib/deck";
+import type { CountryItem } from "@/data/countries";
+import { drawContent } from "@/lib/contentClient";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
@@ -17,8 +17,6 @@ type Props = {
   roundKey: number;
   currentRound?: number;
 };
-
-const countryDeck = createDeck(COUNTRIES, "country");
 
 type CountryRoundState = {
   countries: [CountryItem, CountryItem];
@@ -63,16 +61,26 @@ export default function CountryGame({
       return;
     }
 
-    const picked = countryDeck.draw(2);
+    let cancelled = false;
 
-    if (picked.length < 2) {
-      return;
-    }
+    drawContent<CountryItem>("country", 2).then((picked) => {
+      if (cancelled) {
+        return;
+      }
 
-    setCountries([picked[0], picked[1]]);
+      if (picked.length < 2) {
+        return;
+      }
 
-    setStarted(false);
-    setRevealed(false);
+      setCountries([picked[0], picked[1]]);
+
+      setStarted(false);
+      setRevealed(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [roundKey]);
 
   useEffect(() => {

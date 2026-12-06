@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 
 import QrCode from "@/components/QrCode";
 import GameLayout from "@/components/match/GameLayout";
-import { CLUBS, type ClubItem } from "@/data/clubs";
-import { createDeck } from "@/lib/deck";
+import type { ClubItem } from "@/data/clubs";
+import { drawContent } from "@/lib/contentClient";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
@@ -17,8 +17,6 @@ type Props = {
   roundKey: number;
   currentRound?: number;
 };
-
-const clubDeck = createDeck(CLUBS, "club");
 
 type ClubRoundState = {
   clubs: [ClubItem, ClubItem];
@@ -61,16 +59,26 @@ export default function ClubGame({
       return;
     }
 
-    const picked = clubDeck.draw(2);
+    let cancelled = false;
 
-    if (picked.length < 2) {
-      return;
-    }
+    drawContent<ClubItem>("club", 2).then((picked) => {
+      if (cancelled) {
+        return;
+      }
 
-    setClubs([picked[0], picked[1]]);
+      if (picked.length < 2) {
+        return;
+      }
 
-    setStarted(false);
-    setRevealed(false);
+      setClubs([picked[0], picked[1]]);
+
+      setStarted(false);
+      setRevealed(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [roundKey]);
 
   useEffect(() => {

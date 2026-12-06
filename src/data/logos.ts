@@ -14,7 +14,7 @@ export const LOGOS: LogoItem[] = [
     id: "netflix",
     answer: "Netflix",
     answerAr: "نتفلكس",
-    image: "/images/logo/netflix.png",
+    image: "/images/c/5ae53171dc68.png",
     spots: [
       [35, 65],
       [75, 75],
@@ -36,7 +36,7 @@ export const LOGOS: LogoItem[] = [
     id: "kudu",
     answer: "Kudu",
     answerAr: "كودو",
-    image: "/images/logo/kudu.png",
+    image: "/images/c/a71a3108cb2f.png",
     spots: [[50, 50]],
     startZoom: 11,
     fixedSpot: [55, 42],
@@ -46,7 +46,7 @@ export const LOGOS: LogoItem[] = [
     id: "alrajhi",
     answer: "Al Rajhi Bank",
     answerAr: "مصرف الراجحي",
-    image: "/images/logo/alrajhi.png",
+    image: "/images/c/e2a9fad13940.png",
     spots: [
       [25, 55],
       [35, 55],
@@ -69,7 +69,7 @@ export const LOGOS: LogoItem[] = [
     id: "snapchat",
     answer: "Snapchat",
     answerAr: "سناب شات",
-    image: "/images/logo/snapchat.png",
+    image: "/images/c/35ff99bf8072.png",
     spots: [
       [55, 55],
       [45, 55],
@@ -84,7 +84,7 @@ export const LOGOS: LogoItem[] = [
     id: "samsung",
     answer: "Samsung",
     answerAr: "سامسونج",
-    image: "/images/logo/samsung.png",
+    image: "/images/c/63e76af4cee4.png",
     spots: [
       [65, 55],
       [35, 45],
@@ -107,7 +107,7 @@ export const LOGOS: LogoItem[] = [
     id: "stc",
     answer: "stc",
     answerAr: "STC",
-    image: "/images/logo/stc.png",
+    image: "/images/c/146cf112c979.png",
     spots: [
       [25, 45],
       [45, 45],
@@ -129,7 +129,7 @@ export const LOGOS: LogoItem[] = [
     id: "cocacola",
     answer: "Coca-Cola",
     answerAr: "كوكاكولا",
-    image: "/images/logo/cocacola.png",
+    image: "/images/c/64302075eac4.png",
     spots: [
       [55, 55],
       [75, 55],
@@ -152,7 +152,7 @@ export const LOGOS: LogoItem[] = [
     id: "jarir",
     answer: "Jarir Bookstore",
     answerAr: "جرير",
-    image: "/images/logo/jarir.png",
+    image: "/images/c/35ff54b61d75.png",
     spots: [[50, 50]],
     startZoom: 11,
     fixedSpot: [8, 55],
@@ -162,7 +162,7 @@ export const LOGOS: LogoItem[] = [
     id: "albaik",
     answer: "Albaik",
     answerAr: "البيك",
-    image: "/images/logo/albaik.png",
+    image: "/images/c/81972e357b3e.png",
     spots: [
       [65, 65],
       [55, 65],
@@ -185,7 +185,7 @@ export const LOGOS: LogoItem[] = [
     id: "mcdonalds",
     answer: "McDonald's",
     answerAr: "ماكدونالدز",
-    image: "/images/logo/mcdonalds.png",
+    image: "/images/c/9ca22ba32681.png",
     spots: [
       [55, 25],
       [45, 35],
@@ -207,7 +207,7 @@ export const LOGOS: LogoItem[] = [
     id: "alhilal",
     answer: "Al Hilal",
     answerAr: "الهلال",
-    image: "/images/logo/alhilal.png",
+    image: "/images/c/b48badbb71ad.png",
     spots: [
       [45, 75],
       [55, 75],
@@ -229,7 +229,7 @@ export const LOGOS: LogoItem[] = [
     id: "starbucks",
     answer: "Starbucks",
     answerAr: "ستاربكس",
-    image: "/images/logo/starbucks.png",
+    image: "/images/c/7c3577095658.png",
     spots: [
       [65, 45],
       [35, 45],
@@ -251,7 +251,7 @@ export const LOGOS: LogoItem[] = [
     id: "toyota",
     answer: "Toyota",
     answerAr: "تويوتا",
-    image: "/images/logo/toyota.png",
+    image: "/images/c/bea002cc2952.png",
     spots: [
       [65, 65],
       [55, 45],
@@ -273,7 +273,7 @@ export const LOGOS: LogoItem[] = [
     id: "ikea",
     answer: "IKEA",
     answerAr: "إيكيا",
-    image: "/images/logo/ikea.png",
+    image: "/images/c/eb08bc639b17.png",
     spots: [
       [75, 55],
       [65, 55],
@@ -296,7 +296,7 @@ export const LOGOS: LogoItem[] = [
     id: "kfc",
     answer: "KFC",
     answerAr: "كنتاكي",
-    image: "/images/logo/kfc.png",
+    image: "/images/c/185b42e85e79.png",
     spots: [
       [45, 35],
       [55, 35],
@@ -319,7 +319,7 @@ export const LOGOS: LogoItem[] = [
     id: "almarai",
     answer: "Almarai",
     answerAr: "المراعي",
-    image: "/images/logo/almarai.png",
+    image: "/images/c/6c6e6db3d1cb.png",
     spots: [
       [45, 35],
       [55, 35],
@@ -341,7 +341,7 @@ export const LOGOS: LogoItem[] = [
     id: "adidas",
     answer: "Adidas",
     answerAr: "أديداس",
-    image: "/images/logo/adidas.png",
+    image: "/images/c/c6866566548f.png",
     spots: [
       [45, 65],
       [65, 65],
@@ -364,7 +364,7 @@ export const LOGOS: LogoItem[] = [
     id: "nintendo",
     answer: "Nintendo",
     answerAr: "نينتندو",
-    image: "/images/logo/nintendo.png",
+    image: "/images/c/d2de65ef22b5.png",
     spots: [
       [45, 55],
       [55, 55],
@@ -387,7 +387,7 @@ export const LOGOS: LogoItem[] = [
     id: "whatsapp",
     answer: "WhatsApp",
     answerAr: "واتساب",
-    image: "/images/logo/whatsapp.png",
+    image: "/images/c/b8e0a1a63785.png",
     spots: [
       [45, 55],
       [35, 55],
@@ -410,7 +410,7 @@ export const LOGOS: LogoItem[] = [
     id: "noon",
     answer: "noon",
     answerAr: "نون",
-    image: "/images/logo/noon.png",
+    image: "/images/c/db8977377189.png",
     spots: [
       [65, 45],
       [55, 55],
@@ -433,7 +433,7 @@ export const LOGOS: LogoItem[] = [
     id: "alnassr",
     answer: "Al Nassr",
     answerAr: "النصر",
-    image: "/images/logo/alnassr.png",
+    image: "/images/c/c4110a87922b.png",
     spots: [
       [55, 35],
       [45, 35],
@@ -456,7 +456,7 @@ export const LOGOS: LogoItem[] = [
     id: "alittihad",
     answer: "Al Ittihad",
     answerAr: "الاتحاد",
-    image: "/images/logo/alittihad.png",
+    image: "/images/c/7c133dc16ae2.png",
     spots: [
       [35, 35],
       [45, 35],
@@ -479,7 +479,7 @@ export const LOGOS: LogoItem[] = [
     id: "aramco",
     answer: "Aramco",
     answerAr: "أرامكو",
-    image: "/images/logo/aramco.png",
+    image: "/images/c/577227a3103e.png",
     spots: [
       [75, 45],
       [35, 45],
@@ -502,7 +502,7 @@ export const LOGOS: LogoItem[] = [
     id: "absher",
     answer: "Absher",
     answerAr: "أبشر",
-    image: "/images/logo/absher.png",
+    image: "/images/c/a61a80b5be38.png",
     spots: [
       [55, 35],
       [55, 65],
@@ -525,7 +525,7 @@ export const LOGOS: LogoItem[] = [
     id: "mobily",
     answer: "Mobily",
     answerAr: "موبايلي",
-    image: "/images/logo/mobily.png",
+    image: "/images/c/6f4a77853899.png",
     spots: [
       [75, 55],
       [75, 45],
@@ -548,7 +548,7 @@ export const LOGOS: LogoItem[] = [
     id: "zain",
     answer: "Zain",
     answerAr: "زين",
-    image: "/images/logo/zain.png",
+    image: "/images/c/b809c1b9164d.png",
     spots: [
       [55, 75],
       [55, 45],
@@ -571,7 +571,7 @@ export const LOGOS: LogoItem[] = [
     id: "herfy",
     answer: "Herfy",
     answerAr: "هرفي",
-    image: "/images/logo/herfy.png",
+    image: "/images/c/f8a1ac746c17.png",
     spots: [
       [25, 35],
       [25, 65],
@@ -594,7 +594,7 @@ export const LOGOS: LogoItem[] = [
     id: "hungerstation",
     answer: "HungerStation",
     answerAr: "هنقرستيشن",
-    image: "/images/logo/hungerstation.png",
+    image: "/images/c/15dbd968ff5d.png",
     spots: [
       [55, 55],
       [25, 55],
@@ -617,7 +617,7 @@ export const LOGOS: LogoItem[] = [
     id: "tamara",
     answer: "Tamara",
     answerAr: "تمارا",
-    image: "/images/logo/tamara.png",
+    image: "/images/c/00f2795a9695.png",
     spots: [
       [55, 55],
       [35, 55],
@@ -640,7 +640,7 @@ export const LOGOS: LogoItem[] = [
     id: "tabby",
     answer: "Tabby",
     answerAr: "تابي",
-    image: "/images/logo/tabby.png",
+    image: "/images/c/43b67efb2ad6.png",
     spots: [
       [25, 45],
       [45, 45],
@@ -663,7 +663,7 @@ export const LOGOS: LogoItem[] = [
     id: "google",
     answer: "Google",
     answerAr: "قوقل",
-    image: "/images/logo/google.png",
+    image: "/images/c/52d71756d986.png",
     spots: [
       [65, 55],
       [75, 55],
@@ -686,7 +686,7 @@ export const LOGOS: LogoItem[] = [
     id: "youtube",
     answer: "YouTube",
     answerAr: "يوتيوب",
-    image: "/images/logo/youtube.png",
+    image: "/images/c/c025edab9744.png",
     spots: [
       [45, 55],
       [55, 55],
@@ -702,7 +702,7 @@ export const LOGOS: LogoItem[] = [
     id: "tiktok",
     answer: "TikTok",
     answerAr: "تيك توك",
-    image: "/images/logo/tiktok.png",
+    image: "/images/c/5e3d33281c73.png",
     spots: [
       [45, 45],
       [45, 55],
@@ -725,7 +725,7 @@ export const LOGOS: LogoItem[] = [
     id: "apple",
     answer: "Apple",
     answerAr: "أبل",
-    image: "/images/logo/apple.png",
+    image: "/images/c/e808682930bf.png",
     spots: [
       [75, 35],
       [55, 25],
@@ -748,7 +748,7 @@ export const LOGOS: LogoItem[] = [
     id: "amazon",
     answer: "Amazon",
     answerAr: "أمازون",
-    image: "/images/logo/amazon.png",
+    image: "/images/c/fb08d3d53c0a.png",
     spots: [
       [45, 45],
       [55, 55],
@@ -771,7 +771,7 @@ export const LOGOS: LogoItem[] = [
     id: "microsoft",
     answer: "Microsoft",
     answerAr: "مايكروسوفت",
-    image: "/images/logo/microsoft.png",
+    image: "/images/c/c3e5379476fb.png",
     spots: [
       [25, 65],
       [65, 65],
@@ -794,7 +794,7 @@ export const LOGOS: LogoItem[] = [
     id: "nike",
     answer: "Nike",
     answerAr: "نايكي",
-    image: "/images/logo/nike.png",
+    image: "/images/c/c316d638a7ff.png",
     spots: [
       [65, 45],
       [75, 45],
@@ -814,7 +814,7 @@ export const LOGOS: LogoItem[] = [
     id: "pepsi",
     answer: "Pepsi",
     answerAr: "بيبسي",
-    image: "/images/logo/pepsi.png",
+    image: "/images/c/42529e425956.png",
     spots: [
       [75, 25],
       [25, 75],
@@ -837,7 +837,7 @@ export const LOGOS: LogoItem[] = [
     id: "redbull",
     answer: "Red Bull",
     answerAr: "ريد بول",
-    image: "/images/logo/redbull.png",
+    image: "/images/c/813a548d19c4.png",
     spots: [
       [35, 45],
       [65, 45],
@@ -860,7 +860,7 @@ export const LOGOS: LogoItem[] = [
     id: "pizzahut",
     answer: "Pizza Hut",
     answerAr: "بيتزا هت",
-    image: "/images/logo/pizzahut.png",
+    image: "/images/c/b85c723f9def.png",
     spots: [
       [55, 75],
       [45, 45],

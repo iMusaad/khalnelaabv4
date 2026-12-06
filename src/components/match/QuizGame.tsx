@@ -4,11 +4,10 @@ import ElapsedTimer from "@/components/match/ElapsedTimer";
 import { useEffect, useMemo, useState } from "react";
 import GameLayout from "@/components/match/GameLayout";
 import { InlineTeamPick } from "@/components/match/Overlays";
-import { quizQuestions, quizCategoryMeta } from "@/data/quiz";
+import { quizCategoryMeta } from "@/data/quiz/meta";
 import type { QuizCategoryKey, QuizQuestion } from "@/data/quiz";
-import { createDeck, type Deck } from "@/lib/deck";
+import { drawContent } from "@/lib/contentClient";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
-import { FREE_QUIZ_CATEGORIES, TRIAL_LIMITS } from "@/lib/trial";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
 const TOTAL_QUESTIONS = 6;
@@ -27,30 +26,8 @@ type QuizRoundState = {
 
 type TeamSide = "side1" | "side2";
 
-const quizDecks = new Map<QuizCategoryKey, Deck<QuizQuestion>>();
-
-const trialQuizDecks = new Map<QuizCategoryKey, Deck<QuizQuestion>>();
-
-function drawQuizQuestions(category: QuizCategoryKey, trial: boolean) {
-  const decks = trial ? trialQuizDecks : quizDecks;
-  let deck = decks.get(category);
-
-  if (!deck) {
-    const questions = quizQuestions[category] ?? [];
-
-    const freeCount = FREE_QUIZ_CATEGORIES.includes(category)
-      ? TRIAL_LIMITS.quiz
-      : 0;
-
-    deck = createDeck(
-      trial ? questions.slice(0, freeCount) : questions.slice(freeCount),
-      `quiz-${category}${trial ? "-trial" : ""}`,
-    );
-
-    decks.set(category, deck);
-  }
-
-  return deck.draw(TOTAL_QUESTIONS);
+function quizPool(category: QuizCategoryKey, trial: boolean) {
+  return `quiz-${category}${trial ? "-trial" : ""}`;
 }
 
 export default function QuizGame({
@@ -114,19 +91,33 @@ export default function QuizGame({
       return;
     }
 
-    setQuestions(drawQuizQuestions(category, trial));
+    let cancelled = false;
 
-    setIndex(0);
+    drawContent<QuizQuestion>(quizPool(category, trial), TOTAL_QUESTIONS).then(
+      (picked) => {
+        if (cancelled) {
+          return;
+        }
 
-    setShowAnswer(false);
-    setShowOptions(false);
-    setSecondTurn(false);
+        setQuestions(picked);
 
-    setSide1Score(0);
-    setSide2Score(0);
+        setIndex(0);
 
-    setSide1HintUsed(false);
-    setSide2HintUsed(false);
+        setShowAnswer(false);
+        setShowOptions(false);
+        setSecondTurn(false);
+
+        setSide1Score(0);
+        setSide2Score(0);
+
+        setSide1HintUsed(false);
+        setSide2HintUsed(false);
+      },
+    );
+
+    return () => {
+      cancelled = true;
+    };
   }, [category, roundKey, trial]);
 
   useEffect(() => {

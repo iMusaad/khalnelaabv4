@@ -5,16 +5,14 @@ import { useEffect, useMemo, useState } from "react";
 import QrCode from "@/components/QrCode";
 import GameLayout from "@/components/match/GameLayout";
 import { InlineJudge } from "@/components/match/Overlays";
-import { WHO_GAME } from "@/data/scramble";
-import { createDeck } from "@/lib/deck";
+import type { WHO_GAME } from "@/data/scramble";
+import { drawContent } from "@/lib/contentClient";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
 const TOTAL_ROUNDS = 1;
 
 type TeamSide = "side1" | "side2";
-
-const peopleDeck = createDeck(WHO_GAME, "scramble");
 
 type ScrambleRoundState = {
   rounds: typeof WHO_GAME;
@@ -75,15 +73,29 @@ export default function ScrambleGame({
       return;
     }
 
-    setRounds(peopleDeck.draw(TOTAL_ROUNDS));
+    let cancelled = false;
 
-    setIndex(0);
+    drawContent<(typeof WHO_GAME)[number]>("scramble", TOTAL_ROUNDS).then(
+      (picked) => {
+        if (cancelled) {
+          return;
+        }
 
-    setStarted(false);
-    setRevealed(false);
+        setRounds(picked);
 
-    setSide1Score(0);
-    setSide2Score(0);
+        setIndex(0);
+
+        setStarted(false);
+        setRevealed(false);
+
+        setSide1Score(0);
+        setSide2Score(0);
+      },
+    );
+
+    return () => {
+      cancelled = true;
+    };
   }, [roundKey]);
 
   useEffect(() => {

@@ -1,8 +1,3 @@
-import { FOCUS_CLIPS } from "@/data/focus";
-import { quizQuestions } from "@/data/quiz";
-import { LETTERS, LETTER_QUESTIONS } from "@/data/letters";
-import { ZOOM_CATEGORIES, ZOOM_ITEMS } from "@/data/zoom";
-
 export const UPCOMING_GROUPS = {
   special: "ألعاب خاصة",
   quiz: "أسئلة وأجوبة",
@@ -29,17 +24,14 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
     group: "games",
     name: "خلية الحروف",
     image: "/images/posters/Lettersgame.png",
-    content: [
-      `${LETTERS.reduce((sum, letter) => sum + LETTER_QUESTIONS[letter].length, 0)} سؤال على ${LETTERS.length} حرف`,
-      "مخفية حالياً",
-    ],
+    content: ["مخفية حالياً"],
   },
   {
     id: "focus",
     group: "games",
     name: "ركز يانايم",
     image: "/images/posters/Focusgame.png",
-    content: [`${FOCUS_CLIPS.length} مقطع`, "مخفية حالياً"],
+    content: ["مخفية حالياً"],
   },
   {
     id: "categories",
@@ -54,10 +46,7 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
     group: "games",
     name: "عينك عالبوستر",
     image: "/images/posters/Postergame.png",
-    content: Object.entries(ZOOM_CATEGORIES).map(
-      ([key, category]) =>
-        `${category.title}: ${ZOOM_ITEMS.filter((item) => item.category === key).length} صورة`,
-    ),
+    content: [],
   },
   {
     id: "quiz-dialects",
@@ -65,7 +54,7 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
     group: "quiz",
     name: "أسئلة لهجات",
     image: "/images/posters/Quiz-dialects.png",
-    content: [`${quizQuestions.dialects.length} سؤال`, "مخفية حالياً"],
+    content: ["مخفية حالياً"],
     href: "/match?game=quiz&category=dialects",
   },
   {
@@ -73,7 +62,7 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
     group: "foreign",
     name: "أسئلة فرندز",
     image: "/images/posters/Quiz-friends.png",
-    content: [`${quizQuestions.friends.length} سؤال`, "مخفية حالياً"],
+    content: ["مخفية حالياً"],
     href: "/match?game=quiz&category=friends",
   },
   {

@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -6,8 +8,24 @@ import {
   type UpcomingGroup,
 } from "@/data/upcomingGames";
 import { posterThumb } from "@/lib/poster";
+import { useEffect, useState } from "react";
 
-export default function AdminUpcoming() {
+export default function AdminUpcoming({ password }: { password: string }) {
+  const [counts, setCounts] = useState<Record<string, string[]>>({});
+
+  useEffect(() => {
+    fetch("/api/admin/upcoming", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
+    })
+      .then((response) => response.json())
+      .then((data: { counts?: Record<string, string[]> }) =>
+        setCounts(data.counts ?? {}),
+      )
+      .catch(() => {});
+  }, [password]);
+
   if (UPCOMING_GAMES.length === 0) {
     return (
       <p className="rounded-2xl bg-[#221a3f] p-6 text-center font-bold text-white/60">
@@ -66,9 +84,11 @@ export default function AdminUpcoming() {
                     )}
 
                     <ul className="mt-1 space-y-0.5 text-sm font-bold text-white/60">
-                      {game.content.map((line) => (
-                        <li key={line}>{line}</li>
-                      ))}
+                      {[...(counts[game.id] ?? []), ...game.content].map(
+                        (line) => (
+                          <li key={line}>{line}</li>
+                        ),
+                      )}
                     </ul>
 
                     {game.planned ? (

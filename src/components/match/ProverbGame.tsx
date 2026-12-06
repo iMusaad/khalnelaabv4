@@ -4,16 +4,14 @@ import ElapsedTimer from "@/components/match/ElapsedTimer";
 import { useEffect, useMemo, useState } from "react";
 import GameLayout from "@/components/match/GameLayout";
 import { InlineTeamPick } from "@/components/match/Overlays";
-import { PROVERB_PUZZLES as puzzles } from "@/data/proverbs";
-import { createDeck } from "@/lib/deck";
+import type { PROVERB_PUZZLES as puzzles } from "@/data/proverbs";
+import { drawContent } from "@/lib/contentClient";
 import { readRoundState, writeRoundState } from "@/lib/roundState";
 import type { RoundPoints, WinnerType } from "@/types/game";
 
 const TOTAL_ROUNDS = 4;
 
 type TeamSide = "side1" | "side2";
-
-const proverbDeck = createDeck(puzzles, "draw");
 
 type ProverbRoundState = {
   rounds: typeof puzzles;
@@ -66,15 +64,29 @@ export default function ProverbGame({
       return;
     }
 
-    setRounds(proverbDeck.draw(TOTAL_ROUNDS));
+    let cancelled = false;
 
-    setIndex(0);
+    drawContent<(typeof puzzles)[number]>("draw", TOTAL_ROUNDS).then(
+      (picked) => {
+        if (cancelled) {
+          return;
+        }
 
-    setRevealed(false);
-    setSecondTurn(false);
+        setRounds(picked);
 
-    setSide1Score(0);
-    setSide2Score(0);
+        setIndex(0);
+
+        setRevealed(false);
+        setSecondTurn(false);
+
+        setSide1Score(0);
+        setSide2Score(0);
+      },
+    );
+
+    return () => {
+      cancelled = true;
+    };
   }, [roundKey]);
 
   useEffect(() => {
