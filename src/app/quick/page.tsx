@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LockIcon from "@/components/LockIcon";
-import { hasPaidAccess } from "@/lib/paidAccess";
+import { isPaywallEnabled } from "@/lib/licenseCookie";
+import { hasLicense } from "@/lib/paidAccess";
 import { isFreeGame } from "@/lib/trial";
 import Image from "next/image";
 import { posterThumb } from "@/lib/poster";
@@ -36,7 +37,7 @@ const otherCards = PLAYABLE_CARDS.filter(
 );
 
 export default async function QuickPage() {
-  const paid = await hasPaidAccess();
+  const paid = !isPaywallEnabled() || (await hasLicense());
 
   function card(game: (typeof PLAYABLE_CARDS)[number]) {
     const href = game.category

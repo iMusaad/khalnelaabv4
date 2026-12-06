@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { claimDevice, setDeviceCookie } from "@/lib/devices";
+import { grantAccess } from "@/lib/access";
+import { claimDevice } from "@/lib/devices";
 import { LICENSE_COOKIE, LICENSE_COOKIE_OPTIONS } from "@/lib/licenseCookie";
 import { isValidPaymentId } from "@/lib/payment";
 import {
@@ -47,7 +48,11 @@ export async function POST(request: NextRequest) {
 
   const response = NextResponse.json({ ok: true });
   response.cookies.set(LICENSE_COOKIE, code, LICENSE_COOKIE_OPTIONS);
-  setDeviceCookie(response, device.deviceId);
+  await grantAccess(
+    response,
+    { type: "purchase", id: licenseId, expiresAt: null },
+    device.deviceId,
+  );
 
   return response;
 }

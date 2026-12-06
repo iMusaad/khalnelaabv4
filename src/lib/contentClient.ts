@@ -24,14 +24,31 @@ function writeSeen(pool: string, seen: unknown) {
   } catch {}
 }
 
+function requestDraw(pool: string, count: number) {
+  return fetch("/api/content/draw", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pool, count, seen: readSeen(pool) }),
+    cache: "no-store",
+  });
+}
+
+async function refreshAccess() {
+  const response = await fetch("/api/license/status", { cache: "no-store" });
+  const data = (await response.json().catch(() => null)) as {
+    paid?: unknown;
+  } | null;
+
+  return data?.paid === true;
+}
+
 export async function drawContent<T>(pool: string, count: number) {
   try {
-    const response = await fetch("/api/content/draw", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pool, count, seen: readSeen(pool) }),
-      cache: "no-store",
-    });
+    let response = await requestDraw(pool, count);
+
+    if (response.status === 403 && (await refreshAccess())) {
+      response = await requestDraw(pool, count);
+    }
 
     if (!response.ok) {
       return [] as T[];

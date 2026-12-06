@@ -1,11 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SOURCE_COOKIE, parseSource } from "@/lib/attribution";
 import { getMessageStore } from "@/lib/messageStore";
+import { clientIp, overLimit } from "@/lib/rateLimit";
 import { parseStatEvent, recordStat } from "@/lib/sessionStats";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
+  if (await overLimit("EVENT_LIMITER", `stats:${clientIp(request)}`)) {
+    return NextResponse.json({ ok: false }, { status: 429 });
+  }
+
   const event = parseStatEvent(await request.json().catch(() => null));
 
   if (!event) {

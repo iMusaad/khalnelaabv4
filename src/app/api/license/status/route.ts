@@ -1,18 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getLicenseSecrets, verifyLicenseCode } from "@/lib/license";
-import { LICENSE_COOKIE, isPaywallEnabled } from "@/lib/licenseCookie";
+import { grantAccess, resolveAccess } from "@/lib/access";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
-  if (!isPaywallEnabled()) {
-    return NextResponse.json({ paid: true });
+  const access = await resolveAccess(request);
+  const response = NextResponse.json(
+    { paid: access.paid },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+
+  if (access.check && access.deviceId) {
+    await grantAccess(response, access.check, access.deviceId);
   }
 
-  const code = request.cookies.get(LICENSE_COOKIE)?.value;
-  const check = code
-    ? await verifyLicenseCode(code, getLicenseSecrets())
-    : { valid: false };
-
-  return NextResponse.json({ paid: check.valid });
+  return response;
 }

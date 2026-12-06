@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SOURCE_COOKIE } from "@/lib/attribution";
 import { getMessageStore } from "@/lib/messageStore";
+import { clientIp, overLimit } from "@/lib/rateLimit";
 import {
   FUNNEL_EVENTS,
   recordFunnelEvent,
@@ -10,6 +11,10 @@ import {
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
+  if (await overLimit("EVENT_LIMITER", `track:${clientIp(request)}`)) {
+    return NextResponse.json({ ok: false }, { status: 429 });
+  }
+
   const body = (await request.json().catch(() => null)) as {
     event?: unknown;
   } | null;

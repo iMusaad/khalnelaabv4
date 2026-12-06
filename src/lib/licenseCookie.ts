@@ -8,6 +8,20 @@ export const LICENSE_COOKIE_OPTIONS = {
   maxAge: 60 * 60 * 24 * 365 * 10,
 };
 
+export function licenseCookieOptions(expiresAt: Date | null) {
+  return {
+    ...LICENSE_COOKIE_OPTIONS,
+    ...(expiresAt
+      ? {
+          maxAge: Math.max(
+            60,
+            Math.floor((expiresAt.getTime() - Date.now()) / 1000),
+          ),
+        }
+      : {}),
+  };
+}
+
 export function isPaywallEnabled() {
   return process.env.PAYWALL_ENABLED === "true";
 }
