@@ -9,10 +9,14 @@ const PREFIX = "dev:";
 
 const DEVICE_PATTERN = /^[0-9a-f]{32}$/;
 
+export function isDeviceId(value: string) {
+  return DEVICE_PATTERN.test(value);
+}
+
 export function readDeviceId(request: NextRequest) {
   const value = request.cookies.get(DEVICE_COOKIE)?.value ?? "";
 
-  return DEVICE_PATTERN.test(value) ? value : null;
+  return isDeviceId(value) ? value : null;
 }
 
 export function newDeviceId() {

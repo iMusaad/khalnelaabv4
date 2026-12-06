@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { readAccess } from "@/lib/access";
 import { getLicenseSecrets, verifyLicenseCode } from "@/lib/license";
 import { LICENSE_COOKIE, isPaywallEnabled } from "@/lib/licenseCookie";
 
@@ -11,5 +12,5 @@ export async function hasLicense() {
 }
 
 export async function hasPaidAccess() {
-  return !isPaywallEnabled() || (await hasLicense());
+  return !isPaywallEnabled() || (await readAccess(await cookies())).paid;
 }

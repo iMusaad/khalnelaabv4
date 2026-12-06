@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { claimDevice, setDeviceCookie } from "@/lib/devices";
+import { grantAccess } from "@/lib/access";
+import { claimDevice } from "@/lib/devices";
 import { sendLicenseEmail } from "@/lib/email";
 import { LICENSE_COOKIE, LICENSE_COOKIE_OPTIONS } from "@/lib/licenseCookie";
 import { PURCHASE_COOKIE } from "@/lib/purchaseEvent";
@@ -83,7 +84,11 @@ export async function GET(request: NextRequest) {
       secure: request.nextUrl.protocol === "https:",
     });
   }
-  setDeviceCookie(response, device.deviceId);
+  await grantAccess(
+    response,
+    { type: "purchase", id: licenseId, expiresAt: null },
+    device.deviceId,
+  );
 
   return response;
 }

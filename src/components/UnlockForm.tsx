@@ -72,7 +72,7 @@ export default function UnlockForm({
     }
   }
   const [status, setStatus] = useState<
-    "idle" | "checking" | "invalid" | "devices"
+    "idle" | "checking" | "invalid" | "devices" | "busy"
   >(devicesError ? "devices" : "idle");
   const autoTried = useRef(false);
 
@@ -101,6 +101,11 @@ export default function UnlockForm({
 
       if (data?.reason === "devices") {
         setStatus("devices");
+        return;
+      }
+
+      if (data?.reason === "busy") {
+        setStatus("busy");
         return;
       }
     } catch {}
@@ -151,6 +156,15 @@ export default function UnlockForm({
             className="mt-2 text-center text-sm font-bold text-red-200"
           >
             الكود غير صحيح أو انتهت صلاحيته. تأكد منه وجرّب مرة ثانية.
+          </p>
+        )}
+
+        {status === "busy" && (
+          <p
+            role="alert"
+            className="mt-2 text-center text-sm font-bold text-red-200"
+          >
+            محاولات كثيرة. انتظر دقيقة وجرّب مرة ثانية.
           </p>
         )}
 

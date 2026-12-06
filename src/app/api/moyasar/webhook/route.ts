@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isValidEmail, sendLicenseEmail } from "@/lib/email";
 import { linkPaymentToEmail } from "@/lib/emailIndex";
-import { getMessageStore, isRateLimited } from "@/lib/messageStore";
+import { getMessageStore } from "@/lib/messageStore";
 import {
   isPaidPurchaseWithReferral,
   purchaseQty,
@@ -11,7 +11,6 @@ import { recordReferralSale } from "@/lib/referral";
 import { recordSale } from "@/lib/money";
 import { savePayment, webhookSecretMatches } from "@/lib/paymentStore";
 import { displayCodeForPayment, giftCodesForPayment } from "@/lib/purchase";
-import { notifyOwner } from "@/lib/telegram";
 import { getSiteOrigin } from "@/lib/siteUrl";
 
 export const dynamic = "force-dynamic";
@@ -38,34 +37,27 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
+  if (!webhookSecretMatches(body?.secret_token)) {
+    return NextResponse.json({ ok: false }, { status: 401 });
+  }
+
   if (isVerification) {
     const store = await getMessageStore();
 
-    const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
-
-    const safeBody = JSON.stringify(
-      { ...body, secret_token: undefined },
-      null,
-      1,
+    await store?.put(
+      "hook:last",
+      JSON.stringify({
+        at: new Date().toISOString(),
+        body: JSON.stringify(
+          { ...body, secret_token: undefined },
+          null,
+          1,
+        ).slice(0, 2000),
+      }),
+      { expirationTtl: 60 * 60 * 24 * 7 },
     );
 
-    if (store && !(await isRateLimited(store, `hook:${ip}`))) {
-      await store.put(
-        "hook:last",
-        JSON.stringify({
-          at: new Date().toISOString(),
-          body: safeBody.slice(0, 2000),
-        }),
-        { expirationTtl: 60 * 60 * 24 * 7 },
-      );
-      await notifyOwner(store, `إشعار من ميسر:\n\n${safeBody.slice(0, 1500)}`);
-    }
-
     return NextResponse.json({ ok: true });
-  }
-
-  if (!webhookSecretMatches(body?.secret_token)) {
-    return NextResponse.json({ ok: false }, { status: 401 });
   }
 
   const payment = body?.data;
