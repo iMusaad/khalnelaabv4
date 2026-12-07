@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function AdminMetricsPage() {
   return (
-    <PageShell title="المؤشرات">
+    <PageShell title="المؤشرات" full>
       <AdminMetricsGate />
     </PageShell>
   );

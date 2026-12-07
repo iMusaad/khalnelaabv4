@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function AdminPage() {
   return (
-    <PageShell title="لوحة التحكم">
+    <PageShell title="لوحة التحكم" full>
       <AdminPanel />
     </PageShell>
   );

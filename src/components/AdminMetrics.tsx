@@ -136,7 +136,7 @@ export default function AdminMetrics() {
         ← لوحة التحكم
       </Link>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
         {state.metrics.map((metric) => (
           <div
             key={metric.term}

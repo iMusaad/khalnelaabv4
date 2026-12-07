@@ -335,8 +335,8 @@ export default function AdminMoney({ password }: { password: string }) {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-3 gap-3">
+    <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
+      <div className="grid grid-cols-3 gap-3 xl:col-span-2">
         <Card
           label="اليوم"
           term="Daily net revenue"
@@ -399,9 +399,12 @@ export default function AdminMoney({ password }: { password: string }) {
         </p>
       </section>
 
-      <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
+      <section className="flex flex-col rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29] xl:self-stretch">
         <SectionTitle label="الصافي آخر ٣٠ يوم" term="Net revenue trend" />
-        <div className="mt-4 flex h-32 items-end gap-1" dir="ltr">
+        <div
+          className="mt-4 flex h-32 items-stretch gap-1 xl:h-auto xl:min-h-32 xl:flex-1"
+          dir="ltr"
+        >
           {money.days.map((day) => (
             <div
               key={day.date}
@@ -411,7 +414,7 @@ export default function AdminMoney({ password }: { password: string }) {
               <div
                 className="w-full rounded-t-sm bg-[#4ade80]"
                 style={{
-                  height: Math.round((Math.max(0, day.net) / topDay) * 100),
+                  height: `${Math.round((Math.max(0, day.net) / topDay) * 90)}%`,
                   minHeight: day.sales ? 4 : 1,
                 }}
               />
@@ -427,7 +430,7 @@ export default function AdminMoney({ password }: { password: string }) {
         </div>
       </section>
 
-      <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
+      <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29] xl:col-span-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <SectionTitle label="يوم بيوم" term="Daily funnel" />
           <div className="flex gap-2">
@@ -744,7 +747,7 @@ export default function AdminMoney({ password }: { password: string }) {
         type="button"
         onClick={() => void send({})}
         disabled={loading}
-        className="btn-secondary w-full py-3"
+        className="btn-secondary w-full py-3 xl:col-span-2"
       >
         {loading ? "لحظة..." : "تحديث"}
       </button>
