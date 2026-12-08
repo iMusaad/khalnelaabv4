@@ -21,6 +21,17 @@ const nextConfig: NextConfig = {
         destination: "https://khalnelab.com/:path*",
         permanent: true,
       },
+      {
+        source: "/asal",
+        missing: [{ type: "query", key: "ref" }],
+        destination: "/asal?ref=3ASL",
+        permanent: false,
+      },
+      {
+        source: "/%D8%B9%D8%B3%D9%84",
+        destination: "/asal?ref=3ASL",
+        permanent: false,
+      },
     ];
   },
   async headers() {
