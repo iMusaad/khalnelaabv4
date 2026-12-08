@@ -28,6 +28,7 @@ export async function POST(request: NextRequest) {
     action?: unknown;
     code?: unknown;
     name?: unknown;
+    alias?: unknown;
     discount?: unknown;
     commission?: unknown;
   } | null;
@@ -45,12 +46,13 @@ export async function POST(request: NextRequest) {
     const created = await createReferral(store, {
       code,
       name: typeof body.name === "string" ? body.name : "",
+      alias: typeof body.alias === "string" ? body.alias : "",
       discount: wholeNumber(body.discount),
       commission: wholeNumber(body.commission),
     });
 
     if (!created) {
-      error = "الكود غير صالح أو مستخدم";
+      error = "الكود أو الكلمة العربية غير صالحة أو مستخدمة";
     }
   }
 

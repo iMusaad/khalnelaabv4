@@ -4,9 +4,11 @@ import { isPaidPurchaseWithReferral, type MoyasarPayment } from "@/lib/payment";
 import { getCurrentPrice, toHalalas } from "@/lib/pricing";
 import {
   createReferral,
+  deleteReferral,
   getReferral,
   listReferrals,
   markReferralPaid,
+  normalizeRefAlias,
   normalizeRefCode,
   recordReferralSale,
 } from "@/lib/referral";
@@ -154,5 +156,91 @@ describe("payment check with a referral discount", () => {
     const referral = await getReferral(store, "TEAM");
     expect(referral?.sales).toBe(3);
     expect(referral?.earned).toBe(30);
+  });
+});
+
+describe("arabic referral words", () => {
+  it("normalizes arabic spelling variants", () => {
+    expect(normalizeRefAlias(" عَسَل ")).toBe("عسل");
+    expect(normalizeRefAlias("عســل")).toBe("عسل");
+    expect(normalizeRefAlias("أحمد")).toBe(normalizeRefAlias("احمد"));
+    expect(normalizeRefAlias("قطة")).toBe(normalizeRefAlias("قطه"));
+    expect(normalizeRefAlias("3asl")).toBeNull();
+    expect(normalizeRefAlias("ع")).toBeNull();
+  });
+
+  it("finds the code from its arabic word and credits the sale", async () => {
+    const store = memoryStore();
+
+    await createReferral(store, {
+      code: "3asl",
+      name: "عسل",
+      alias: "عسل",
+      discount: 0,
+      commission: 20,
+    });
+
+    expect((await getReferral(store, "عسل"))?.code).toBe("3ASL");
+    expect((await getReferral(store, "عَسَل"))?.code).toBe("3ASL");
+    expect((await getReferral(store, "3asl"))?.alias).toBe("عسل");
+
+    await recordReferralSale(store, "pay_bbbbbbbb", "عسل");
+    expect((await getReferral(store, "3ASL"))?.earned).toBe(20);
+  });
+
+  it("refuses a taken or invalid arabic word", async () => {
+    const store = memoryStore();
+
+    await createReferral(store, {
+      code: "AAA",
+      name: "",
+      alias: "عسل",
+      discount: 0,
+      commission: 0,
+    });
+
+    expect(
+      await createReferral(store, {
+        code: "BBB",
+        name: "",
+        alias: "عَسل",
+        discount: 0,
+        commission: 0,
+      }),
+    ).toBeNull();
+    expect(
+      await createReferral(store, {
+        code: "CCC",
+        name: "",
+        alias: "honey",
+        discount: 0,
+        commission: 0,
+      }),
+    ).toBeNull();
+    expect(await getReferral(store, "BBB")).toBeNull();
+  });
+
+  it("frees the arabic word when the code is deleted", async () => {
+    const store = memoryStore();
+
+    await createReferral(store, {
+      code: "AAA",
+      name: "",
+      alias: "عسل",
+      discount: 0,
+      commission: 0,
+    });
+    await deleteReferral(store, "AAA");
+
+    expect(await getReferral(store, "عسل")).toBeNull();
+    expect(
+      await createReferral(store, {
+        code: "BBB",
+        name: "",
+        alias: "عسل",
+        discount: 0,
+        commission: 0,
+      }),
+    ).not.toBeNull();
   });
 });
