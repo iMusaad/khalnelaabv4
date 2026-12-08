@@ -7,14 +7,18 @@ export default function PageShell({
   title,
   children,
   wide = false,
+  full = false,
 }: {
   title: string;
   children: ReactNode;
   wide?: boolean;
+  full?: boolean;
 }) {
   return (
-    <main className="min-h-[100dvh] px-4 py-5 text-white sm:px-6">
-      <div className={`mx-auto ${wide ? "max-w-3xl" : "max-w-2xl"}`}>
+    <main className="min-h-[100dvh] px-4 py-5 text-white sm:px-6 lg:px-10">
+      <div
+        className={`mx-auto ${full ? "max-w-[1800px]" : wide ? "max-w-3xl" : "max-w-2xl"}`}
+      >
         <header className="mb-5 flex items-center justify-between gap-4">
           <h1 className="text-2xl font-black sm:text-3xl">{title}</h1>
 

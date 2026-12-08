@@ -75,7 +75,7 @@ export default function AdminDashboard({
       {tab === "stats" && <AdminStats password={password} />}
       {tab === "messages" && <AdminMessages password={password} />}
       {tab === "gifts" && (
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
           <AdminGifts password={password} />
           <AdminDevices password={password} />
         </div>
