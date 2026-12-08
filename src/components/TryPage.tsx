@@ -85,7 +85,7 @@ export default function TryPage({
         </Link>
 
         {note && !owned && (
-          <p className="relative z-10 mb-4 rounded-2xl bg-[#221a3f] px-4 py-3 text-center text-base font-black text-[#ffc23d] shadow-[0_4px_0_#140f29] ring-2 ring-[#ffc23d]/60 sm:mb-0 sm:mt-5">
+          <p className="relative z-10 mb-4 whitespace-pre-line rounded-2xl bg-[#221a3f] px-4 py-3 text-center text-base font-black text-[#ffc23d] shadow-[0_4px_0_#140f29] ring-2 ring-[#ffc23d]/60 sm:mb-0 sm:mt-5">
             {note}
           </p>
         )}
