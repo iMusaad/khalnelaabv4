@@ -52,7 +52,15 @@ function Poster({ game }: { game: PlayableCard }) {
   );
 }
 
-export default function TryPage({ owned = false }: { owned?: boolean }) {
+export default function TryPage({
+  owned = false,
+  heading = "ألعاب جماعية لجمعتكم",
+  note,
+}: {
+  owned?: boolean;
+  heading?: string;
+  note?: string;
+}) {
   const price = getCurrentPrice();
   const cta = owned ? "ابدأوا اللعب" : "جرّبوها مجاناً";
 
@@ -60,7 +68,7 @@ export default function TryPage({ owned = false }: { owned?: boolean }) {
     <main className="flex min-h-[100svh] flex-col pb-28 text-white sm:pb-0">
       <PixelHero overlap={false} compact>
         <h1 className="mt-2 text-balance text-[28px] font-black leading-snug sm:text-[44px] sm:leading-tight">
-          ألعاب جماعية لجمعتكم
+          {heading}
         </h1>
         <p className="mx-auto mt-1 text-base font-bold opacity-80 sm:text-lg">
           {GAME_COUNT} لعبة، فريقين، وجوال واحد
@@ -75,6 +83,12 @@ export default function TryPage({ owned = false }: { owned?: boolean }) {
         >
           {cta}
         </Link>
+
+        {note && !owned && (
+          <p className="relative z-10 mb-4 whitespace-pre-line rounded-2xl bg-[#221a3f] px-4 py-3 text-center text-base font-black text-[#ffc23d] shadow-[0_4px_0_#140f29] ring-2 ring-[#ffc23d]/60 sm:mb-0 sm:mt-5">
+            {note}
+          </p>
+        )}
 
         <ul className="relative z-10 mt-0 flex flex-wrap justify-center gap-2 sm:mt-5">
           {STEPS.map((step, index) => (
