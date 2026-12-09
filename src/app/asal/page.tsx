@@ -14,9 +14,7 @@ export default async function AsalPage() {
     <TryPage
       owned={await hasLicense()}
       heading="تبون نلعااااب؟"
-      note={
-        "جربوها مجاناً\nولما تشترونها عسل يجيها تريت\nوكود «عسل» ينحط لكم لحاله\nما يحتاج تكتبونه"
-      }
+      note={"جربوها مجاناً\nولما تشترونها عسل يجيها تريت"}
     />
   );
 }
