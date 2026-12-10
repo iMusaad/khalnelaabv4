@@ -17,6 +17,7 @@ const SECRET_MODULES = [
   "@/data/proverbs",
   "@/data/quiz",
   "@/data/scramble",
+  "@/data/stream",
   "@/data/wheel",
   "@/data/words",
   "@/data/zoom",

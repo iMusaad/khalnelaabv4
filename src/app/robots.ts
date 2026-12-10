@@ -15,6 +15,7 @@ export default function robots(): MetadataRoute.Robots {
         "/club/",
         "/country/",
         "/person/",
+        "/stream/",
       ],
     },
     sitemap: `${SITE.url}/sitemap.xml`,

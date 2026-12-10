@@ -9,6 +9,7 @@ import { LOGOS } from "@/data/logos";
 import { PROVERB_PUZZLES } from "@/data/proverbs";
 import { quizQuestions, type QuizCategoryKey } from "@/data/quiz";
 import { WHO_GAME } from "@/data/scramble";
+import { STREAM_CONTENT } from "@/data/stream";
 import { WHEEL_PUZZLES } from "@/data/wheel";
 import { WORDS } from "@/data/words";
 import { ZOOM_ITEMS } from "@/data/zoom";
@@ -84,6 +85,12 @@ export function getContentPool(id: string): ContentPool | null {
   const quiz = /^quiz-([a-z]+)(-trial)?$/.exec(id);
 
   return quiz ? quizPool(quiz[1], Boolean(quiz[2])) : null;
+}
+
+export function getStreamPool(id: string): ContentPool | null {
+  return Object.prototype.hasOwnProperty.call(STREAM_CONTENT, id)
+    ? paid(STREAM_CONTENT[id])
+    : null;
 }
 
 export function parseSeen(value: unknown): string[] {
