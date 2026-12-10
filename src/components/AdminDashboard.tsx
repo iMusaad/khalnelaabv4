@@ -8,6 +8,7 @@ import AdminMessages from "@/components/AdminMessages";
 import AdminMoney from "@/components/AdminMoney";
 import AdminReferrals from "@/components/AdminReferrals";
 import AdminStats from "@/components/AdminStats";
+import AdminStreams from "@/components/AdminStreams";
 import AdminUpcoming from "@/components/AdminUpcoming";
 
 const TABS = [
@@ -77,7 +78,10 @@ export default function AdminDashboard({
       {tab === "gifts" && (
         <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
           <AdminGifts password={password} />
-          <AdminDevices password={password} />
+          <div className="space-y-4">
+            <AdminDevices password={password} />
+            <AdminStreams password={password} />
+          </div>
         </div>
       )}
       {tab === "referrals" && <AdminReferrals password={password} />}
