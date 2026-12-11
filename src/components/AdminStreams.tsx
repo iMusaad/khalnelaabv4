@@ -82,8 +82,8 @@ export default function AdminStreams({ password }: { password: string }) {
           <h2 className="text-lg font-black text-white">رابط بث</h2>
           <p className="mt-1 text-sm font-bold leading-relaxed text-white/60">
             يفتحه المذيع مرة وحدة على جهازه، وتطلع له أسئلة خاصة بالبث في السيرة
-            والسعودية والكورة والجغرافيا وخمن الكلمة ولف وخمن وخمن المثل. يحتاج
-            معه كود هدية عشان تنفتح له الألعاب.
+            والسعودية والكورة والجغرافيا وخمن الكلمة ولف وخمن وخمن المثل ووش
+            علمك؟. يحتاج معه كود هدية عشان تنفتح له الألعاب.
           </p>
         </div>
 

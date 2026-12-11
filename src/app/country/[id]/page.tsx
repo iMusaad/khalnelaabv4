@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { COUNTRIES } from "@/data/countries";
 import { COUNTRY_FACTS } from "@/data/countryFacts";
+import { STREAM_COUNTRIES, STREAM_COUNTRY_FACTS } from "@/data/stream";
 
 export default async function CountryFlagPage({
   params,
@@ -13,13 +14,15 @@ export default async function CountryFlagPage({
 }) {
   const { id } = await params;
 
-  const country = COUNTRIES.find((item) => item.id === id);
+  const country = [...COUNTRIES, ...STREAM_COUNTRIES].find(
+    (item) => item.id === id,
+  );
 
   if (!country) {
     notFound();
   }
 
-  const facts = COUNTRY_FACTS[country.id];
+  const facts = COUNTRY_FACTS[country.id] ?? STREAM_COUNTRY_FACTS[country.id];
 
   const factRows = facts
     ? [

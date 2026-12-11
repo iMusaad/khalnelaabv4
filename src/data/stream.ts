@@ -1,3 +1,5 @@
+import type { CountryItem } from "@/data/countries";
+import type { CountryFacts } from "@/data/countryFacts";
 import type { QuizQuestion } from "@/data/quiz";
 import type { WheelPuzzle } from "@/data/wheelBoard";
 
@@ -171,6 +173,36 @@ const proverbs = [
   { image: "/images/c/7db99e529e65.png", answer: "ابعد عن الشر وغني له" },
 ];
 
+export const STREAM_COUNTRIES: CountryItem[] = [
+  {
+    id: "sweden",
+    nameAr: "السويد",
+    nameEn: "Sweden",
+    flag: "/images/c/3e951d89dc52.png",
+  },
+  {
+    id: "greece",
+    nameAr: "اليونان",
+    nameEn: "Greece",
+    flag: "/images/c/209535f5b1a5.png",
+  },
+];
+
+export const STREAM_COUNTRY_FACTS: Record<string, CountryFacts> = {
+  sweden: {
+    capital: "ستوكهولم",
+    continent: "أوروبا",
+    language: "السويدية",
+    population: "حوالي 10.5 مليون",
+  },
+  greece: {
+    capital: "أثينا",
+    continent: "أوروبا",
+    language: "اليونانية",
+    population: "حوالي 10.4 مليون",
+  },
+};
+
 export const STREAM_CONTENT: Record<string, readonly unknown[]> = {
   "quiz-seerah": seerah,
   "quiz-saudi": saudi,
@@ -179,4 +211,5 @@ export const STREAM_CONTENT: Record<string, readonly unknown[]> = {
   word: words,
   wheel,
   draw: proverbs,
+  country: STREAM_COUNTRIES,
 };

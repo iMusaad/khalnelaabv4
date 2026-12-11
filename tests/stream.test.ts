@@ -1,7 +1,11 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { STREAM_CONTENT } from "@/data/stream";
+import {
+  STREAM_CONTENT,
+  STREAM_COUNTRIES,
+  STREAM_COUNTRY_FACTS,
+} from "@/data/stream";
 import { itemKey } from "@/lib/deck";
 import { getContentPool, getStreamPool } from "@/lib/contentPools";
 import type { KvStore } from "@/lib/messageStore";
@@ -38,6 +42,12 @@ function memoryStore(): KvStore {
   };
 }
 
+function label(item: unknown) {
+  const value = item as { answer?: string; id?: string };
+
+  return value.answer ?? value.id;
+}
+
 const SESSION_COUNTS: Record<string, number> = {
   "quiz-seerah": 6,
   "quiz-saudi": 6,
@@ -46,6 +56,7 @@ const SESSION_COUNTS: Record<string, number> = {
   word: 1,
   wheel: 1,
   draw: 4,
+  country: 2,
 };
 
 describe("stream content", () => {
@@ -58,16 +69,14 @@ describe("stream content", () => {
   it("never repeats anything from the normal pools", () => {
     for (const id of Object.keys(STREAM_CONTENT)) {
       const normal = getContentPool(id)?.items ?? [];
-      const answers = new Set(
-        normal.map((item) => (item as { answer: string }).answer),
-      );
+      const answers = new Set(normal.map(label));
       const keys = new Set(normal.map(itemKey));
 
       for (const item of getStreamPool(id)?.items ?? []) {
         expect(keys.has(itemKey(item))).toBe(false);
 
         if (!id.startsWith("quiz-")) {
-          expect(answers.has((item as { answer: string }).answer)).toBe(false);
+          expect(answers.has(label(item))).toBe(false);
         }
       }
     }
@@ -91,6 +100,12 @@ describe("stream content", () => {
           );
         }
       }
+    }
+  });
+
+  it("has facts for every stream country", () => {
+    for (const country of STREAM_COUNTRIES) {
+      expect(STREAM_COUNTRY_FACTS[country.id]).toBeDefined();
     }
   });
 
