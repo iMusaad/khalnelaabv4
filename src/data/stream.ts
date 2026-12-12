@@ -1,3 +1,6 @@
+import type { CarItem } from "@/data/cars";
+import type { CountryItem } from "@/data/countries";
+import type { GeoPlace } from "@/data/geoPlaces";
 import type { QuizQuestion } from "@/data/quiz";
 import type { WheelPuzzle } from "@/data/wheelBoard";
 
@@ -171,6 +174,158 @@ const proverbs = [
   { image: "/images/c/7db99e529e65.png", answer: "ابعد عن الشر وغني له" },
 ];
 
+const cars: CarItem[] = [
+  {
+    id: "s-hilux",
+    brand: "تويوتا",
+    model: "هايلكس",
+    image: "/images/c/9885ded040ad.jpg",
+    focusX: 33,
+    focusY: 41,
+    author: "EurovisionNim",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Toyota_Hilux_Rogue_2nd_facelift_2020_front.jpg",
+  },
+  {
+    id: "s-elantra",
+    brand: "هيونداي",
+    model: "إلنترا",
+    image: "/images/c/cca01e01511d.jpg",
+    focusX: 66,
+    focusY: 56,
+    author: "Mr.choppers",
+    license: "CC BY-SA 3.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Elantra_Limited_in_Quartz_White,_front_right.jpg",
+  },
+  {
+    id: "s-tahoe",
+    brand: "شفروليه",
+    model: "تاهو",
+    image: "/images/c/bcaa47bab052.jpg",
+    focusX: 53,
+    focusY: 42,
+    author: "Kevauto",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:2021_Chevrolet_Tahoe_High_Country,_front_12.24.20.jpg",
+  },
+  {
+    id: "s-lexus-es",
+    brand: "لكزس",
+    model: "ES",
+    image: "/images/c/21199e803c16.jpg",
+    focusX: 42,
+    focusY: 51,
+    author: "Kevauto",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:2019_Lexus_ES_350,_front_8.28.19.jpg",
+  },
+  {
+    id: "s-sunny",
+    brand: "نيسان",
+    model: "صني",
+    image: "/images/c/30e7c52cd3a7.jpg",
+    focusX: 69,
+    focusY: 52,
+    author: "Ethan Llamas",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Nissan_Almera_N18_1.0_VL_Turbo_Gun_Metallic.jpg",
+  },
+  {
+    id: "s-accent",
+    brand: "هيونداي",
+    model: "أكسنت",
+    image: "/images/c/a2f1d3f3f3d2.jpg",
+    focusX: 29,
+    focusY: 46,
+    author: "Captainmorlypogi1959",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Hyundai_Accent_1.6_GL_Diesel_2020_(1).jpg",
+  },
+];
+
+const geo: GeoPlace[] = [
+  {
+    id: "s-marid-castle",
+    place: "قلعة مارد",
+    region: "دومة الجندل",
+    image: "/images/c/d9c9312a985f.jpg",
+    lat: 29.8117,
+    lon: 39.8656,
+    author: "Richard Mortel",
+    license: "CC BY 2.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Marid_Castle,_Dumat_al-Jandal,_Saudi_Arabia,_ca._1st_cent._CE_(2).jpg",
+  },
+  {
+    id: "s-edge-of-the-world",
+    place: "حافة العالم",
+    region: "الرياض",
+    image: "/images/c/38f68b7cc380.jpg",
+    lat: 24.95,
+    lon: 45.99,
+    author: "S0lL0 TRAVELER",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Edge_of_the_World.jpg",
+  },
+  {
+    id: "s-tayma-old-town",
+    place: "بلدة تيماء القديمة",
+    region: "تيماء",
+    image: "/images/c/f34fc8a51a41.jpg",
+    lat: 27.63,
+    lon: 38.55,
+    author: "Richard Mortel",
+    license: "CC BY 2.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Old_town_of_Tayma_2020.jpg",
+  },
+  {
+    id: "s-jabal-al-lawz",
+    place: "جبل اللوز",
+    region: "تبوك",
+    image: "/images/c/e8e09b30eab0.jpg",
+    lat: 28.654,
+    lon: 35.304,
+    author: "وكالة الأنباء السعودية",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:الثلوج_تغطي_جبل_اللوز_في_تبوك_2022.jpg",
+  },
+  {
+    id: "s-wadi-lajab",
+    place: "وادي لجب",
+    region: "جازان",
+    image: "/images/c/c2d2f59e1fca.jpg",
+    lat: 17.5945,
+    lon: 42.9293,
+    author: "Saif Arash",
+    license: "CC BY 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:The_canyon_of_Wadi_Lajab,_Saudi_Arabia_IMG_1888.jpg",
+  },
+];
+
+export const STREAM_COUNTRIES: CountryItem[] = [
+  {
+    id: "sweden",
+    nameAr: "السويد",
+    nameEn: "Sweden",
+    flag: "/images/c/3e951d89dc52.png",
+  },
+  {
+    id: "greece",
+    nameAr: "اليونان",
+    nameEn: "Greece",
+    flag: "/images/c/209535f5b1a5.png",
+  },
+];
+
 export const STREAM_CONTENT: Record<string, readonly unknown[]> = {
   "quiz-seerah": seerah,
   "quiz-saudi": saudi,
@@ -179,4 +334,7 @@ export const STREAM_CONTENT: Record<string, readonly unknown[]> = {
   word: words,
   wheel,
   draw: proverbs,
+  country: STREAM_COUNTRIES,
+  car: cars,
+  geo,
 };
