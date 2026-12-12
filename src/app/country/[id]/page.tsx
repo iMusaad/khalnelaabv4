@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { COUNTRIES } from "@/data/countries";
 import { COUNTRY_FACTS } from "@/data/countryFacts";
-import { STREAM_COUNTRIES, STREAM_COUNTRY_FACTS } from "@/data/stream";
+import { STREAM_COUNTRIES } from "@/data/stream";
 
 export default async function CountryFlagPage({
   params,
@@ -22,7 +22,7 @@ export default async function CountryFlagPage({
     notFound();
   }
 
-  const facts = COUNTRY_FACTS[country.id] ?? STREAM_COUNTRY_FACTS[country.id];
+  const facts = COUNTRY_FACTS[country.id];
 
   const factRows = facts
     ? [

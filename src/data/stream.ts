@@ -1,5 +1,6 @@
+import type { CarItem } from "@/data/cars";
 import type { CountryItem } from "@/data/countries";
-import type { CountryFacts } from "@/data/countryFacts";
+import type { GeoPlace } from "@/data/geoPlaces";
 import type { QuizQuestion } from "@/data/quiz";
 import type { WheelPuzzle } from "@/data/wheelBoard";
 
@@ -173,6 +174,143 @@ const proverbs = [
   { image: "/images/c/7db99e529e65.png", answer: "ابعد عن الشر وغني له" },
 ];
 
+const cars: CarItem[] = [
+  {
+    id: "s-hilux",
+    brand: "تويوتا",
+    model: "هايلكس",
+    image: "/images/c/9885ded040ad.jpg",
+    focusX: 33,
+    focusY: 41,
+    author: "EurovisionNim",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Toyota_Hilux_Rogue_2nd_facelift_2020_front.jpg",
+  },
+  {
+    id: "s-elantra",
+    brand: "هيونداي",
+    model: "إلنترا",
+    image: "/images/c/cca01e01511d.jpg",
+    focusX: 66,
+    focusY: 56,
+    author: "Mr.choppers",
+    license: "CC BY-SA 3.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Elantra_Limited_in_Quartz_White,_front_right.jpg",
+  },
+  {
+    id: "s-tahoe",
+    brand: "شفروليه",
+    model: "تاهو",
+    image: "/images/c/bcaa47bab052.jpg",
+    focusX: 53,
+    focusY: 42,
+    author: "Kevauto",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:2021_Chevrolet_Tahoe_High_Country,_front_12.24.20.jpg",
+  },
+  {
+    id: "s-lexus-es",
+    brand: "لكزس",
+    model: "ES",
+    image: "/images/c/21199e803c16.jpg",
+    focusX: 42,
+    focusY: 51,
+    author: "Kevauto",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:2019_Lexus_ES_350,_front_8.28.19.jpg",
+  },
+  {
+    id: "s-sunny",
+    brand: "نيسان",
+    model: "صني",
+    image: "/images/c/30e7c52cd3a7.jpg",
+    focusX: 69,
+    focusY: 52,
+    author: "Ethan Llamas",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Nissan_Almera_N18_1.0_VL_Turbo_Gun_Metallic.jpg",
+  },
+  {
+    id: "s-accent",
+    brand: "هيونداي",
+    model: "أكسنت",
+    image: "/images/c/a2f1d3f3f3d2.jpg",
+    focusX: 29,
+    focusY: 46,
+    author: "Captainmorlypogi1959",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Hyundai_Accent_1.6_GL_Diesel_2020_(1).jpg",
+  },
+];
+
+const geo: GeoPlace[] = [
+  {
+    id: "s-masmak",
+    place: "قصر المصمك",
+    region: "الرياض",
+    image: "/images/c/e5ed2191b48f.jpg",
+    lat: 24.6311,
+    lon: 46.7133,
+    author: "Francisco Anzola",
+    license: "CC BY 3.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Masmak_Fort_(221650667).jpeg",
+  },
+  {
+    id: "s-edge-of-the-world",
+    place: "حافة العالم",
+    region: "الرياض",
+    image: "/images/c/38f68b7cc380.jpg",
+    lat: 24.95,
+    lon: 45.99,
+    author: "S0lL0 TRAVELER",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Edge_of_the_World.jpg",
+  },
+  {
+    id: "s-king-fahd-fountain",
+    place: "نافورة الملك فهد",
+    region: "جدة",
+    image: "/images/c/99e315153a42.jpg",
+    lat: 21.5156,
+    lon: 39.145,
+    author: "Basheer Olakara",
+    license: "CC BY 2.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:King_Fahd's_Fountain_Jeddah_Fountain_(5129797428).jpg",
+  },
+  {
+    id: "s-jabal-al-lawz",
+    place: "جبل اللوز",
+    region: "تبوك",
+    image: "/images/c/e8e09b30eab0.jpg",
+    lat: 28.654,
+    lon: 35.304,
+    author: "وكالة الأنباء السعودية",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:الثلوج_تغطي_جبل_اللوز_في_تبوك_2022.jpg",
+  },
+  {
+    id: "s-wadi-lajab",
+    place: "وادي لجب",
+    region: "جازان",
+    image: "/images/c/c2d2f59e1fca.jpg",
+    lat: 17.5945,
+    lon: 42.9293,
+    author: "Saif Arash",
+    license: "CC BY 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:The_canyon_of_Wadi_Lajab,_Saudi_Arabia_IMG_1888.jpg",
+  },
+];
+
 export const STREAM_COUNTRIES: CountryItem[] = [
   {
     id: "sweden",
@@ -188,21 +326,6 @@ export const STREAM_COUNTRIES: CountryItem[] = [
   },
 ];
 
-export const STREAM_COUNTRY_FACTS: Record<string, CountryFacts> = {
-  sweden: {
-    capital: "ستوكهولم",
-    continent: "أوروبا",
-    language: "السويدية",
-    population: "حوالي 10.5 مليون",
-  },
-  greece: {
-    capital: "أثينا",
-    continent: "أوروبا",
-    language: "اليونانية",
-    population: "حوالي 10.4 مليون",
-  },
-};
-
 export const STREAM_CONTENT: Record<string, readonly unknown[]> = {
   "quiz-seerah": seerah,
   "quiz-saudi": saudi,
@@ -212,4 +335,6 @@ export const STREAM_CONTENT: Record<string, readonly unknown[]> = {
   wheel,
   draw: proverbs,
   country: STREAM_COUNTRIES,
+  car: cars,
+  geo,
 };

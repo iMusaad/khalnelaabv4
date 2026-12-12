@@ -1,11 +1,8 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import {
-  STREAM_CONTENT,
-  STREAM_COUNTRIES,
-  STREAM_COUNTRY_FACTS,
-} from "@/data/stream";
+import { COUNTRY_FACTS } from "@/data/countryFacts";
+import { STREAM_CONTENT, STREAM_COUNTRIES } from "@/data/stream";
 import { itemKey } from "@/lib/deck";
 import { getContentPool, getStreamPool } from "@/lib/contentPools";
 import type { KvStore } from "@/lib/messageStore";
@@ -57,6 +54,8 @@ const SESSION_COUNTS: Record<string, number> = {
   wheel: 1,
   draw: 4,
   country: 2,
+  car: 6,
+  geo: 5,
 };
 
 describe("stream content", () => {
@@ -105,7 +104,7 @@ describe("stream content", () => {
 
   it("has facts for every stream country", () => {
     for (const country of STREAM_COUNTRIES) {
-      expect(STREAM_COUNTRY_FACTS[country.id]).toBeDefined();
+      expect(COUNTRY_FACTS[country.id]).toBeDefined();
     }
   });
 
