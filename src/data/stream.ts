@@ -251,16 +251,16 @@ const cars: CarItem[] = [
 
 const geo: GeoPlace[] = [
   {
-    id: "s-masmak",
-    place: "قصر المصمك",
-    region: "الرياض",
-    image: "/images/c/e5ed2191b48f.jpg",
-    lat: 24.6311,
-    lon: 46.7133,
-    author: "Francisco Anzola",
-    license: "CC BY 3.0",
+    id: "s-marid-castle",
+    place: "قلعة مارد",
+    region: "دومة الجندل",
+    image: "/images/c/d9c9312a985f.jpg",
+    lat: 29.8117,
+    lon: 39.8656,
+    author: "Richard Mortel",
+    license: "CC BY 2.0",
     source:
-      "https://commons.wikimedia.org/wiki/File:Masmak_Fort_(221650667).jpeg",
+      "https://commons.wikimedia.org/wiki/File:Marid_Castle,_Dumat_al-Jandal,_Saudi_Arabia,_ca._1st_cent._CE_(2).jpg",
   },
   {
     id: "s-edge-of-the-world",
@@ -274,16 +274,16 @@ const geo: GeoPlace[] = [
     source: "https://commons.wikimedia.org/wiki/File:Edge_of_the_World.jpg",
   },
   {
-    id: "s-king-fahd-fountain",
-    place: "نافورة الملك فهد",
-    region: "جدة",
-    image: "/images/c/99e315153a42.jpg",
-    lat: 21.5156,
-    lon: 39.145,
-    author: "Basheer Olakara",
+    id: "s-tayma-old-town",
+    place: "بلدة تيماء القديمة",
+    region: "تيماء",
+    image: "/images/c/f34fc8a51a41.jpg",
+    lat: 27.63,
+    lon: 38.55,
+    author: "Richard Mortel",
     license: "CC BY 2.0",
     source:
-      "https://commons.wikimedia.org/wiki/File:King_Fahd's_Fountain_Jeddah_Fountain_(5129797428).jpg",
+      "https://commons.wikimedia.org/wiki/File:Old_town_of_Tayma_2020.jpg",
   },
   {
     id: "s-jabal-al-lawz",
