@@ -176,6 +176,30 @@ export async function deleteReferral(store: KvStore, code: string) {
   await store.delete(`${PREFIX}${referral.code}`);
 }
 
+export async function updateReferralTerms(
+  store: KvStore,
+  code: string,
+  { discount, commission }: { discount: number; commission: number },
+) {
+  const referral = await getReferral(store, code);
+
+  if (!referral) {
+    return null;
+  }
+
+  referral.discount = Math.min(
+    Math.max(0, Math.floor(discount)),
+    maxDiscount(),
+  );
+  referral.commission = Math.min(
+    Math.max(0, Math.floor(commission)),
+    PRICING.basePrice,
+  );
+  await saveReferral(store, referral);
+
+  return referral;
+}
+
 export async function markReferralPaid(store: KvStore, code: string) {
   const referral = await getReferral(store, code);
 

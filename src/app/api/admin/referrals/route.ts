@@ -6,6 +6,7 @@ import {
   deleteReferral,
   listReferrals,
   markReferralPaid,
+  updateReferralTerms,
 } from "@/lib/referral";
 
 export const dynamic = "force-dynamic";
@@ -53,6 +54,17 @@ export async function POST(request: NextRequest) {
 
     if (!created) {
       error = "الكود أو الكلمة العربية غير صالحة أو مستخدمة";
+    }
+  }
+
+  if (body?.action === "update") {
+    const updated = await updateReferralTerms(store, code, {
+      discount: wholeNumber(body.discount),
+      commission: wholeNumber(body.commission),
+    });
+
+    if (!updated) {
+      error = "ما لقينا الكود";
     }
   }
 
