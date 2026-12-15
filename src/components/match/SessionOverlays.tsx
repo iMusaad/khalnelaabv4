@@ -167,8 +167,8 @@ export function WinnerOverlay({
         <div className="mx-auto mt-5 max-w-md rounded-3xl bg-[#ffc23d] p-5 text-center text-[#241339] shadow-[0_6px_0_#c7870f]">
           <p className="text-xl font-black leading-snug">عجبتكم؟</p>
           <p className="mt-2 text-base font-bold leading-7">
-            إذا اشتريتوها تاخذون {LOCKED_CARD_COUNT} ألعاب زيادة الحين، وأي لعبة
-            جديدة تنزل توصلكم مجاناً
+            إذا اشتريتوها تاخذون {getGamesLabel(LOCKED_CARD_COUNT)} زيادة الحين،
+            وأي لعبة جديدة تنزل توصلكم مجاناً
           </p>
           <Link
             href="/buy"

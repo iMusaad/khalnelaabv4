@@ -12,6 +12,7 @@ import {
 import { posterThumb } from "@/lib/poster";
 import { getCurrentPrice } from "@/lib/pricing";
 import { isFreeGame } from "@/lib/trial";
+import { getGamesLabel } from "@/lib/matchLabels";
 
 const PLAY_HREF = "/match?mode=session";
 
@@ -127,7 +128,7 @@ export default function TryPage({
 
             <section className="mt-8">
               <h2 className="text-center text-xl font-black">
-                وإذا عجبتكم، {LOCKED_CARD_COUNT} ألعاب زيادة
+                وإذا عجبتكم، {getGamesLabel(LOCKED_CARD_COUNT)} زيادة
               </h2>
               <ul className="mt-3 grid grid-cols-4 gap-2 opacity-80">
                 {PAID_LIST.map((game) => (

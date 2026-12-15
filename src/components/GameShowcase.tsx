@@ -9,6 +9,7 @@ import {
 import { GAME_GROUPS, gameGroupOf } from "@/data/gameGroups";
 import { posterThumb } from "@/lib/poster";
 import { isFreeGame } from "@/lib/trial";
+import { getGamesLabel } from "@/lib/matchLabels";
 
 const FREE_LIST = PLAYABLE_CARDS.filter((card) =>
   isFreeGame(card.id, card.category),
@@ -111,7 +112,7 @@ export default function GameShowcase({ owned = false }: { owned?: boolean }) {
       </ul>
 
       <h2 className="mt-8 text-center text-xl font-black">
-        و{LOCKED_CARD_COUNT} ألعاب زيادة بعد الشراء
+        و{getGamesLabel(LOCKED_CARD_COUNT)} زيادة بعد الشراء
       </h2>
       <ul className="mx-auto mt-3 grid max-w-3xl grid-cols-5 gap-2 sm:grid-cols-10">
         {PAID_LIST.map((game) => (
