@@ -192,7 +192,7 @@ export default function BuyForm({
                   <span className="font-black text-white">
                     {referral.discount}
                   </span>{" "}
-                  <RiyalSign /> على كل كود
+                  <RiyalSign />
                 </>
               )}
             </p>

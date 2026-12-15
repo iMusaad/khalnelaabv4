@@ -20,6 +20,7 @@ import {
 import { QUIZ_LABELS } from "@/data/quizCards";
 import { trackEvent } from "@/lib/analytics";
 import { getDefaultRounds } from "@/lib/matchQueue";
+import { getGamesLabel } from "@/lib/matchLabels";
 
 type SetupGameId =
   | "word"
@@ -556,7 +557,7 @@ export default function SetupGame({
                     }}
                     className="mt-3 w-full text-center text-sm font-black text-[#ffc23d] hover:underline"
                   >
-                    افتحوا {lockedCards.length} ألعاب زيادة
+                    افتحوا {getGamesLabel(lockedCards.length)} زيادة
                   </button>
                 </>,
               )}
