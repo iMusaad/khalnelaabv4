@@ -7,6 +7,93 @@ import type { Referral } from "@/lib/referral";
 const inputClass =
   "h-11 w-full rounded-xl bg-[#15102b] px-3 text-base font-bold text-white outline-none ring-1 ring-white/10 placeholder:text-white/30 focus:ring-2 focus:ring-[#ffc23d]";
 
+function EditTerms({
+  item,
+  loading,
+  onSave,
+}: {
+  item: Referral;
+  loading: boolean;
+  onSave: (discount: number, commission: number) => Promise<boolean>;
+}) {
+  const [open, setOpen] = useState(false);
+  const [discount, setDiscount] = useState(String(item.discount));
+  const [commission, setCommission] = useState(String(item.commission));
+
+  if (!open) {
+    return (
+      <button
+        type="button"
+        disabled={loading}
+        onClick={() => {
+          setDiscount(String(item.discount));
+          setCommission(String(item.commission));
+          setOpen(true);
+        }}
+        className="btn-secondary px-3 py-2 text-sm"
+      >
+        عدّل الخصم والعمولة
+      </button>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={async (event) => {
+        event.preventDefault();
+
+        if (await onSave(Number(discount), Number(commission))) {
+          setOpen(false);
+        }
+      }}
+      className="grid w-full grid-cols-2 gap-2 rounded-xl bg-[#15102b] p-3"
+    >
+      <label className="block">
+        <span className="mb-1 block text-xs font-black text-white/70">
+          الخصم (ريال)
+        </span>
+        <input
+          type="number"
+          min={0}
+          value={discount}
+          onChange={(event) => setDiscount(event.target.value)}
+          dir="ltr"
+          className={`${inputClass} text-center`}
+        />
+      </label>
+
+      <label className="block">
+        <span className="mb-1 block text-xs font-black text-white/70">
+          العمولة (ريال)
+        </span>
+        <input
+          type="number"
+          min={0}
+          value={commission}
+          onChange={(event) => setCommission(event.target.value)}
+          dir="ltr"
+          className={`${inputClass} text-center`}
+        />
+      </label>
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="btn-primary py-2 text-sm"
+      >
+        احفظ
+      </button>
+      <button
+        type="button"
+        onClick={() => setOpen(false)}
+        className="btn-secondary py-2 text-sm"
+      >
+        إلغاء
+      </button>
+    </form>
+  );
+}
+
 export default function AdminReferrals({ password }: { password: string }) {
   const [referrals, setReferrals] = useState<Referral[] | null>(null);
   const [code, setCode] = useState("");
@@ -229,6 +316,19 @@ export default function AdminReferrals({ password }: { password: string }) {
 
                   <div className="flex flex-wrap items-center gap-2">
                     <CopyButton text={link} label="انسخ رابط المسوّق" />
+
+                    <EditTerms
+                      item={item}
+                      loading={loading}
+                      onSave={(nextDiscount, nextCommission) =>
+                        send({
+                          action: "update",
+                          code: item.code,
+                          discount: nextDiscount,
+                          commission: nextCommission,
+                        })
+                      }
+                    />
 
                     {due > 0 && (
                       <button

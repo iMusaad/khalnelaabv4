@@ -11,6 +11,7 @@ import {
   normalizeRefAlias,
   normalizeRefCode,
   recordReferralSale,
+  updateReferralTerms,
 } from "@/lib/referral";
 
 function memoryStore(): KvStore {
@@ -102,6 +103,50 @@ describe("referral codes", () => {
     await markReferralPaid(store, "SAAD");
 
     expect((await getReferral(store, "SAAD"))?.paid).toBe(20);
+  });
+});
+
+describe("editing a referral", () => {
+  it("changes the discount and commission and keeps the sales", async () => {
+    const store = memoryStore();
+    await createReferral(store, {
+      code: "3ASL",
+      name: "عسل",
+      alias: "عسل",
+      discount: 5,
+      commission: 10,
+    });
+    await recordReferralSale(store, "pay_edit_1", "3ASL");
+
+    const updated = await updateReferralTerms(store, "3asl", {
+      discount: 10,
+      commission: 12,
+    });
+
+    expect(updated?.discount).toBe(10);
+    expect(updated?.commission).toBe(12);
+    expect(updated?.sales).toBe(1);
+    expect((await getReferral(store, "عسل"))?.discount).toBe(10);
+  });
+
+  it("keeps the discount below the price and ignores unknown codes", async () => {
+    const store = memoryStore();
+    await createReferral(store, {
+      code: "SAAD",
+      name: "",
+      discount: 0,
+      commission: 0,
+    });
+
+    const updated = await updateReferralTerms(store, "SAAD", {
+      discount: 1000,
+      commission: 0,
+    });
+
+    expect(updated?.discount).toBe(price - 1);
+    expect(
+      await updateReferralTerms(store, "NOPE", { discount: 1, commission: 1 }),
+    ).toBeNull();
   });
 });
 
