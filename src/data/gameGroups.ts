@@ -5,7 +5,6 @@ export const GUESS_GROUP: readonly string[] = [
   "club",
   "country",
   "focus",
-  "letters",
 ];
 
 export type GameGroupKey = "quiz" | "zoom" | "guess" | "words";
