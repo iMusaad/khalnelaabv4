@@ -9,7 +9,7 @@ export const quizCategoryMeta: Record<
   saudi: { title: "السعودية" },
   football: { title: "كرة القدم" },
   geography: { title: "جغرافيا" },
-  dialects: { title: "لهجات", hidden: true },
+  dialects: { title: "لهجات" },
   friends: { title: "فرندز", hidden: true },
 };
 

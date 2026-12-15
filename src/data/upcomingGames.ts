@@ -20,13 +20,6 @@ export type UpcomingGame = {
 
 export const UPCOMING_GAMES: UpcomingGame[] = [
   {
-    id: "letters",
-    group: "games",
-    name: "خلية الحروف",
-    image: "/images/posters/Lettersgame.png",
-    content: ["مخفية حالياً"],
-  },
-  {
     id: "focus",
     group: "games",
     name: "ركز يانايم",
@@ -47,15 +40,6 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
     name: "عينك عالبوستر",
     image: "/images/posters/Postergame.png",
     content: [],
-  },
-  {
-    id: "quiz-dialects",
-    release: "15 ديسمبر",
-    group: "quiz",
-    name: "أسئلة لهجات",
-    image: "/images/posters/Quiz-dialects.png",
-    content: ["مخفية حالياً"],
-    href: "/match?game=quiz&category=dialects",
   },
   {
     id: "quiz-friends",
