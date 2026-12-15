@@ -49,6 +49,12 @@ export const ALL_HOME_GAMES: HomeGame[] = [
     text: "صورة لمكان بالسعودية، حطوا الدبوس على الخريطة",
   },
   {
+    id: "letters",
+    image: "/images/posters/Lettersgame.png",
+    title: "خلية الحروف",
+    text: "جاوبوا صح ووصلوا طريقكم في الخلية",
+  },
+  {
     id: "categories",
     image: "/images/posters/Categoriesgame-2.png",
     title: "إنسان حيوان نبات",
