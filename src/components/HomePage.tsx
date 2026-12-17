@@ -7,14 +7,13 @@ import GameShowcase from "@/components/GameShowcase";
 import PixelHero from "@/components/PixelHero";
 import RiyalSign from "@/components/RiyalSign";
 import { GAME_COUNT } from "@/data/quizCards";
-import { RELEASE_NEWS } from "@/data/releaseNews";
+import { RELEASE_NEWS, showReleaseNews } from "@/data/releaseNews";
 import { getGamesLabel } from "@/lib/matchLabels";
 import SiteFooter from "@/components/SiteFooter";
 import { HOME_GAMES } from "@/data/homeGames";
 import { posterThumb } from "@/lib/poster";
 import TikTokLink from "@/components/TikTokLink";
 import { getCurrentPrice } from "@/lib/pricing";
-import { riyadhDate } from "@/lib/sessionStats";
 import {
   ACTIVE_SEASON,
   isSeason,
@@ -33,9 +32,6 @@ function ReleaseNews({ className }: { className: string }) {
       <p>
         <span className="block text-xs text-[#ffc23d]">نزلت جديد</span>
         <span className="block text-base text-white">لعبتين جدد</span>
-        <span className="block text-sm text-white/60">
-          {RELEASE_NEWS.fresh}
-        </span>
       </p>
       <p>
         <span className="block text-xs text-[#ffc23d]">
@@ -65,7 +61,7 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
 
   const theme = SEASON_THEMES[season];
 
-  const showNews = riyadhDate() < RELEASE_NEWS.until;
+  const showNews = showReleaseNews();
 
   useEffect(() => {
     router.prefetch("/match?mode=session");

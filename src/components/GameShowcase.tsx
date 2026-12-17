@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import LockIcon from "@/components/LockIcon";
+import NewBadge from "@/components/NewBadge";
 import {
   LOCKED_CARD_COUNT,
   PLAYABLE_CARDS,
@@ -44,8 +45,9 @@ function Poster({
       <Link
         href={gameHref(game)}
         prefetch={false}
-        className="block transition-transform active:scale-95 [@media(hover:hover)]:hover:-translate-y-1"
+        className="relative block transition-transform active:scale-95 [@media(hover:hover)]:hover:-translate-y-1"
       >
+        <NewBadge cardKey={game.key} />
         <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#221a3f]">
           <Image
             src={posterThumb(game.image)}
@@ -116,7 +118,8 @@ export default function GameShowcase({ owned = false }: { owned?: boolean }) {
       </h2>
       <ul className="mx-auto mt-3 grid max-w-3xl grid-cols-5 gap-2 sm:grid-cols-10">
         {PAID_LIST.map((game) => (
-          <li key={game.key}>
+          <li key={game.key} className="relative">
+            <NewBadge cardKey={game.key} small />
             <Link
               href="/buy"
               prefetch={false}

@@ -13,8 +13,8 @@ import { posterThumb } from "@/lib/poster";
 import { getCurrentPrice } from "@/lib/pricing";
 import { isFreeGame } from "@/lib/trial";
 import { getGamesLabel } from "@/lib/matchLabels";
-import { RELEASE_NEWS } from "@/data/releaseNews";
-import { riyadhDate } from "@/lib/sessionStats";
+import NewBadge from "@/components/NewBadge";
+import { RELEASE_NEWS, showReleaseNews } from "@/data/releaseNews";
 
 const PLAY_HREF = "/match?mode=session";
 
@@ -39,8 +39,9 @@ function Poster({ game }: { game: PlayableCard }) {
       <Link
         href={gameHref(game)}
         prefetch={false}
-        className="block transition-transform active:scale-95"
+        className="relative block transition-transform active:scale-95"
       >
+        <NewBadge cardKey={game.key} />
         <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#221a3f]">
           <Image
             src={posterThumb(game.image)}
@@ -107,14 +108,11 @@ export default function TryPage({
           ))}
         </ul>
 
-        {riyadhDate() < RELEASE_NEWS.until && (
+        {showReleaseNews() && (
           <div className="mt-5 grid grid-cols-2 gap-2 text-center font-black">
             <p className="rounded-2xl bg-[#221a3f] px-3 py-2.5 shadow-[0_3px_0_#140f29]">
               <span className="block text-xs text-[#ffc23d]">نزلت جديد</span>
               <span className="block text-base">لعبتين جدد</span>
-              <span className="block text-xs text-white/60">
-                {RELEASE_NEWS.fresh}
-              </span>
             </p>
             <p className="rounded-2xl bg-[#221a3f] px-3 py-2.5 shadow-[0_3px_0_#140f29]">
               <span className="block text-xs text-[#ffc23d]">
@@ -123,7 +121,6 @@ export default function TryPage({
               <span className="block text-base">
                 {getGamesLabel(RELEASE_NEWS.nextCount)} جاية
               </span>
-              <span className="block text-xs text-white/60">توصلكم مجاناً</span>
             </p>
           </div>
         )}
@@ -155,7 +152,8 @@ export default function TryPage({
               </h2>
               <ul className="mt-3 grid grid-cols-4 gap-2 opacity-80">
                 {PAID_LIST.map((game) => (
-                  <li key={game.key}>
+                  <li key={game.key} className="relative">
+                    <NewBadge cardKey={game.key} small />
                     <Link
                       href="/buy"
                       prefetch={false}
