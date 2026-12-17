@@ -30,8 +30,8 @@ function ReleaseNews({ className }: { className: string }) {
       className={`pixel-corners bg-[#221a3f] px-4 py-2.5 text-center font-black leading-6 ${className}`}
     >
       <p>
-        <span className="block text-xs text-[#ffc23d]">نزلت جديد</span>
-        <span className="block text-base text-white">لعبتين جدد</span>
+        <span className="block text-xs text-[#ffc23d]">جديد</span>
+        <span className="block text-base text-white">نزلت لعبتين جدد</span>
       </p>
       <p>
         <span className="block text-xs text-[#ffc23d]">
