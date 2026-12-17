@@ -7,6 +7,8 @@ import GameShowcase from "@/components/GameShowcase";
 import PixelHero from "@/components/PixelHero";
 import RiyalSign from "@/components/RiyalSign";
 import { GAME_COUNT } from "@/data/quizCards";
+import { RELEASE_NEWS } from "@/data/releaseNews";
+import { getGamesLabel } from "@/lib/matchLabels";
 import SiteFooter from "@/components/SiteFooter";
 import { HOME_GAMES } from "@/data/homeGames";
 import { posterThumb } from "@/lib/poster";
@@ -23,17 +25,27 @@ import {
 const PIXEL_CLIP =
   "polygon(12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px), 0 12px, 6px 12px, 6px 6px, 12px 6px)";
 
-const NEXT_RELEASE = "2026-12-15";
-
-function ComingSoon({ className }: { className: string }) {
+function ReleaseNews({ className }: { className: string }) {
   return (
-    <p
+    <div
       className={`pixel-corners bg-[#221a3f] px-4 py-2.5 text-center font-black leading-6 ${className}`}
     >
-      <span className="block text-xs text-[#ffc23d]">قريبًا</span>
-      <span className="block text-base text-white">لعبتين جدد</span>
-      <span className="block text-sm text-white/60">15 ديسمبر</span>
-    </p>
+      <p>
+        <span className="block text-xs text-[#ffc23d]">نزلت جديد</span>
+        <span className="block text-base text-white">لعبتين جدد</span>
+        <span className="block text-sm text-white/60">
+          {RELEASE_NEWS.fresh}
+        </span>
+      </p>
+      <p>
+        <span className="block text-xs text-[#ffc23d]">
+          {RELEASE_NEWS.next}
+        </span>
+        <span className="block text-base text-white">
+          {getGamesLabel(RELEASE_NEWS.nextCount)} جاية
+        </span>
+      </p>
+    </div>
   );
 }
 
@@ -53,7 +65,7 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
 
   const theme = SEASON_THEMES[season];
 
-  const showComingSoon = riyadhDate() < NEXT_RELEASE;
+  const showNews = riyadhDate() < RELEASE_NEWS.until;
 
   useEffect(() => {
     router.prefetch("/match?mode=session");
@@ -96,8 +108,8 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
       </PixelHero>
 
       <div className="relative mx-auto mt-5 flex w-full max-w-[1100px] flex-1 flex-col px-4">
-        {showComingSoon && (
-          <ComingSoon className="absolute right-4 top-3 hidden w-[150px] min-[900px]:block" />
+        {showNews && (
+          <ReleaseNews className="absolute right-4 top-3 hidden w-[160px] min-[900px]:block [&>p+p]:mt-2 [&>p+p]:border-t [&>p+p]:border-white/10 [&>p+p]:pt-2" />
         )}
 
         <Link
@@ -122,8 +134,8 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
           </span>
         </Link>
 
-        {showComingSoon && (
-          <ComingSoon className="mx-auto mt-4 flex w-fit items-baseline gap-2 px-5 min-[900px]:hidden [&>span]:inline" />
+        {showNews && (
+          <ReleaseNews className="mx-auto mt-4 flex w-fit gap-4 px-5 min-[900px]:hidden [&>p+p]:border-r [&>p+p]:border-white/10 [&>p+p]:pr-4 [&_span]:leading-5" />
         )}
 
         <div className="mt-8">

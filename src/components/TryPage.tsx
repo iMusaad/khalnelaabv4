@@ -13,6 +13,8 @@ import { posterThumb } from "@/lib/poster";
 import { getCurrentPrice } from "@/lib/pricing";
 import { isFreeGame } from "@/lib/trial";
 import { getGamesLabel } from "@/lib/matchLabels";
+import { RELEASE_NEWS } from "@/data/releaseNews";
+import { riyadhDate } from "@/lib/sessionStats";
 
 const PLAY_HREF = "/match?mode=session";
 
@@ -104,6 +106,27 @@ export default function TryPage({
             </li>
           ))}
         </ul>
+
+        {riyadhDate() < RELEASE_NEWS.until && (
+          <div className="mt-5 grid grid-cols-2 gap-2 text-center font-black">
+            <p className="rounded-2xl bg-[#221a3f] px-3 py-2.5 shadow-[0_3px_0_#140f29]">
+              <span className="block text-xs text-[#ffc23d]">نزلت جديد</span>
+              <span className="block text-base">لعبتين جدد</span>
+              <span className="block text-xs text-white/60">
+                {RELEASE_NEWS.fresh}
+              </span>
+            </p>
+            <p className="rounded-2xl bg-[#221a3f] px-3 py-2.5 shadow-[0_3px_0_#140f29]">
+              <span className="block text-xs text-[#ffc23d]">
+                {RELEASE_NEWS.next}
+              </span>
+              <span className="block text-base">
+                {getGamesLabel(RELEASE_NEWS.nextCount)} جاية
+              </span>
+              <span className="block text-xs text-white/60">توصلكم مجاناً</span>
+            </p>
+          </div>
+        )}
 
         {owned ? (
           <section className="mt-8">
