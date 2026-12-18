@@ -760,6 +760,10 @@ export default function MatchPage() {
           <WordGame
             key={index}
             {...commonGameProps}
+            gameRoundIndex={
+              queue.slice(0, index).filter((round) => round.game === "word")
+                .length
+            }
             trial={trial}
             side1Score={side1Score}
             side2Score={side2Score}
