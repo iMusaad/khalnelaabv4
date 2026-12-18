@@ -1,10 +1,10 @@
 "use client";
 
-import { CHECKOUT_EVENT } from "@/components/TryPrompt";
 import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 
+import InAppNotice from "@/components/InAppNotice";
 import RiyalSign from "@/components/RiyalSign";
 import { trackEvent } from "@/lib/analytics";
 import { MAX_CODES } from "@/lib/pricing";
@@ -58,13 +58,7 @@ export default function BuyForm({
     trackEvent("view_item", { currency: "SAR", value: amount / 100 });
   }, [amount]);
 
-  function markEngaged() {
-    window.dispatchEvent(new Event(CHECKOUT_EVENT));
-  }
-
   function trackCheckout() {
-    markEngaged();
-
     if (checkoutTracked.current) {
       return;
     }
@@ -177,6 +171,8 @@ export default function BuyForm({
 
   return (
     <section className="rounded-3xl bg-[#221a3f] p-4 shadow-[0_6px_0_#140f29] sm:p-5">
+      {applePay && <InAppNotice />}
+
       <QtyPicker qty={qty} setQty={setQty} />
 
       {(qty > 1 || (referral?.discount ?? 0) > 0) && (
@@ -284,11 +280,7 @@ export default function BuyForm({
                 لحظة...
               </p>
             )}
-            <div
-              onPointerDown={markEngaged}
-              onFocusCapture={markEngaged}
-              className="rounded-3xl bg-white px-4 pb-3 pt-4 shadow-[0_6px_0_#130e28] sm:px-6"
-            >
+            <div className="rounded-3xl bg-white px-4 pb-3 pt-4 shadow-[0_6px_0_#130e28] sm:px-6">
               <div
                 key={`${referral?.code ?? "none"}-${qty}`}
                 className="mysr-form"

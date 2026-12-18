@@ -1,5 +1,3 @@
-import { hasLicense } from "@/lib/paidAccess";
-import TryPrompt from "@/components/TryPrompt";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { getMessageStore } from "@/lib/messageStore";
@@ -51,6 +49,10 @@ export default async function BuyPage({
   const referral = store
     ? await getReferral(store, ref ?? (await cookies()).get(REF_COOKIE)?.value)
     : null;
+  const shownPrice =
+    referral && referral.discount > 0
+      ? Math.max(1, price - referral.discount)
+      : price;
 
   return (
     <main className="relative min-h-[100dvh] overflow-x-clip text-white">
@@ -88,11 +90,23 @@ export default async function BuyPage({
 
         <p className="mt-1 flex items-center justify-center gap-3" dir="rtl">
           <span className="text-6xl font-black leading-none sm:text-7xl">
-            {price}
+            {shownPrice}
           </span>
 
           <RiyalSign className="text-4xl sm:text-5xl" />
+
+          {shownPrice < price && (
+            <span className="self-end pb-1 text-2xl font-black text-[#241339]/55 line-through decoration-[#ff5d6c] decoration-[3px] sm:text-3xl">
+              {price}
+            </span>
+          )}
         </p>
+
+        {referral && shownPrice < price && (
+          <p className="mx-auto mt-2 w-fit rounded-lg bg-[#ffc23d] px-3 py-1 text-sm font-black text-[#241339]">
+            خصم {price - shownPrice} بكود <span dir="ltr">{referral.code}</span>
+          </p>
+        )}
 
         {isOnSale() && (
           <p className="mx-auto mt-2 w-fit rounded-lg bg-[#241339] px-3 py-1 text-sm font-black text-[#ffc23d]">
@@ -139,7 +153,6 @@ export default async function BuyPage({
             next={safeNextPath(next)}
           />
         </div>
-        {!(await hasLicense()) && <TryPrompt />}
 
         <section className="mt-8 md:col-start-2">
           <h2 className="text-center text-base font-black text-white/80">
