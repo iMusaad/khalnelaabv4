@@ -4,7 +4,9 @@ import { claimDevice } from "@/lib/devices";
 import { sendLicenseEmail } from "@/lib/email";
 import { LICENSE_COOKIE, LICENSE_COOKIE_OPTIONS } from "@/lib/licenseCookie";
 import { PURCHASE_COOKIE } from "@/lib/purchaseEvent";
-import { isValidPaymentId } from "@/lib/payment";
+import { getMessageStore } from "@/lib/messageStore";
+import { fetchMoyasarPayment, isValidPaymentId } from "@/lib/payment";
+import { recordPaymentFailure } from "@/lib/paymentFailure";
 import {
   canConfirmPayments,
   displayCodeForPayment,
@@ -32,7 +34,18 @@ export async function GET(request: NextRequest) {
     return redirectTo(request, "/buy?error=config");
   }
 
-  if (!isValidPaymentId(paymentId) || (status && status !== "paid")) {
+  if (!isValidPaymentId(paymentId)) {
+    return redirectTo(request, failedPath);
+  }
+
+  if (status && status !== "paid") {
+    const store = await getMessageStore();
+    const failed = store ? await fetchMoyasarPayment(paymentId) : null;
+
+    if (store && failed) {
+      await recordPaymentFailure(store, failed).catch(() => {});
+    }
+
     return redirectTo(request, failedPath);
   }
 

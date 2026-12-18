@@ -9,6 +9,7 @@ import {
 } from "@/lib/payment";
 import { recordReferralSale } from "@/lib/referral";
 import { recordSale } from "@/lib/money";
+import { recordPaymentFailure } from "@/lib/paymentFailure";
 import { savePayment, webhookSecretMatches } from "@/lib/paymentStore";
 import { displayCodeForPayment, giftCodesForPayment } from "@/lib/purchase";
 import { getSiteOrigin } from "@/lib/siteUrl";
@@ -28,12 +29,15 @@ export async function POST(request: NextRequest) {
     body = JSON.parse(raw);
   } catch {}
 
+  const isFailedEvent =
+    body?.type === "payment_failed" && typeof body.data?.id === "string";
+
   const isPaymentEvent =
     body?.type === "payment_paid" && typeof body.data?.id === "string";
 
   const isVerification = body?.type === "webhook_verification";
 
-  if (!isPaymentEvent && !isVerification) {
+  if (!isPaymentEvent && !isVerification && !isFailedEvent) {
     return NextResponse.json({ ok: true });
   }
 
@@ -70,6 +74,11 @@ export async function POST(request: NextRequest) {
 
   if (!store) {
     return NextResponse.json({ ok: false }, { status: 503 });
+  }
+
+  if (isFailedEvent) {
+    await recordPaymentFailure(store, payment).catch(() => {});
+    return NextResponse.json({ ok: true });
   }
 
   if (!(await isPaidPurchaseWithReferral(payment, store))) {

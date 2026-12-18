@@ -58,14 +58,19 @@ export default function BuyForm({
     trackEvent("view_item", { currency: "SAR", value: amount / 100 });
   }, [amount]);
 
+  function markEngaged() {
+    window.dispatchEvent(new Event(CHECKOUT_EVENT));
+  }
+
   function trackCheckout() {
+    markEngaged();
+
     if (checkoutTracked.current) {
       return;
     }
 
     checkoutTracked.current = true;
     trackFunnel("checkout", true);
-    window.dispatchEvent(new Event(CHECKOUT_EVENT));
     trackEvent("begin_checkout", {
       currency: "SAR",
       value: finalAmount / 100,
@@ -112,6 +117,12 @@ export default function BuyForm({
     setRefStatus("invalid");
   }
 
+  const onPay = useRef(trackCheckout);
+
+  useEffect(() => {
+    onPay.current = trackCheckout;
+  });
+
   useEffect(() => {
     if (!scriptReady || !window.Moyasar) {
       return;
@@ -140,6 +151,10 @@ export default function BuyForm({
           }
         : {}),
       language: "ar",
+      on_initiating: async () => {
+        onPay.current();
+        return true;
+      },
       metadata: {
         ...(referral ? { ref: referral.code } : {}),
         ...(qty > 1 ? { qty: String(qty) } : {}),
@@ -270,8 +285,8 @@ export default function BuyForm({
               </p>
             )}
             <div
-              onPointerDown={trackCheckout}
-              onFocusCapture={trackCheckout}
+              onPointerDown={markEngaged}
+              onFocusCapture={markEngaged}
               className="rounded-3xl bg-white px-4 pb-3 pt-4 shadow-[0_6px_0_#130e28] sm:px-6"
             >
               <div
