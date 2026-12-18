@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { grantAccess } from "@/lib/access";
 import { claimDevice } from "@/lib/devices";
-import { sendLicenseEmail } from "@/lib/email";
+import { isValidEmail, sendLicenseEmail } from "@/lib/email";
+import { linkPaymentToEmail } from "@/lib/emailIndex";
 import { LICENSE_COOKIE, LICENSE_COOKIE_OPTIONS } from "@/lib/licenseCookie";
 import { PURCHASE_COOKIE } from "@/lib/purchaseEvent";
 import { getMessageStore } from "@/lib/messageStore";
@@ -75,6 +76,17 @@ export async function GET(request: NextRequest) {
   }
 
   const email = payment.metadata?.email;
+  const store = await getMessageStore();
+
+  if (email && isValidEmail(email) && store && !restore) {
+    await linkPaymentToEmail(
+      store,
+      email,
+      payment.id,
+      process.env.LICENSE_SECRET,
+    ).catch(() => {});
+  }
+
   const displayCode = await displayCodeForPayment(payment.id);
 
   if (email && displayCode && !restore && !process.env.MOYASAR_WEBHOOK_SECRET) {

@@ -4,9 +4,11 @@ import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 
+import CheckoutEmail from "@/components/CheckoutEmail";
 import InAppNotice from "@/components/InAppNotice";
 import RiyalSign from "@/components/RiyalSign";
 import { trackEvent } from "@/lib/analytics";
+import { isValidEmail } from "@/lib/email";
 import { MAX_CODES } from "@/lib/pricing";
 import { SOURCE_COOKIE } from "@/lib/attribution";
 import { readCookie, trackFunnel } from "@/lib/track";
@@ -48,6 +50,8 @@ export default function BuyForm({
   );
 
   const [qty, setQty] = useState(1);
+  const [email, setEmail] = useState("");
+  const [emailInvalid, setEmailInvalid] = useState(false);
 
   const unitAmount = Math.max(100, amount - (referral?.discount ?? 0) * 100);
 
@@ -111,10 +115,31 @@ export default function BuyForm({
     setRefStatus("invalid");
   }
 
-  const onPay = useRef(trackCheckout);
+  const source = useRef<string | null>(null);
+
+  const metadata = {
+    ...(referral ? { ref: referral.code } : {}),
+    ...(qty > 1 ? { qty: String(qty) } : {}),
+    ...(source.current ? { src: source.current } : {}),
+  };
+
+  function startPayment() {
+    const cleaned = email.trim().toLowerCase();
+
+    if (cleaned && !isValidEmail(cleaned)) {
+      setEmailInvalid(true);
+      return false;
+    }
+
+    trackCheckout();
+
+    return cleaned ? { metadata: { ...metadata, email: cleaned } } : true;
+  }
+
+  const onPay = useRef(startPayment);
 
   useEffect(() => {
-    onPay.current = trackCheckout;
+    onPay.current = startPayment;
   });
 
   useEffect(() => {
@@ -123,7 +148,7 @@ export default function BuyForm({
     }
 
     const origin = window.location.origin;
-    const source = readCookie(SOURCE_COOKIE);
+    source.current = readCookie(SOURCE_COOKIE);
 
     window.Moyasar.init({
       element: ".mysr-form",
@@ -145,14 +170,11 @@ export default function BuyForm({
           }
         : {}),
       language: "ar",
-      on_initiating: async () => {
-        onPay.current();
-        return true;
-      },
+      on_initiating: async () => onPay.current(),
       metadata: {
         ...(referral ? { ref: referral.code } : {}),
         ...(qty > 1 ? { qty: String(qty) } : {}),
-        ...(source ? { src: source } : {}),
+        ...(source.current ? { src: source.current } : {}),
       },
     });
   }, [scriptReady, finalAmount, qty, publishableKey, applePay, referral]);
@@ -275,6 +297,15 @@ export default function BuyForm({
           </p>
         ) : (
           <>
+            <CheckoutEmail
+              value={email}
+              onChange={(value) => {
+                setEmail(value);
+                setEmailInvalid(false);
+              }}
+              invalid={emailInvalid}
+            />
+
             {!scriptReady && (
               <p className="text-center text-sm font-bold text-white/60">
                 لحظة...
