@@ -69,7 +69,6 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
   },
   {
     id: "charades",
-    release: "15 ديسمبر",
     group: "games",
     name: "ولا كلمة",
     image: "/images/posters/Charadesgame.png",
@@ -82,9 +81,9 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
   {
     id: "supermarket",
     group: "games",
-    name: "سوبرماركت",
-    content: ["مخططة، ما بديناها"],
-    planned: true,
+    name: "سوبر ماركت",
+    image: "/images/posters/Supermarketgame.png",
+    content: ["مخفية حالياً"],
   },
 ];
 

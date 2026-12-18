@@ -15,7 +15,8 @@ export type GameType =
   | "zoom"
   | "focus"
   | "letters"
-  | "geo";
+  | "geo"
+  | "supermarket";
 
 export type Round = {
   game: GameType;
@@ -37,6 +38,7 @@ export const VALID_GAMES: GameType[] = [
   "focus",
   "letters",
   "geo",
+  "supermarket",
 ];
 
 export const DEFAULT_ROUNDS: Record<GameType, number> = {
@@ -54,6 +56,7 @@ export const DEFAULT_ROUNDS: Record<GameType, number> = {
   focus: 1,
   letters: 1,
   geo: 1,
+  supermarket: 1,
 };
 
 export function isGameType(value: string | null): value is GameType {

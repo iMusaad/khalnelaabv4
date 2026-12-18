@@ -65,6 +65,7 @@ const GAME_LOADERS = {
   focus: () => import("@/components/match/FocusGame"),
   letters: () => import("@/components/match/LettersGame"),
   geo: () => import("@/components/match/GeoGame"),
+  supermarket: () => import("@/components/match/SupermarketGame"),
 };
 
 function GameLoading() {
@@ -141,6 +142,11 @@ const LettersGame = dynamic(GAME_LOADERS.letters, {
 });
 
 const GeoGame = dynamic(GAME_LOADERS.geo, {
+  ssr: false,
+  loading: GameLoading,
+});
+
+const SupermarketGame = dynamic(GAME_LOADERS.supermarket, {
   ssr: false,
   loading: GameLoading,
 });
@@ -833,6 +839,19 @@ export default function MatchPage() {
 
       case "geo":
         return <GeoGame key={index} {...commonGameProps} trial={trial} />;
+
+      case "supermarket":
+        return (
+          <SupermarketGame
+            key={index}
+            {...commonGameProps}
+            gameRoundIndex={
+              queue
+                .slice(0, index)
+                .filter((round) => round.game === "supermarket").length
+            }
+          />
+        );
     }
   }
 

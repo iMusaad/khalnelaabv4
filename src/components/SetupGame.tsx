@@ -36,7 +36,8 @@ type SetupGameId =
   | "zoom"
   | "focus"
   | "letters"
-  | "geo";
+  | "geo"
+  | "supermarket";
 
 type SetupGameProps = {
   mode?: "session" | "quick";
@@ -128,6 +129,11 @@ const GAMES: {
     name: "خلية الحروف",
     image: "/images/posters/Lettersgame.png",
   },
+  {
+    id: "supermarket",
+    name: "سوبر ماركت",
+    image: "/images/posters/Supermarketgame.png",
+  },
 ];
 
 const MAX_SESSION_GAMES = 5;
@@ -171,6 +177,7 @@ const MINUTES_PER_ROUND: Record<SetupGameId, number> = {
   focus: 4,
   letters: 8,
   geo: 8,
+  supermarket: 6,
 };
 
 function estimateMinutes(games: SetupGameId[], quizCategoryCount: number) {
