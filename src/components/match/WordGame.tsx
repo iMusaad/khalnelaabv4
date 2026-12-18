@@ -59,6 +59,7 @@ export default function WordGame({
   side1Score = 0,
   side2Score = 0,
   currentRound = 1,
+  gameRoundIndex = 0,
   trial = false,
 }: {
   trial?: boolean;
@@ -69,6 +70,7 @@ export default function WordGame({
   side1Score?: number;
   side2Score?: number;
   currentRound?: number;
+  gameRoundIndex?: number;
 }) {
   const [answer, setAnswer] = useState("");
 
@@ -121,7 +123,7 @@ export default function WordGame({
   const drawTokenRef = useRef(0);
 
   function resetRound() {
-    const startingSide: TeamSide = currentRound % 2 === 1 ? "side1" : "side2";
+    const startingSide: TeamSide = gameRoundIndex % 2 === 0 ? "side1" : "side2";
 
     const saved = readRoundState<WordRoundState>("word", roundKey);
 
