@@ -28,6 +28,30 @@ function cost(value: number) {
   return value ? `-${riyal(value)}` : "0";
 }
 
+function failureReason(message: string) {
+  if (/insufficient|funds/i.test(message)) return "الرصيد ما يكفي";
+  if (/3-?d|secure|authenticat|otp/i.test(message))
+    return "ما كمل رمز التحقق من البنك";
+  if (/expired/i.test(message)) return "البطاقة منتهية";
+  if (/invalid|incorrect|wrong/i.test(message)) return "بيانات البطاقة غلط";
+  if (/declin|honor|not permitted|restricted|blocked/i.test(message))
+    return "البنك رفض العملية";
+  return message ? "سبب ثاني" : "ما وصل سبب";
+}
+
+function methodLabel(method: string, company: string) {
+  const name =
+    method === "applepay"
+      ? "Apple Pay"
+      : method === "stcpay"
+        ? "STC Pay"
+        : method === "creditcard"
+          ? "بطاقة"
+          : method || "-";
+
+  return company ? `${name} · ${company}` : name;
+}
+
 function riyal(value: number) {
   return value.toLocaleString("en-US", { maximumFractionDigits: 2 });
 }
@@ -738,6 +762,49 @@ export default function AdminMoney({ password }: { password: string }) {
               <span className="font-black text-white">
                 {riyal(sale.amount / 100)}
               </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="rounded-3xl bg-[#221a3f] p-5 shadow-[0_6px_0_#140f29]">
+        <SectionTitle label="عمليات فشلت" term="Failed payments" />
+        <p className="mt-1 text-xs font-bold text-white/40">
+          ناس ضغطوا ادفع وما مشت العملية، مع السبب اللي رجع من البنك
+        </p>
+        <ul className="mt-4 space-y-2">
+          {(money.failures ?? []).length === 0 && (
+            <li className="text-center text-sm font-bold text-white/40">
+              ما فيه عمليات فاشلة للحين
+            </li>
+          )}
+          {(money.failures ?? []).map((failure) => (
+            <li
+              key={failure.id}
+              className="rounded-xl bg-[#15102b] px-3 py-2 text-sm font-bold text-white/80"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span>
+                  {new Date(failure.at).toLocaleString("ar-SA-u-nu-latn", {
+                    timeZone: "Asia/Riyadh",
+                    dateStyle: "short",
+                    timeStyle: "short",
+                  })}{" "}
+                  · {methodLabel(failure.method, failure.company)} ·{" "}
+                  {sourceLabel(failure.source)}
+                </span>
+                <span className="font-black text-white">
+                  {riyal(failure.amount / 100)}
+                </span>
+              </div>
+              <p className="mt-1 text-[#ff9a9e]">
+                {failureReason(failure.message)}
+              </p>
+              {failure.message && (
+                <p className="mt-0.5 text-xs text-white/40" dir="ltr">
+                  {failure.message}
+                </p>
+              )}
             </li>
           ))}
         </ul>

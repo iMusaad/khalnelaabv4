@@ -9,6 +9,11 @@ export type MoyasarPayment = {
   currency: string;
   fee?: number;
   metadata?: Record<string, string> | null;
+  source?: {
+    type?: string;
+    company?: string;
+    message?: string | null;
+  } | null;
 };
 
 export function purchaseQty(payment: Pick<MoyasarPayment, "metadata">) {

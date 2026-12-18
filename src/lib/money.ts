@@ -1,5 +1,6 @@
 import type { KvStore } from "@/lib/messageStore";
 import { purchaseQty, type MoyasarPayment } from "@/lib/payment";
+import { FAIL_PREFIX, type PaymentFailure } from "@/lib/paymentFailure";
 import { parseSource } from "@/lib/attribution";
 import { getReferral } from "@/lib/referral";
 import { STAT_PREFIX, riyadhDate } from "@/lib/sessionStats";
@@ -99,6 +100,7 @@ export type MoneySummary = {
   }[];
   sources: SourceRow[];
   recent: Sale[];
+  failures?: PaymentFailure[];
   spends: Spend[];
   expenseList: Expense[];
 };
@@ -513,21 +515,30 @@ export function summarizeMoney(
 }
 
 export async function loadMoneySummary(store: KvStore) {
-  const [saleKeys, spendKeys, expenseKeys, eventKeys, statKeys, adjustKeys] =
-    await Promise.all([
-      listKeys(store, SALE_PREFIX),
-      listKeys(store, SPEND_PREFIX),
-      listKeys(store, EXPENSE_PREFIX),
-      listKeys(store, EVENT_PREFIX),
-      listKeys(store, STAT_PREFIX),
-      listKeys(store, ADJUST_PREFIX),
-    ]);
+  const [
+    saleKeys,
+    spendKeys,
+    expenseKeys,
+    eventKeys,
+    statKeys,
+    adjustKeys,
+    failKeys,
+  ] = await Promise.all([
+    listKeys(store, SALE_PREFIX),
+    listKeys(store, SPEND_PREFIX),
+    listKeys(store, EXPENSE_PREFIX),
+    listKeys(store, EVENT_PREFIX),
+    listKeys(store, STAT_PREFIX),
+    listKeys(store, ADJUST_PREFIX),
+    listKeys(store, FAIL_PREFIX),
+  ]);
 
-  const [sales, spends, expenses, adjustValues] = await Promise.all([
+  const [sales, spends, expenses, adjustValues, failures] = await Promise.all([
     readAll<Sale>(store, saleKeys),
     readAll<Spend>(store, spendKeys),
     readAll<Expense>(store, expenseKeys),
     Promise.all(adjustKeys.map((key) => store.get(key))),
+    readAll<PaymentFailure>(store, failKeys),
   ]);
 
   const adjustments = adjustKeys.flatMap((key, index) => {
@@ -541,7 +552,7 @@ export async function loadMoneySummary(store: KvStore) {
     return adjustment ? [adjustment] : [];
   });
 
-  return summarizeMoney({
+  const summary = summarizeMoney({
     sales,
     spends,
     expenses,
@@ -549,4 +560,9 @@ export async function loadMoneySummary(store: KvStore) {
     statKeys,
     adjustments,
   });
+
+  return {
+    ...summary,
+    failures: failures.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 30),
+  };
 }
