@@ -69,7 +69,6 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
   },
   {
     id: "charades",
-    release: "15 ديسمبر",
     group: "games",
     name: "ولا كلمة",
     image: "/images/posters/Charadesgame.png",
@@ -78,6 +77,13 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
       "واحد يمسح كود ويشوف كلمة ويمثلها بدون ما يتكلم، وفريقه يخمن",
     ],
     planned: true,
+  },
+  {
+    id: "supermarket",
+    group: "games",
+    name: "سوبر ماركت",
+    image: "/images/posters/Supermarketgame.png",
+    content: ["مخفية حالياً"],
   },
 ];
 

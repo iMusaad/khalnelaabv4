@@ -15,6 +15,7 @@ export const GAME_NAMES: Record<GameType, string> = {
   focus: "ركز يانايم",
   letters: "خلية الحروف",
   geo: "ثبّت الموقع",
+  supermarket: "سوبر ماركت",
 };
 
 export function getGameName(game: GameType) {

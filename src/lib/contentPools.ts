@@ -10,6 +10,7 @@ import { PROVERB_PUZZLES } from "@/data/proverbs";
 import { quizQuestions, type QuizCategoryKey } from "@/data/quiz";
 import { WHO_GAME } from "@/data/scramble";
 import { STREAM_CONTENT } from "@/data/stream";
+import { SUPERMARKET_ITEMS } from "@/data/supermarket";
 import { WHEEL_PUZZLES } from "@/data/wheel";
 import { WORDS } from "@/data/words";
 import { ZOOM_ITEMS } from "@/data/zoom";
@@ -45,6 +46,7 @@ const FIXED_POOLS: Record<string, ContentPool> = {
   scramble: paid(WHO_GAME),
   draw: paid(PROVERB_PUZZLES),
   wheel: paid(WHEEL_PUZZLES),
+  supermarket: paid(SUPERMARKET_ITEMS),
   dakheel: paid(DAKHEEL_PLACES),
   word: paid(playableWords.slice(TRIAL_LIMITS.word)),
   "word-trial": free(playableWords.slice(0, TRIAL_LIMITS.word)),
