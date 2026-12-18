@@ -1,13 +1,9 @@
-export const EMAIL_DOMAINS = [
-  "gmail.com",
-  "icloud.com",
-  "outlook.com",
-  "hotmail.com",
-  "yahoo.com",
-];
+export const EMAIL_DOMAINS = ["gmail.com", "icloud.com", "outlook.com"];
 
 const KNOWN = new Set([
   ...EMAIL_DOMAINS,
+  "hotmail.com",
+  "yahoo.com",
   "live.com",
   "me.com",
   "mac.com",
