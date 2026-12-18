@@ -29,12 +29,13 @@ describe("domainTypoFix", () => {
     expect(domainTypoFix("a@gmial.com")).toBe("gmail.com");
     expect(domainTypoFix("a@gmail.con")).toBe("gmail.com");
     expect(domainTypoFix("a@icloud.co")).toBe("icloud.com");
-    expect(domainTypoFix("a@hotmial.com")).toBe("hotmail.com");
+    expect(domainTypoFix("a@outlok.com")).toBe("outlook.com");
   });
 
   it("leaves real domains alone", () => {
     expect(domainTypoFix("a@gmail.com")).toBeNull();
     expect(domainTypoFix("a@mail.com")).toBeNull();
+    expect(domainTypoFix("a@hotmail.com")).toBeNull();
     expect(domainTypoFix("a@company.sa")).toBeNull();
   });
 });

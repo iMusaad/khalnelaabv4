@@ -43,13 +43,13 @@ export default function CheckoutEmail({
       />
 
       {options.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-2" dir="ltr">
+        <div className="mt-2 grid grid-cols-3 gap-1" dir="ltr">
           {options.map((domain) => (
             <button
               key={domain}
               type="button"
               onClick={() => onChange(withDomain(value, domain))}
-              className="rounded-lg bg-[#2a2150] px-2.5 py-1.5 text-sm font-bold text-white/85 hover:bg-[#352a63]"
+              className="rounded-lg bg-[#2a2150] px-0.5 py-2 text-[11px] font-bold min-[390px]:text-xs text-white/85 hover:bg-[#352a63] sm:text-sm"
             >
               @{domain}
             </button>
