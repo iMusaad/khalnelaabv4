@@ -14,6 +14,7 @@ import { HOME_GAMES } from "@/data/homeGames";
 import { posterThumb } from "@/lib/poster";
 import TikTokLink from "@/components/TikTokLink";
 import { getCurrentPrice } from "@/lib/pricing";
+import { MAX_DEVICES } from "@/lib/deviceLimit";
 import {
   ACTIVE_SEASON,
   isSeason,
@@ -54,7 +55,47 @@ const STEPS = [
   { title: "اللي يجمع أكثر يفوز", text: "النقاط تنجمع لين آخر لعبة" },
 ];
 
-export default function HomePage({ owned = false }: { owned?: boolean }) {
+const FAQ = [
+  {
+    q: "لازم أسوي حساب؟",
+    a: "لا، تشترون وتلعبون على طول بدون تسجيل.",
+  },
+  {
+    q: "كم جهاز نحتاج؟",
+    a: `جهاز واحد يكفي للجلسة كلها، والشراء يشتغل على ${MAX_DEVICES} أجهزة.`,
+  },
+  {
+    q: "لو غيّرت جوالي؟",
+    a: "ترجّعون الألعاب بكود الشراء أو بإيميلكم لو كتبتوه وقت الدفع.",
+  },
+  {
+    q: "فيه اشتراك؟",
+    a: "لا، تدفعون مرة وحدة وتصير لكم للأبد، وأي لعبة جديدة توصلكم مجاناً.",
+  },
+];
+
+function Price({ price, className }: { price: number; className: string }) {
+  const base = getCurrentPrice();
+
+  return (
+    <span className={`inline-flex items-baseline gap-1.5 ${className}`}>
+      {price < base && (
+        <span className="text-[0.6em] text-white/45 line-through">{base}</span>
+      )}
+      <span>
+        {price} <RiyalSign />
+      </span>
+    </span>
+  );
+}
+
+export default function HomePage({
+  owned = false,
+  price = getCurrentPrice(),
+}: {
+  owned?: boolean;
+  price?: number;
+}) {
   const router = useRouter();
 
   const [season, setSeason] = useState<Season>(ACTIVE_SEASON);
@@ -130,6 +171,32 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
           </span>
         </Link>
 
+        {!owned && (
+          <Link
+            href="/buy"
+            prefetch={false}
+            className="mx-auto mt-3 flex w-full max-w-md items-center justify-between gap-3 rounded-xl bg-[#1b1535] px-4 py-2.5 shadow-[0_4px_0_#0e0a1f] transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
+          >
+            <span className="text-start">
+              <span className="block text-sm font-black text-white">
+                كل الألعاب ({GAME_COUNT})
+              </span>
+              <span className="block text-xs font-bold text-white/55">
+                مرة وحدة بدون اشتراك
+              </span>
+            </span>
+            <span className="flex items-center gap-2.5">
+              <Price
+                price={price}
+                className="text-xl font-black text-[#ffc23d]"
+              />
+              <span className="rounded-lg bg-[#ffc23d] px-3 py-1.5 text-sm font-black text-[#241339] shadow-[0_3px_0_#c27700]">
+                اشترها
+              </span>
+            </span>
+          </Link>
+        )}
+
         {showNews && (
           <ReleaseNews className="mx-auto mt-4 flex w-fit gap-4 px-5 min-[900px]:hidden [&>p+p]:border-r [&>p+p]:border-white/10 [&>p+p]:pr-4 [&_span]:leading-5" />
         )}
@@ -147,9 +214,10 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
             >
               <span>{GAME_COUNT} لعبة بـ</span>
 
-              <span className="text-2xl font-black text-[#ffc23d] sm:text-[39px] sm:leading-normal">
-                {getCurrentPrice()} <RiyalSign />
-              </span>
+              <Price
+                price={price}
+                className="text-2xl font-black text-[#ffc23d] sm:text-[39px] sm:leading-normal"
+              />
 
               <span>تصير لكم للأبد بدون اشتراك</span>
             </Link>
@@ -190,7 +258,36 @@ export default function HomePage({ owned = false }: { owned?: boolean }) {
             ))}
           </ol>
 
-          <div className="mt-8 flex justify-center sm:mt-2">
+          {!owned && (
+            <div className="mx-auto mt-8 max-w-2xl">
+              <h2 className="text-center text-2xl font-black sm:text-[22px]">
+                أسئلة شائعة
+              </h2>
+              <div className="mt-4 space-y-2">
+                {FAQ.map((item) => (
+                  <details
+                    key={item.q}
+                    className="group rounded-xl bg-[#1b1535] px-4 py-3 shadow-[0_3px_0_#0e0a1f]"
+                  >
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-black [&::-webkit-details-marker]:hidden">
+                      {item.q}
+                      <span
+                        aria-hidden="true"
+                        className="text-xl leading-none text-[#ffc23d] transition-transform group-open:rotate-45"
+                      >
+                        +
+                      </span>
+                    </summary>
+                    <p className="mt-2 text-sm font-bold leading-6 text-white/65">
+                      {item.a}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="mt-8 flex justify-center sm:mt-6">
             <TikTokLink />
           </div>
         </section>
