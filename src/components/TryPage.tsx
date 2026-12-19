@@ -139,7 +139,7 @@ export default function TryPage({
               <h2 className="text-center text-xl font-black">
                 ابدأوا بهالألعاب ببلاش
               </h2>
-              <ul className="mt-3 grid grid-cols-3 gap-3">
+              <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {FREE_LIST.map((game) => (
                   <Poster key={game.key} game={game} />
                 ))}

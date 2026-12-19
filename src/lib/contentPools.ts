@@ -15,7 +15,11 @@ import { WHEEL_PUZZLES } from "@/data/wheel";
 import { WORDS } from "@/data/words";
 import { ZOOM_ITEMS } from "@/data/zoom";
 import { createDeck } from "@/lib/deck";
-import { FREE_QUIZ_CATEGORIES, TRIAL_LIMITS } from "@/lib/trial";
+import {
+  FREE_QUIZ_CATEGORIES,
+  SUPERMARKET_TRIAL_ID,
+  TRIAL_LIMITS,
+} from "@/lib/trial";
 import { isPlayableWord } from "@/lib/wordRules";
 
 export type ContentPool = { items: readonly unknown[]; free: boolean };
@@ -47,6 +51,9 @@ const FIXED_POOLS: Record<string, ContentPool> = {
   draw: paid(PROVERB_PUZZLES),
   wheel: paid(WHEEL_PUZZLES),
   supermarket: paid(SUPERMARKET_ITEMS),
+  "supermarket-trial": free(
+    SUPERMARKET_ITEMS.filter((item) => item.id === SUPERMARKET_TRIAL_ID),
+  ),
   dakheel: paid(DAKHEEL_PLACES),
   word: paid(playableWords.slice(TRIAL_LIMITS.word)),
   "word-trial": free(playableWords.slice(0, TRIAL_LIMITS.word)),

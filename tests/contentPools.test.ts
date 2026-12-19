@@ -16,6 +16,7 @@ describe("content pools", () => {
     expect(getContentPool("geo-trial")?.free).toBe(true);
     expect(getContentPool("word-trial")?.free).toBe(true);
     expect(getContentPool("quiz-geography-trial")?.free).toBe(true);
+    expect(getContentPool("supermarket-trial")?.free).toBe(true);
 
     for (const id of [
       "logo",
@@ -24,6 +25,7 @@ describe("content pools", () => {
       "word",
       "wheel",
       "dakheel",
+      "supermarket",
       "quiz-geography",
       "quiz-saudi",
       "letters-ب",
@@ -36,6 +38,9 @@ describe("content pools", () => {
     expect(getContentPool("geo-trial")?.items).toHaveLength(TRIAL_LIMITS.geo);
     expect(getContentPool("quiz-geography-trial")?.items).toHaveLength(
       TRIAL_LIMITS.quiz,
+    );
+    expect(getContentPool("supermarket-trial")?.items).toHaveLength(
+      TRIAL_LIMITS.supermarket,
     );
   });
 

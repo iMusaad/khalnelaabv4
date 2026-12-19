@@ -89,6 +89,7 @@ export default function SupermarketGame({
   roundKey,
   currentRound = 1,
   gameRoundIndex = 0,
+  trial = false,
 }: {
   side1Name: string;
   side2Name: string;
@@ -96,6 +97,7 @@ export default function SupermarketGame({
   roundKey: number;
   currentRound?: number;
   gameRoundIndex?: number;
+  trial?: boolean;
 }) {
   const [baskets, setBaskets] = useState<SupermarketItem[][]>([]);
 
@@ -131,9 +133,14 @@ export default function SupermarketGame({
 
     let cancelled = false;
 
-    const needed = BASKET_SIZES.reduce((sum, size) => sum + size, 0);
+    const needed = trial
+      ? 1
+      : BASKET_SIZES.reduce((sum, size) => sum + size, 0);
 
-    drawContent<SupermarketItem>("supermarket", needed).then((picked) => {
+    drawContent<SupermarketItem>(
+      trial ? "supermarket-trial" : "supermarket",
+      needed,
+    ).then((picked) => {
       if (cancelled) {
         return;
       }
@@ -149,7 +156,7 @@ export default function SupermarketGame({
     return () => {
       cancelled = true;
     };
-  }, [roundKey]);
+  }, [roundKey, trial]);
 
   useEffect(() => {
     if (!loaded || baskets.length === 0) {

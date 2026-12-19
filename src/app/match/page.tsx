@@ -850,6 +850,7 @@ export default function MatchPage() {
                 .slice(0, index)
                 .filter((round) => round.game === "supermarket").length
             }
+            trial={trial}
           />
         );
     }
