@@ -16,10 +16,10 @@ export const SUPERMARKET_ITEMS: SupermarketItem[] = [
     name: "ريد بول",
     size: "علبة 250 مل",
     price: 11.47,
-    image: "/images/c/82ee48e20af5.png",
-    author: "Klaas van Buiten",
+    image: "/images/c/42b93994a438.png",
+    author: "VincentLR",
     license: "CC BY-SA 4.0",
-    source: "https://commons.wikimedia.org/wiki/File:Red_Bull_ice.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Lattina_di_Red_Bull.jpg",
     prices: [
       {
         store: "كارفور",
@@ -86,11 +86,11 @@ export const SUPERMARKET_ITEMS: SupermarketItem[] = [
     name: "بيبسي",
     size: "علبة 330 مل",
     price: 3.0,
-    image: "/images/c/b0e68db4efa2.png",
-    author: "Dinkun Chen",
+    image: "/images/c/7153a51a3e8b.png",
+    author: "Chris Woodrich",
     license: "CC BY-SA 4.0",
     source:
-      "https://commons.wikimedia.org/wiki/File:COCA-COLA_CAN_%26_PEPSI-COLA_CAN_CHINESE_VERSION_(3).jpg",
+      "https://commons.wikimedia.org/wiki/File:Pepsi_355_ml,_591_ml,_and_710_ml,_Canada_(obverse),_2026-03-05.jpg",
     prices: [
       {
         store: "كارفور",
@@ -317,21 +317,6 @@ export const SUPERMARKET_ITEMS: SupermarketItem[] = [
     prices: [
       { store: "كارفور", price: 4.0 },
       { store: "التميمي", price: 4.5 },
-    ],
-  },
-  {
-    id: "bounty",
-    name: "باونتي",
-    size: "قطعة 57 جرام",
-    price: 4.07,
-    image: "/images/c/66443f36ab4b.png",
-    author: "Evan-Amos",
-    license: "Public domain",
-    source: "https://commons.wikimedia.org/wiki/File:Bounty-Split.jpg",
-    prices: [
-      { store: "كارفور", price: 3.5 },
-      { store: "التميمي", price: 3.95 },
-      { store: "نعناع", price: 4.75 },
     ],
   },
   {

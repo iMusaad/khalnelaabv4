@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/quick" },
 };
 
-const ZOOM_GROUP = ["car", "logo", "geo", "zoom"];
+const ZOOM_GROUP = ["car", "logo", "geo", "zoom", "supermarket"];
 const GUESS_GROUP = ["scramble", "club", "country"];
 
 const quizCards = PLAYABLE_CARDS.filter((card) => card.category);
@@ -120,7 +120,7 @@ export default async function QuickPage() {
       <div className="mx-auto mt-6 w-full max-w-[1160px] px-3">
         <div className="grid gap-4 lg:grid-cols-[4fr_3fr]">
           {section("أسئلة", "#ff5a5f", quizCards, "grid-cols-4")}
-          {section("زوم", "#2f9bff", zoomCards, "grid-cols-3")}
+          {section("ألعاب متنوعة", "#2f9bff", zoomCards, "grid-cols-3")}
         </div>
 
         <div className="mt-4 grid gap-4 lg:grid-cols-2">

@@ -316,6 +316,12 @@ export default function SupermarketGame({
           </span>
         </p>
 
+        {phase !== "reveal" && (
+          <p className="mx-auto rounded-2xl border-2 border-[#ffc23d] bg-[#ffc23d]/10 px-4 py-2 text-center text-sm font-black text-[#ffc23d] sm:text-base">
+            ممنوع تستخدمون الحاسبة، الحساب براسكم
+          </p>
+        )}
+
         <ul
           className={`mx-auto grid w-full gap-3 ${
             basket.length > 1
@@ -359,12 +365,6 @@ export default function SupermarketGame({
             {phase === "second" && (
               <p className="mb-2 text-center text-sm font-bold text-white/55">
                 {nameOf(firstSide)} حطوا سعرهم، والحين دور {nameOf(secondSide)}
-              </p>
-            )}
-
-            {basket.length > 1 && (
-              <p className="mb-2 text-center text-sm font-black text-[#ffc23d]">
-                اجمعوا الأسعار براسكم، والحاسبة ممنوعة
               </p>
             )}
 
