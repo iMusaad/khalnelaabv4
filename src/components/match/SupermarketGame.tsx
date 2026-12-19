@@ -290,6 +290,8 @@ export default function SupermarketGame({
     );
   }
 
+  const credited = basket.filter((item) => item.author);
+
   const typedValue = typingSide ? guesses[typingSide] : "";
 
   return (
@@ -468,10 +470,14 @@ export default function SupermarketGame({
           </div>
         )}
 
-        <p className="text-center text-[11px] font-bold text-white/30">
-          {basket.length > 1 ? "الصور" : "الصورة"}:{" "}
-          {basket.map((item) => `${item.author} · ${item.license}`).join("، ")}
-        </p>
+        {credited.length > 0 && (
+          <p className="text-center text-[11px] font-bold text-white/30">
+            {credited.length > 1 ? "الصور" : "الصورة"}:{" "}
+            {credited
+              .map((item) => `${item.author} · ${item.license}`)
+              .join("، ")}
+          </p>
+        )}
       </div>
     </GameLayout>
   );
