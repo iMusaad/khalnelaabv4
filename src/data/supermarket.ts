@@ -4,9 +4,9 @@ export type SupermarketItem = {
   size: string;
   price: number;
   image: string;
-  author: string;
-  license: string;
-  source: string;
+  author?: string;
+  license?: string;
+  source?: string;
   prices: { store: string; price: number }[];
 };
 
@@ -292,20 +292,6 @@ export const SUPERMARKET_ITEMS: SupermarketItem[] = [
     ],
   },
   {
-    id: "vimto",
-    name: "فيمتو غازي",
-    size: "علبة 250 مل",
-    price: 2.0,
-    image: "/images/c/0d2fd32398af.png",
-    author: "GreaterPonce665",
-    license: "CC BY-SA 4.0",
-    source: "https://commons.wikimedia.org/wiki/File:Vimto_Can.jpg",
-    prices: [
-      { store: "كارفور", price: 2.0 },
-      { store: "التميمي", price: 2.0 },
-    ],
-  },
-  {
     id: "twix",
     name: "تويكس",
     size: "قطعة 50 جرام",
@@ -331,6 +317,62 @@ export const SUPERMARKET_ITEMS: SupermarketItem[] = [
     prices: [
       { store: "كارفور", price: 3.25 },
       { store: "نعناع", price: 4.75 },
+    ],
+  },
+  {
+    id: "eggs",
+    name: "طبق بيض",
+    size: "30 حبة حجم كبير",
+    price: 20.62,
+    image: "/images/c/f23ee55e2471.png",
+    prices: [
+      { store: "كارفور", price: 19.75 },
+      { store: "التميمي", price: 21.5 },
+    ],
+  },
+  {
+    id: "almarai-milk",
+    name: "حليب المراعي طازج",
+    size: "كامل الدسم 2.85 لتر",
+    price: 14.5,
+    image: "/images/c/b1e0f330ff71.png",
+    prices: [
+      { store: "كارفور", price: 16.5 },
+      { store: "التميمي", price: 12.5 },
+    ],
+  },
+  {
+    id: "almarai-laban",
+    name: "لبن المراعي طازج",
+    size: "قليل الدسم 1 لتر",
+    price: 7.0,
+    image: "/images/c/a2e3f83632e4.png",
+    prices: [
+      { store: "كارفور", price: 7.0 },
+      { store: "التميمي", price: 7.0 },
+    ],
+  },
+  {
+    id: "almarai-yogurt",
+    name: "زبادي المراعي",
+    size: "كامل الدسم 170 جرام",
+    price: 2.0,
+    image: "/images/c/d6dfdac5ecca.png",
+    prices: [
+      { store: "كارفور", price: 2.0 },
+      { store: "التميمي", price: 2.0 },
+    ],
+  },
+  {
+    id: "rabie-orange",
+    name: "الربيع شراب برتقال",
+    size: "كرتون 250 مل",
+    price: 2.17,
+    image: "/images/c/45668146fa9c.png",
+    prices: [
+      { store: "كارفور", price: 2.25 },
+      { store: "الدانوب", price: 2.25 },
+      { store: "التميمي", price: 2.0 },
     ],
   },
 ];
