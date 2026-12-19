@@ -112,7 +112,7 @@ export default function TryPage({
           <div className="mt-5 grid grid-cols-2 gap-2 text-center font-black">
             <p className="rounded-2xl bg-[#221a3f] px-3 py-2.5 shadow-[0_3px_0_#140f29]">
               <span className="block text-xs text-[#ffc23d]">جديد</span>
-              <span className="block text-base">نزلت لعبتين جدد</span>
+              <span className="block text-base">نزلت 3 ألعاب جديدة</span>
             </p>
             <p className="rounded-2xl bg-[#221a3f] px-3 py-2.5 shadow-[0_3px_0_#140f29]">
               <span className="block text-xs text-[#ffc23d]">

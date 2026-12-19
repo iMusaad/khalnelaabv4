@@ -33,7 +33,7 @@ function ReleaseNews({ className }: { className: string }) {
     >
       <p>
         <span className="block text-xs text-[#ffc23d]">جديد</span>
-        <span className="block text-base text-white">نزلت لعبتين جدد</span>
+        <span className="block text-base text-white">نزلت 3 ألعاب جديدة</span>
       </p>
       <p>
         <span className="block text-xs text-[#ffc23d]">

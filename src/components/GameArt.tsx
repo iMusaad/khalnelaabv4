@@ -12,6 +12,7 @@ const PREVIEW_KEYS = new Set([
   "letters",
   "logo",
   "scramble",
+  "supermarket",
   "wheel",
   "word",
   "quiz-dialects",

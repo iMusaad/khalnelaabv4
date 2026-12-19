@@ -5,7 +5,7 @@ export const NEXT_RELEASE_LABEL = "1 يناير";
 
 export const RELEASE_NEWS = {
   until: "2027-01-01",
-  freshKeys: ["letters", "quiz-dialects"],
+  freshKeys: ["supermarket", "letters", "quiz-dialects"],
   next: NEXT_RELEASE_LABEL,
   nextCount: UPCOMING_GAMES.filter(
     (game) => game.release === NEXT_RELEASE_LABEL,
