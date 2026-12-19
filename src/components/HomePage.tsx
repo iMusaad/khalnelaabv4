@@ -239,10 +239,12 @@ export default function HomePage({
             className="block px-5 py-3 sm:py-4"
             style={{ background: theme.buttonBg, clipPath: PIXEL_CLIP }}
           >
-            <span className="block text-2xl font-black">تحدي الجلسة</span>
+            <span className="block text-2xl font-black">أنشئ غرفة</span>
 
             <span className="mt-1 block text-balance text-sm font-bold leading-6 opacity-80">
-              كم لعبة ورا بعض، تنجمع نقاطكم، وبالأخير فريق واحد يفوز
+              {owned
+                ? "اختاروا ألعابكم، تنجمع نقاطكم، وبالأخير فريق واحد يفوز"
+                : "العبوا بالألعاب المجانية، تنجمع نقاطكم، وبالأخير فريق واحد يفوز"}
             </span>
           </span>
         </Link>

@@ -4,13 +4,15 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { posterThumb } from "@/lib/poster";
 import PosterFlip from "@/components/PosterFlip";
+import GameArt, { groupFor } from "@/components/GameArt";
+import { getHowToPlay } from "@/data/howToPlay";
 import TeamSplitter from "@/components/TeamSplitter";
 import LockIcon from "@/components/LockIcon";
 import { FREE_QUIZ_CATEGORIES, isFreeGame } from "@/lib/trial";
 import { UPCOMING_GAME_IDS } from "@/data/upcomingGames";
-import { GUESS_GROUP, ZOOM_GROUP } from "@/data/gameGroups";
-import { useEffect } from "react";
-import type { Dispatch, ReactNode, SetStateAction } from "react";
+import { GAME_GROUPS, gameGroupOf } from "@/data/gameGroups";
+import { useEffect, useState } from "react";
+import type { Dispatch, SetStateAction } from "react";
 import PixelHero from "@/components/PixelHero";
 import {
   allQuizCategoryList,
@@ -211,7 +213,7 @@ export default function SetupGame({
   const pathname = usePathname();
 
   useEffect(() => {
-    const title = `${isQuickMode ? "لعبة سريعة" : "تحدي الجلسة"} | خل نلعب`;
+    const title = `${isQuickMode ? "لعبة سريعة" : "أنشئ غرفة"} | خل نلعب`;
 
     function apply() {
       if (document.title !== title) {
@@ -379,24 +381,117 @@ export default function SetupGame({
 
   const freeCards = visibleCards.filter((card) => !isCardPaywalled(card));
 
-  const lockedCards = visibleCards.filter((card) => isCardPaywalled(card));
+  const lockedCount = visibleCards.length - freeCards.length;
 
-  const quizCards = visibleCards.filter((card) => card.category);
+  const pickCards = trialLayout ? freeCards : visibleCards;
 
-  const zoomCards = visibleCards.filter(
-    (card) => !card.category && ZOOM_GROUP.includes(card.game),
+  const groupedCards = trialLayout
+    ? [
+        {
+          key: "free",
+          title: "ألعابكم المجانية",
+          dot: "#3ddc84",
+          cards: pickCards,
+        },
+      ]
+    : GAME_GROUPS.map((group) => ({
+        ...group,
+        cards: pickCards.filter(
+          (card) => gameGroupOf(card.game, card.category) === group.key,
+        ),
+      })).filter((group) => group.cards.length > 0);
+
+  const allCards = toCards(GAMES);
+
+  const ordered = selectedGames.flatMap((game) =>
+    game === "quiz"
+      ? quizCategories.flatMap((category) =>
+          allCards.filter((card) => card.category === category),
+        )
+      : allCards.filter((card) => !card.category && card.game === game),
   );
 
-  const guessCards = visibleCards.filter(
-    (card) => !card.category && GUESS_GROUP.includes(card.game),
+  const [helpKey, setHelpKey] = useState<string | null>(null);
+
+  function renderPick(card: SetupCard) {
+    const position = ordered.findIndex((item) => item.key === card.key);
+
+    const active = position >= 0;
+
+    const full = !active && selectedCount >= maxGames;
+
+    const info = helpKey === card.key ? getHowToPlay(card.game) : null;
+
+    return (
+      <div key={card.key} className="relative">
+        <button
+          type="button"
+          onClick={() => toggleCard(card)}
+          disabled={full}
+          aria-pressed={active}
+          className={`flex h-full w-full flex-col overflow-hidden rounded-2xl bg-[#1b1535] text-right shadow-[0_5px_0_#0e0a1f] outline outline-4 -outline-offset-4 transition-[transform,opacity,outline-color] duration-200 ${active ? "outline-[#ffc23d]" : "outline-transparent"} ${full ? "cursor-not-allowed opacity-35" : "motion-safe:[@media(hover:hover)]:hover:-translate-y-1"}`}
+        >
+          <GameArt
+            cardKey={card.key}
+            id={card.game}
+            category={card.category}
+            poster={card.image}
+            className="aspect-[8/5] w-full"
+          >
+            {active && (
+              <span className="absolute left-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#241339] text-sm font-black sm:h-8 sm:w-8 sm:text-base text-[#ffc23d] ring-2 ring-[#ffc23d]">
+                {position + 1}
+              </span>
+            )}
+          </GameArt>
+          <span className="block p-2.5 text-sm font-black sm:p-3 sm:text-base">
+            {card.name}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setHelpKey(info ? null : card.key)}
+          aria-label={info ? "رجوع" : `طريقة لعب ${card.name}`}
+          aria-expanded={Boolean(info)}
+          className="absolute right-2 top-2 z-20 flex h-6 w-6 items-center sm:h-7 sm:w-7 justify-center rounded-full bg-[#241339] text-sm font-black text-white ring-2 ring-white/30 transition-transform hover:scale-110 active:scale-95"
+        >
+          {info ? "✕" : "؟"}
+        </button>
+
+        {info && (
+          <div className="absolute inset-0 z-10 flex flex-col overflow-hidden rounded-2xl bg-[#221a3f] p-3 pt-10 text-right shadow-[0_5px_0_#0e0a1f]">
+            <ol className="min-h-0 flex-1 space-y-1.5 overflow-y-auto overscroll-contain">
+              {info.how.map((step, index) => (
+                <li key={step} className="flex items-start gap-1.5">
+                  <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-[#ffc23d] text-[9px] font-black text-[#241339]">
+                    {index + 1}
+                  </span>
+                  <span className="text-[11px] font-bold leading-4 text-white/80 sm:text-xs sm:leading-5">
+                    {step}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  const startButton = (
+    <button
+      type="button"
+      onClick={onStart}
+      disabled={!canStart}
+      className="btn-primary w-full py-3 text-lg"
+    >
+      ابدأوا
+    </button>
   );
 
-  const otherCards = visibleCards.filter(
-    (card) =>
-      !card.category &&
-      !ZOOM_GROUP.includes(card.game) &&
-      !GUESS_GROUP.includes(card.game),
-  );
+  const hint =
+    startHint || (selectedGames.length > 0 ? `تقريبًا ${minutes} دقيقة` : "");
 
   function renderCard(game: SetupCard) {
     const active = isCardActive(game);
@@ -458,37 +553,12 @@ export default function SetupGame({
     );
   }
 
-  function section(
-    title: string,
-    dot: string,
-    content: ReactNode,
-    wide = false,
-  ) {
-    return (
-      <section
-        className={`rounded-3xl bg-[#1b1535] p-3 shadow-[0_6px_0_#0e0a1f] sm:p-4 ${
-          wide ? "lg:col-span-2" : ""
-        }`}
-      >
-        <h2 className="mb-3 flex items-center gap-2 text-lg font-black sm:text-xl">
-          <span
-            aria-hidden="true"
-            className="h-3 w-3 rounded-full"
-            style={{ background: dot }}
-          />
-          {title}
-        </h2>
-        {content}
-      </section>
-    );
-  }
-
   return (
     <div className="text-white">
       <div className="-mx-3 -mt-16 sm:-mx-6 sm:-mt-6">
         <PixelHero logo={false} overlap={false} compact>
           <h1 className="pt-16 text-2xl font-black sm:pt-0 sm:text-3xl lg:text-4xl">
-            {isQuickMode ? "جهزوا الفرق" : "تحدي الجلسة"}
+            {isQuickMode ? "جهزوا الفرق" : "أنشئ غرفة"}
           </h1>
 
           <div className="mx-auto mt-3 grid max-w-2xl grid-cols-2 gap-2 sm:gap-3">
@@ -530,119 +600,142 @@ export default function SetupGame({
         }`}
       >
         {isQuickMode ? (
-          <div className="mx-auto grid w-full max-w-[200px] grid-cols-1 items-start gap-3">
-            {visibleCards.map(renderCard)}
-          </div>
-        ) : trialLayout ? (
-          <div className="mx-auto grid w-full max-w-[720px] gap-4">
-            {section(
-              "ألعابكم المجانية",
-              "#3ddc84",
-              <>
-                <p className="-mt-1 mb-3 text-sm font-bold text-white/55">
-                  اختاروا اللي تبونها واضغطوا ابدأوا
-                </p>
-                <div className="grid grid-cols-3 items-start gap-2.5 sm:gap-4">
-                  {freeCards.map(renderCard)}
-                </div>
-              </>,
-            )}
-
-            {lockedCards.length > 0 &&
-              section(
-                "تفتح بعد الشراء",
-                "#ffc23d",
-                <>
-                  <div className="grid grid-cols-5 items-start gap-2 opacity-80 sm:grid-cols-10">
-                    {lockedCards.map(renderCard)}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      trackEvent("locked_game_click", { game: "setup_cta" });
-                      goBuy();
-                    }}
-                    className="mt-3 w-full text-center text-sm font-black text-[#ffc23d] hover:underline"
-                  >
-                    افتحوا {getGamesLabel(lockedCards.length)} زيادة
-                  </button>
-                </>,
-              )}
-          </div>
+          <>
+            <div className="mx-auto grid w-full max-w-[200px] grid-cols-1 items-start gap-3">
+              {visibleCards.map(renderCard)}
+            </div>
+            <div className="mx-auto mt-1 w-full max-w-[280px]">
+              {startButton}
+              <p
+                aria-live="polite"
+                className="mt-2 min-h-[20px] text-center text-sm font-bold text-white/45"
+              >
+                {startHint}
+              </p>
+            </div>
+          </>
         ) : (
-          <div>
-            <p className="mb-3 text-center text-sm font-black text-[#ffc23d]">
-              اخترتوا {selectedCount} من {maxGames}
-            </p>
+          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
+            <div className="space-y-6">
+              {groupedCards.map((group) => (
+                <section key={group.key}>
+                  <h2 className="mb-3 flex items-center gap-2 text-lg font-black sm:text-xl">
+                    <span
+                      aria-hidden="true"
+                      className="h-3 w-3 rounded-full"
+                      style={{ background: group.dot }}
+                    />
+                    {group.title}
+                  </h2>
+                  <div
+                    className={`grid gap-3 ${trialLayout ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-3 xl:grid-cols-4"}`}
+                  >
+                    {group.cards.map(renderPick)}
+                  </div>
+                </section>
+              ))}
 
-            <div className="grid gap-4 lg:grid-cols-[4fr_3fr]">
-              {quizCards.length > 0 &&
-                section(
-                  "أسئلة",
-                  "#ff5a5f",
-                  <div className="grid grid-cols-4 items-start gap-2.5">
-                    {quizCards.map(renderCard)}
-                  </div>,
-                )}
-
-              {zoomCards.length > 0 &&
-                section(
-                  "زوم",
-                  "#2f9bff",
-                  <div className="grid grid-cols-3 items-start gap-2.5">
-                    {zoomCards.map(renderCard)}
-                  </div>,
-                )}
+              {trialLayout && lockedCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackEvent("locked_game_click", { game: "setup_cta" });
+                    goBuy();
+                  }}
+                  className="w-full text-center text-sm font-black text-[#ffc23d] hover:underline"
+                >
+                  افتحوا {getGamesLabel(lockedCount)} زيادة
+                </button>
+              )}
             </div>
 
-            <div className="mt-4 grid gap-4 lg:grid-cols-2">
-              {guessCards.length > 0 &&
-                section(
-                  "نعم أو لا",
-                  "#ffc23d",
-                  <div className="grid grid-cols-3 items-start gap-2.5">
-                    {guessCards.map(renderCard)}
-                  </div>,
-                )}
+            <aside className="hidden rounded-3xl bg-[#1b1535] p-4 shadow-[0_6px_0_#0e0a1f] lg:sticky lg:top-4 lg:block">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-xl font-black">الألعاب المختارة</h2>
+                <span className="rounded-full bg-[#241339] px-2.5 py-1 text-sm font-black text-[#ffc23d]">
+                  {selectedCount} من {maxGames}
+                </span>
+              </div>
 
-              {otherCards.length > 0 &&
-                section(
-                  "كلمات",
-                  "#3ddc84",
-                  <div className="grid grid-cols-3 items-start gap-2.5">
-                    {otherCards.map(renderCard)}
-                  </div>,
+              <ol className="mt-3 space-y-2">
+                {ordered.map((card, index) => (
+                  <li
+                    key={card.key}
+                    className="flex items-center gap-2 rounded-xl py-2 pl-2 pr-2.5 font-black text-[#241339]"
+                    style={{
+                      background: groupFor(card.game, card.category).dot,
+                    }}
+                  >
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#241339] text-xs text-[#ffc23d]">
+                      {index + 1}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-sm">
+                      {card.name}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => toggleCard(card)}
+                      aria-label={`شيل ${card.name}`}
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-sm hover:bg-black/10"
+                    >
+                      ✕
+                    </button>
+                  </li>
+                ))}
+                {Array.from(
+                  { length: Math.max(0, maxGames - ordered.length) },
+                  (_, index) => (
+                    <li
+                      key={index}
+                      className="h-10 rounded-xl border-2 border-dashed border-white/10"
+                    />
+                  ),
                 )}
+              </ol>
+
+              <div className="mt-4">{startButton}</div>
+              <p
+                aria-live="polite"
+                className="mt-2 min-h-[20px] text-center text-sm font-bold text-white/45"
+              >
+                {hint}
+              </p>
+            </aside>
+
+            <div className="sticky bottom-0 z-20 -mx-3 bg-gradient-to-t from-[#120d24] via-[#120d24]/95 to-transparent px-3 pb-[max(8px,env(safe-area-inset-bottom))] pt-6 lg:hidden">
+              {ordered.length > 0 && (
+                <ol className="mb-2 flex gap-1.5 overflow-x-auto pb-1">
+                  {ordered.map((card, index) => (
+                    <li
+                      key={card.key}
+                      className="flex shrink-0 items-center gap-1.5 rounded-full py-1 pl-2.5 pr-1 text-xs font-black text-[#241339]"
+                      style={{
+                        background: groupFor(card.game, card.category).dot,
+                      }}
+                    >
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#241339] text-[10px] text-[#ffc23d]">
+                        {index + 1}
+                      </span>
+                      {card.name}
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <div className="flex items-center gap-3">
+                <span className="shrink-0 rounded-full bg-[#241339] px-2.5 py-1.5 text-sm font-black text-[#ffc23d]">
+                  {selectedCount} من {maxGames}
+                </span>
+                {startButton}
+              </div>
+              <p
+                aria-live="polite"
+                className="mt-1.5 min-h-[18px] text-center text-xs font-bold text-white/45"
+              >
+                {hint}
+              </p>
             </div>
           </div>
         )}
-
-        <div
-          className={
-            trialLayout
-              ? "sticky bottom-0 z-20 -mx-3 bg-gradient-to-t from-[#120d24] via-[#120d24]/95 to-transparent px-3 pb-[max(8px,env(safe-area-inset-bottom))] pt-6 sm:static sm:mx-auto sm:mt-1 sm:w-full sm:max-w-[280px] sm:bg-none sm:p-0"
-              : "mx-auto mt-1 w-full max-w-[280px]"
-          }
-        >
-          <button
-            type="button"
-            onClick={onStart}
-            disabled={!canStart}
-            className="btn-primary w-full py-3 text-lg"
-          >
-            ابدأوا
-          </button>
-
-          <p
-            aria-live="polite"
-            className="mt-2 min-h-[20px] text-center text-sm font-bold text-white/45"
-          >
-            {startHint ||
-              (!isQuickMode && selectedGames.length > 0
-                ? `تقريبًا ${minutes} دقيقة`
-                : "")}
-          </p>
-        </div>
       </div>
     </div>
   );
