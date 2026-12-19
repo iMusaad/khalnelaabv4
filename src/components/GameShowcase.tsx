@@ -27,6 +27,34 @@ const GROUPED = GAME_GROUPS.map((group) => ({
   ),
 })).filter((group) => group.games.length > 0);
 
+const PREVIEWS = new Set([
+  "car",
+  "draw",
+  "letters",
+  "wheel",
+  "quiz-seerah",
+  "quiz-saudi",
+  "quiz-football",
+  "quiz-dialects",
+]);
+
+const QUIZ_LINES: Partial<Record<string, string>> = {
+  seerah: "قصص الأنبياء والسيرة والغزوات",
+  saudi: "تاريخ المملكة ومناسباتها",
+  football: "المنتخب والدوري وكأس العالم",
+  dialects: "معاني كلمات من لهجات المملكة",
+};
+
+function previewOf(card: PlayableCard) {
+  return PREVIEWS.has(card.key)
+    ? `/images/previews/${card.key}.webp`
+    : posterThumb(card.image);
+}
+
+function lineOf(card: PlayableCard) {
+  return (card.category && QUIZ_LINES[card.category]) || card.text;
+}
+
 function gameHref(card: PlayableCard) {
   return card.category
     ? `/match?game=quiz&category=${card.category}`
@@ -113,29 +141,38 @@ export default function GameShowcase({ owned = false }: { owned?: boolean }) {
         ))}
       </ul>
 
-      <h2 className="mt-8 text-center text-xl font-black">
+      <h2 className="mt-10 text-center text-xl font-black sm:text-2xl">
         و{getGamesLabel(LOCKED_CARD_COUNT)} زيادة بعد الشراء
       </h2>
-      <ul className="mx-auto mt-3 grid max-w-3xl grid-cols-5 gap-2 sm:grid-cols-10">
+      <ul className="mx-auto mt-4 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
         {PAID_LIST.map((game) => (
           <li key={game.key} className="relative">
-            <NewBadge cardKey={game.key} small />
+            <NewBadge cardKey={game.key} />
             <Link
               href="/buy"
               prefetch={false}
-              aria-label={game.title}
-              className="relative block aspect-[4/5] overflow-hidden rounded-lg bg-[#221a3f] transition-transform active:scale-95"
+              className="block h-full overflow-hidden rounded-2xl bg-[#1b1535] shadow-[0_5px_0_#0e0a1f] transition-transform active:scale-[0.98] [@media(hover:hover)]:hover:-translate-y-1"
             >
-              <Image
-                src={posterThumb(game.image)}
-                alt={game.title}
-                fill
-                unoptimized
-                className="object-cover opacity-80"
-              />
-              <span className="absolute bottom-1 left-1/2 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full bg-[#ffc23d] text-[#241339]">
-                <LockIcon small />
-              </span>
+              <div className="relative aspect-[6/5] overflow-hidden bg-[#221a3f]">
+                <Image
+                  src={previewOf(game)}
+                  alt={game.title}
+                  fill
+                  unoptimized
+                  className={`object-cover ${PREVIEWS.has(game.key) ? "" : "object-top"}`}
+                />
+                <span className="absolute bottom-2 left-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#ffc23d] text-[#241339] shadow-[0_2px_0_#c27700]">
+                  <LockIcon small />
+                </span>
+              </div>
+              <div className="p-2.5 sm:p-3">
+                <h3 className="text-sm font-black sm:text-base">
+                  {game.title}
+                </h3>
+                <p className="mt-0.5 text-xs font-bold leading-5 text-white/60 sm:text-sm">
+                  {lineOf(game)}
+                </p>
+              </div>
             </Link>
           </li>
         ))}
