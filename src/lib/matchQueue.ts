@@ -1,5 +1,4 @@
 import { quizCategoryMeta, type QuizCategoryKey } from "@/data/quiz/meta";
-import { shuffle } from "@/lib/deck";
 
 export type GameType =
   | "word"
@@ -85,11 +84,9 @@ export function buildRoundQueue(
 ): Round[] {
   const queue: Round[] = [];
 
-  const shuffledCategories = shuffle(quizCategories);
-
   selectedGames.forEach((game) => {
     if (game === "quiz") {
-      shuffledCategories.forEach((category) => {
+      quizCategories.forEach((category) => {
         queue.push({ game, category });
       });
 
