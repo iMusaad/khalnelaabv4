@@ -362,6 +362,12 @@ export default function SupermarketGame({
               </p>
             )}
 
+            {basket.length > 1 && (
+              <p className="mb-2 text-center text-sm font-black text-[#ffc23d]">
+                اجمعوا الأسعار براسكم، والحاسبة ممنوعة
+              </p>
+            )}
+
             <div
               dir="ltr"
               className="flex h-16 items-center justify-between rounded-2xl bg-[#0d0a1c] px-4 shadow-[inset_0_3px_0_rgba(0,0,0,0.35)]"
