@@ -7,7 +7,7 @@ export const GUESS_GROUP: readonly string[] = [
   "focus",
 ];
 
-export type GameGroupKey = "quiz" | "zoom" | "guess" | "words";
+export type GameGroupKey = "quiz" | "zoom" | "guess" | "words" | "price";
 
 export const GAME_GROUPS: { key: GameGroupKey; title: string; dot: string }[] =
   [
@@ -15,6 +15,7 @@ export const GAME_GROUPS: { key: GameGroupKey; title: string; dot: string }[] =
     { key: "zoom", title: "زوم", dot: "#2f9bff" },
     { key: "guess", title: "نعم أو لا", dot: "#ffc23d" },
     { key: "words", title: "كلمات", dot: "#3ddc84" },
+    { key: "price", title: "أسعار", dot: "#b07cff" },
   ];
 
 export function gameGroupOf(id: string, category?: string): GameGroupKey {
@@ -23,6 +24,8 @@ export function gameGroupOf(id: string, category?: string): GameGroupKey {
   if (ZOOM_GROUP.includes(id)) return "zoom";
 
   if (GUESS_GROUP.includes(id)) return "guess";
+
+  if (id === "supermarket") return "price";
 
   return "words";
 }

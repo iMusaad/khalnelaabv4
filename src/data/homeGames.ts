@@ -79,6 +79,12 @@ export const ALL_HOME_GAMES: HomeGame[] = [
     text: "إيموجي يوصف مثل، وش هو؟",
   },
   {
+    id: "supermarket",
+    image: "/images/posters/Supermarketgame.png",
+    title: "سوبر ماركت",
+    text: "خمنوا سعر المنتج، والأقرب ياخذ النقطة",
+  },
+  {
     id: "quiz",
     image: "/images/posters/Quizgame-2.png",
     title: "أسئلة وأجوبة",

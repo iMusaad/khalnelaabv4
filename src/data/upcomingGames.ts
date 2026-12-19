@@ -78,13 +78,6 @@ export const UPCOMING_GAMES: UpcomingGame[] = [
     ],
     planned: true,
   },
-  {
-    id: "supermarket",
-    group: "games",
-    name: "سوبر ماركت",
-    image: "/images/posters/Supermarketgame.png",
-    content: ["مخفية حالياً"],
-  },
 ];
 
 export const UPCOMING_GAME_IDS = UPCOMING_GAMES.filter(
