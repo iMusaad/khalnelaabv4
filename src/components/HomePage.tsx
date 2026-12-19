@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -54,6 +55,81 @@ const STEPS = [
   { title: "اختاروا ألعابكم", text: "لعبة وحدة أو كم لعبة ورا بعض" },
   { title: "اللي يجمع أكثر يفوز", text: "النقاط تنجمع لين آخر لعبة" },
 ];
+
+const STEP_GAMES = [
+  ["geo", "#2f9bff"],
+  ["letters", "#3ddc84"],
+  ["quiz-seerah", "#ff5a5f"],
+];
+
+function StepArt({ step }: { step: number }) {
+  if (step === 0) {
+    return (
+      <div className="grid w-full max-w-[240px] grid-cols-2 gap-2.5">
+        {[
+          ["فريق 1", "#ff5a5f"],
+          ["فريق 2", "#2f9bff"],
+        ].map(([name, color]) => (
+          <span
+            key={name}
+            className="flex items-center gap-2 rounded-full bg-[#241339] px-2 py-2 text-sm font-black text-white"
+          >
+            <span
+              className="h-5 w-5 shrink-0 rounded-full"
+              style={{ background: color }}
+            />
+            {name}
+          </span>
+        ))}
+      </div>
+    );
+  }
+
+  if (step === 1) {
+    return (
+      <div className="flex gap-2">
+        {STEP_GAMES.map(([key, color], index) => (
+          <span
+            key={key}
+            className={`relative h-[72px] w-[72px] overflow-hidden rounded-xl ${index === 1 ? "-translate-y-1.5 ring-4 ring-[#241339]" : ""}`}
+            style={{ background: color }}
+          >
+            <Image
+              src={`/images/previews/${key}.webp`}
+              alt=""
+              fill
+              unoptimized
+              className="object-contain"
+            />
+          </span>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full max-w-[240px] space-y-2">
+      {[
+        ["فريق 1", "#ff5a5f", 120, true],
+        ["فريق 2", "#2f9bff", 90, false],
+      ].map(([name, color, points, lead]) => (
+        <span
+          key={String(name)}
+          className={`flex items-center justify-between rounded-full px-3 py-1.5 text-sm font-black ${lead ? "bg-[#241339] text-white" : "bg-white/45 text-[#241339]"}`}
+        >
+          <span className="flex items-center gap-2">
+            <span
+              className="h-4 w-4 rounded-full"
+              style={{ background: String(color) }}
+            />
+            {name}
+          </span>
+          <span className={lead ? "text-[#ffc23d]" : ""}>{points}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
 
 const FAQ = [
   {
@@ -237,23 +313,28 @@ export default function HomePage({
             كيف تلعبون؟
           </h2>
 
-          <ol className="mt-4 grid gap-3 sm:mt-3 sm:grid-cols-3">
+          <ol className="mx-auto mt-5 grid max-w-5xl gap-4 sm:grid-cols-3">
             {STEPS.map((step, index) => (
               <li
                 key={step.title}
-                className="flex items-center gap-4 p-2 sm:justify-center"
+                className="overflow-hidden rounded-2xl bg-[#1b1535] shadow-[0_5px_0_#0e0a1f]"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#ffc23d] text-xl font-black text-[#241339] shadow-[0_3px_0_#c27700]">
-                  {index + 1}
-                </span>
-
-                <span>
-                  <span className="block text-lg font-black">{step.title}</span>
-
-                  <span className="block text-sm font-bold text-white/55">
-                    {step.text}
+                <div className="flex h-32 items-center justify-center bg-[#ffc23d] px-4 text-[#241339]">
+                  <StepArt step={index} />
+                </div>
+                <div className="flex items-center gap-3 p-3.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ffc23d] text-lg font-black text-[#241339]">
+                    {index + 1}
                   </span>
-                </span>
+                  <span>
+                    <span className="block text-lg font-black">
+                      {step.title}
+                    </span>
+                    <span className="block text-sm font-bold text-white/55">
+                      {step.text}
+                    </span>
+                  </span>
+                </div>
               </li>
             ))}
           </ol>
