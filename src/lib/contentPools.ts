@@ -48,9 +48,9 @@ const FIXED_POOLS: Record<string, ContentPool> = {
   wheel: paid(WHEEL_PUZZLES),
   supermarket: paid(SUPERMARKET_ITEMS),
   dakheel: paid(DAKHEEL_PLACES),
-  word: paid(playableWords.slice(TRIAL_LIMITS.word)),
+  word: paid(playableWords),
   "word-trial": free(playableWords.slice(0, TRIAL_LIMITS.word)),
-  geo: paid(GEO_PLACES.slice(TRIAL_LIMITS.geo)),
+  geo: paid(GEO_PLACES),
   "geo-trial": free(GEO_PLACES.slice(0, TRIAL_LIMITS.geo)),
 };
 
@@ -68,7 +68,7 @@ function quizPool(category: string, trial: boolean): ContentPool | null {
     return freeCount > 0 ? free(questions.slice(0, freeCount)) : null;
   }
 
-  return paid(questions.slice(freeCount));
+  return paid(questions);
 }
 
 export function getContentPool(id: string): ContentPool | null {
