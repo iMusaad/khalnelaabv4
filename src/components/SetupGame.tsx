@@ -1,13 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { posterThumb } from "@/lib/poster";
-import PosterFlip from "@/components/PosterFlip";
 import GameArt, { groupFor } from "@/components/GameArt";
 import { getHowToPlay } from "@/data/howToPlay";
 import TeamSplitter from "@/components/TeamSplitter";
-import LockIcon from "@/components/LockIcon";
 import { FREE_QUIZ_CATEGORIES, isFreeGame } from "@/lib/trial";
 import { UPCOMING_GAME_IDS } from "@/data/upcomingGames";
 import { GAME_GROUPS, gameGroupOf } from "@/data/gameGroups";
@@ -438,7 +434,7 @@ export default function SetupGame({
             poster={card.image}
             className="aspect-[8/5] w-full"
           >
-            {active && (
+            {active && !isQuickMode && (
               <span className="absolute left-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#241339] text-sm font-black sm:h-8 sm:w-8 sm:text-base text-[#ffc23d] ring-2 ring-[#ffc23d]">
                 {position + 1}
               </span>
@@ -493,66 +489,6 @@ export default function SetupGame({
   const hint =
     startHint || (selectedGames.length > 0 ? `تقريبًا ${minutes} دقيقة` : "");
 
-  function renderCard(game: SetupCard) {
-    const active = isCardActive(game);
-
-    const locked =
-      !isQuickMode && !active && selectedCount >= MAX_SESSION_GAMES;
-
-    const paywalled = isCardPaywalled(game);
-
-    return (
-      <div key={game.key}>
-        <PosterFlip game={game.game} help={!(trialLayout && paywalled)}>
-          <button
-            type="button"
-            onClick={() => toggleCard(game)}
-            disabled={isQuickMode || (locked && !paywalled)}
-            aria-pressed={isQuickMode ? undefined : active}
-            aria-label={game.name}
-            className={`relative block h-full w-full overflow-hidden rounded-2xl outline outline-2 outline-offset-2 transition-[outline-color,opacity,transform,box-shadow] duration-200 ease-out ${active ? "outline-[#ffc23d]" : "outline-transparent"} ${
-              isQuickMode
-                ? "cursor-default"
-                : locked
-                  ? "cursor-not-allowed opacity-35"
-                  : "motion-safe:[@media(hover:hover)]:hover:-translate-y-1 motion-safe:[@media(hover:hover)]:hover:scale-[1.03] [@media(hover:hover)]:hover:shadow-[0_10px_24px_rgba(0,0,0,0.45)] [@media(hover:hover)]:hover:outline-white/40"
-            }`}
-          >
-            <Image
-              src={posterThumb(game.image)}
-              alt=""
-              fill
-              unoptimized
-              priority
-              className="object-cover"
-            />
-
-            {paywalled && (
-              <span
-                className={`absolute inset-0 z-10 flex flex-col items-center justify-end bg-[#130e28]/55 ${trialLayout ? "pb-1.5" : "pb-3"}`}
-              >
-                <span
-                  className={`flex items-center justify-center rounded-full bg-[#ffc23d] text-[#241339] shadow-[0_3px_0_#c27700] ${trialLayout ? "h-6 w-6 scale-75" : "h-9 w-9"}`}
-                >
-                  <LockIcon />
-                </span>
-              </span>
-            )}
-
-            {!isQuickMode && active && (
-              <span
-                aria-hidden="true"
-                className="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-[#ffc23d] text-sm font-black text-[#1d1238]"
-              >
-                ✓
-              </span>
-            )}
-          </button>
-        </PosterFlip>
-      </div>
-    );
-  }
-
   return (
     <div className="text-white">
       <div className="-mx-3 -mt-16 sm:-mx-6 sm:-mt-6">
@@ -601,8 +537,8 @@ export default function SetupGame({
       >
         {isQuickMode ? (
           <>
-            <div className="mx-auto grid w-full max-w-[200px] grid-cols-1 items-start gap-3">
-              {visibleCards.map(renderCard)}
+            <div className="mx-auto grid w-full max-w-[280px] grid-cols-1 items-start gap-3">
+              {visibleCards.map(renderPick)}
             </div>
             <div className="mx-auto mt-1 w-full max-w-[280px]">
               {startButton}
